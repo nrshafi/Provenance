@@ -2,7 +2,9 @@
   {
     "slug": "julius-caesar",
     "name": "Julius Caesar",
-    "transliterations": ["Gaius Julius Caesar"],
+    "transliterations": [
+      "Gaius Julius Caesar"
+    ],
     "domain": "rulers_builders",
     "eraId": "classical-antiquity",
     "region": "Mediterranean (Rome)",
@@ -12,18 +14,29 @@
     "deathYear": -44,
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q1048",
-    "coreWorks": ["Commentarii de Bello Gallico"],
+    "coreWorks": [
+      "Commentarii de Bello Gallico"
+    ],
     "brief": null,
     "citations": [],
     "influencedBy": [],
-    "influenced": ["augustus"],
-    "seededByScript": true
+    "influenced": [
+      "augustus"
+    ],
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 41.9028,
+      "lng": 12.4964
+    }
   },
   {
     "slug": "plato",
     "name": "Plato",
     "arabicName": "أفلاطون",
-    "transliterations": ["Platon", "Aflatun"],
+    "transliterations": [
+      "Platon",
+      "Aflatun"
+    ],
     "domain": "philosophers_thinkers",
     "eraId": "classical-antiquity",
     "region": "Mediterranean (Athens)",
@@ -35,17 +48,30 @@
     "deathApprox": true,
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q859",
-    "coreWorks": ["Republic", "Timaeus"],
+    "coreWorks": [
+      "Republic",
+      "Timaeus"
+    ],
     "brief": null,
     "citations": [],
-    "influencedBy": ["socrates"],
-    "influenced": ["aristotle"],
-    "seededByScript": true
+    "influencedBy": [
+      "socrates"
+    ],
+    "influenced": [
+      "aristotle"
+    ],
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 37.9838,
+      "lng": 23.7275
+    }
   },
   {
     "slug": "zhang-heng",
     "name": "Zhang Heng",
-    "transliterations": ["Chang Heng"],
+    "transliterations": [
+      "Chang Heng"
+    ],
     "domain": "scientists_inventors",
     "eraId": "classical-antiquity",
     "region": "East Asia (China)",
@@ -55,17 +81,25 @@
     "deathYear": 139,
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q182429",
-    "coreWorks": ["Houfeng Didong Yi (seismoscope)"],
+    "coreWorks": [
+      "Houfeng Didong Yi (seismoscope)"
+    ],
     "brief": null,
     "citations": [],
     "influencedBy": [],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 34.6197,
+      "lng": 112.454
+    }
   },
   {
     "slug": "hypatia",
     "name": "Hypatia",
-    "transliterations": ["Hypatia of Alexandria"],
+    "transliterations": [
+      "Hypatia of Alexandria"
+    ],
     "domain": "scientists_inventors",
     "eraId": "classical-antiquity",
     "region": "Egypt (Alexandria)",
@@ -80,15 +114,24 @@
     "coreWorks": [],
     "brief": null,
     "citations": [],
-    "influencedBy": ["euclid"],
+    "influencedBy": [
+      "euclid"
+    ],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 31.2001,
+      "lng": 29.9187
+    }
   },
   {
     "slug": "al-zahrawi",
     "name": "Abu al-Qasim al-Zahrawi",
     "arabicName": "أبو القاسم الزهراوي",
-    "transliterations": ["Abulcasis", "al-Zahrawi"],
+    "transliterations": [
+      "Abulcasis",
+      "al-Zahrawi"
+    ],
     "domain": "scientists_inventors",
     "eraId": "golden-age",
     "region": "Iberia (Cordoba)",
@@ -100,17 +143,25 @@
     "deathHijri": "404 AH",
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q189738",
-    "coreWorks": ["Kitab al-Tasrif"],
+    "coreWorks": [
+      "Kitab al-Tasrif"
+    ],
     "brief": null,
     "citations": [],
     "influencedBy": [],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 37.8882,
+      "lng": -4.7794
+    }
   },
   {
     "slug": "shen-kuo",
     "name": "Shen Kuo",
-    "transliterations": ["Shen Kua"],
+    "transliterations": [
+      "Shen Kua"
+    ],
     "domain": "scientists_inventors",
     "eraId": "golden-age",
     "region": "East Asia (China)",
@@ -120,18 +171,26 @@
     "deathYear": 1095,
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q335833",
-    "coreWorks": ["Dream Pool Essays (Mengxi Bitan)"],
+    "coreWorks": [
+      "Dream Pool Essays (Mengxi Bitan)"
+    ],
     "brief": null,
     "citations": [],
     "influencedBy": [],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 32.1879,
+      "lng": 119.4258
+    }
   },
   {
     "slug": "omar-khayyam",
     "name": "Omar Khayyam",
     "arabicName": "عمر الخيام",
-    "transliterations": ["Umar al-Khayyam"],
+    "transliterations": [
+      "Umar al-Khayyam"
+    ],
     "domain": "scientists_inventors",
     "eraId": "golden-age",
     "region": "Persia (Nishapur)",
@@ -143,18 +202,29 @@
     "deathHijri": "526 AH",
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q35900",
-    "coreWorks": ["Treatise on Demonstration of Problems of Algebra"],
+    "coreWorks": [
+      "Treatise on Demonstration of Problems of Algebra"
+    ],
     "brief": null,
     "citations": [],
-    "influencedBy": ["al-khwarizmi"],
+    "influencedBy": [
+      "al-khwarizmi"
+    ],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 36.2133,
+      "lng": 58.7958
+    }
   },
   {
     "slug": "al-idrisi",
     "name": "Muhammad al-Idrisi",
     "arabicName": "محمد الإدريسي",
-    "transliterations": ["al-Idrisi", "Dreses"],
+    "transliterations": [
+      "al-Idrisi",
+      "Dreses"
+    ],
     "domain": "scientists_inventors",
     "eraId": "golden-age",
     "region": "Mediterranean (Sicily)",
@@ -166,18 +236,27 @@
     "deathHijri": "560 AH",
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q189763",
-    "coreWorks": ["Nuzhat al-Mushtaq (Tabula Rogeriana)"],
+    "coreWorks": [
+      "Nuzhat al-Mushtaq (Tabula Rogeriana)"
+    ],
     "brief": null,
     "citations": [],
     "influencedBy": [],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 38.1157,
+      "lng": 13.3615
+    }
   },
   {
     "slug": "ibn-arabi",
     "name": "Muhyi al-Din Ibn Arabi",
     "arabicName": "محيي الدين بن عربي",
-    "transliterations": ["Ibn Arabi", "Ibn al-Arabi"],
+    "transliterations": [
+      "Ibn Arabi",
+      "Ibn al-Arabi"
+    ],
     "domain": "philosophers_thinkers",
     "eraId": "golden-age",
     "region": "Iberia & Levant",
@@ -194,13 +273,20 @@
     "citations": [],
     "influencedBy": [],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 37.9922,
+      "lng": -1.1307
+    }
   },
   {
     "slug": "nasir-al-din-al-tusi",
     "name": "Nasir al-Din al-Tusi",
     "arabicName": "نصير الدين الطوسي",
-    "transliterations": ["al-Tusi", "Nasir al-Din Tusi"],
+    "transliterations": [
+      "al-Tusi",
+      "Nasir al-Din Tusi"
+    ],
     "domain": "scientists_inventors",
     "eraId": "golden-age",
     "region": "Persia (Maragheh)",
@@ -212,18 +298,29 @@
     "deathHijri": "672 AH",
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q189748",
-    "coreWorks": ["Zij-i Ilkhani", "Tusi couple"],
+    "coreWorks": [
+      "Zij-i Ilkhani",
+      "Tusi couple"
+    ],
     "brief": null,
     "citations": [],
-    "influencedBy": ["ibn-sina"],
+    "influencedBy": [
+      "ibn-sina"
+    ],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 37.3919,
+      "lng": 46.2392
+    }
   },
   {
     "slug": "ibn-al-nafis",
     "name": "Ibn al-Nafis",
     "arabicName": "ابن النفيس",
-    "transliterations": ["Ala al-Din ibn al-Nafis"],
+    "transliterations": [
+      "Ala al-Din ibn al-Nafis"
+    ],
     "domain": "scientists_inventors",
     "eraId": "golden-age",
     "region": "Levant & Egypt",
@@ -235,18 +332,28 @@
     "deathHijri": "687 AH",
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q190373",
-    "coreWorks": ["Sharh Tashrih al-Qanun"],
+    "coreWorks": [
+      "Sharh Tashrih al-Qanun"
+    ],
     "brief": null,
     "citations": [],
-    "influencedBy": ["ibn-sina"],
+    "influencedBy": [
+      "ibn-sina"
+    ],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 30.0444,
+      "lng": 31.2357
+    }
   },
   {
     "slug": "ibn-battuta",
     "name": "Ibn Battuta",
     "arabicName": "ابن بطوطة",
-    "transliterations": ["Abu Abdullah Muhammad ibn Battuta"],
+    "transliterations": [
+      "Abu Abdullah Muhammad ibn Battuta"
+    ],
     "domain": "islamic_scholars",
     "eraId": "late-medieval-early-modern",
     "region": "North Africa & Afro-Eurasia",
@@ -258,17 +365,26 @@
     "deathHijri": "770 AH",
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q7331",
-    "coreWorks": ["Rihlah (Tuhfat al-Nuzzar)"],
+    "coreWorks": [
+      "Rihlah (Tuhfat al-Nuzzar)"
+    ],
     "brief": null,
     "citations": [],
     "influencedBy": [],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 35.7595,
+      "lng": -5.834
+    }
   },
   {
     "slug": "zheng-he",
     "name": "Zheng He",
-    "transliterations": ["Cheng Ho", "Ma He"],
+    "transliterations": [
+      "Cheng Ho",
+      "Ma He"
+    ],
     "domain": "rulers_builders",
     "eraId": "late-medieval-early-modern",
     "region": "East Asia & Indian Ocean",
@@ -283,12 +399,18 @@
     "citations": [],
     "influencedBy": [],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 32.0603,
+      "lng": 118.7969
+    }
   },
   {
     "slug": "copernicus",
     "name": "Nicolaus Copernicus",
-    "transliterations": ["Mikolaj Kopernik"],
+    "transliterations": [
+      "Mikolaj Kopernik"
+    ],
     "domain": "scientists_inventors",
     "eraId": "late-medieval-early-modern",
     "region": "Central Europe (Poland)",
@@ -298,17 +420,27 @@
     "deathYear": 1543,
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q619",
-    "coreWorks": ["De revolutionibus orbium coelestium"],
+    "coreWorks": [
+      "De revolutionibus orbium coelestium"
+    ],
     "brief": null,
     "citations": [],
     "influencedBy": [],
-    "influenced": ["galileo"],
-    "seededByScript": true
+    "influenced": [
+      "galileo"
+    ],
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 54.3578,
+      "lng": 19.6828
+    }
   },
   {
     "slug": "kepler",
     "name": "Johannes Kepler",
-    "transliterations": ["Kepler"],
+    "transliterations": [
+      "Kepler"
+    ],
     "domain": "scientists_inventors",
     "eraId": "late-medieval-early-modern",
     "region": "Central Europe",
@@ -318,17 +450,31 @@
     "deathYear": 1630,
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q8963",
-    "coreWorks": ["Astronomia Nova", "Harmonices Mundi"],
+    "coreWorks": [
+      "Astronomia Nova",
+      "Harmonices Mundi"
+    ],
     "brief": null,
     "citations": [],
-    "influencedBy": ["ibn-al-haytham"],
-    "influenced": ["newton"],
-    "seededByScript": true
+    "influencedBy": [
+      "ibn-al-haytham"
+    ],
+    "influenced": [
+      "newton"
+    ],
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 50.0755,
+      "lng": 14.4378
+    }
   },
   {
     "slug": "queen-nzinga",
     "name": "Nzinga of Ndongo and Matamba",
-    "transliterations": ["Njinga Mbande", "Queen Nzinga"],
+    "transliterations": [
+      "Njinga Mbande",
+      "Queen Nzinga"
+    ],
     "domain": "rulers_builders",
     "eraId": "late-medieval-early-modern",
     "region": "Central Africa (Angola)",
@@ -345,12 +491,18 @@
     "citations": [],
     "influencedBy": [],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": -9.5403,
+      "lng": 16.341
+    }
   },
   {
     "slug": "john-locke",
     "name": "John Locke",
-    "transliterations": ["Locke"],
+    "transliterations": [
+      "Locke"
+    ],
     "domain": "philosophers_thinkers",
     "eraId": "late-medieval-early-modern",
     "region": "Western Europe (England)",
@@ -360,17 +512,27 @@
     "deathYear": 1704,
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q9353",
-    "coreWorks": ["Two Treatises of Government"],
+    "coreWorks": [
+      "Two Treatises of Government"
+    ],
     "brief": null,
     "citations": [],
     "influencedBy": [],
-    "influenced": ["kant"],
-    "seededByScript": true
+    "influenced": [
+      "kant"
+    ],
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 51.752,
+      "lng": -1.2577
+    }
   },
   {
     "slug": "faraday",
     "name": "Michael Faraday",
-    "transliterations": ["Faraday"],
+    "transliterations": [
+      "Faraday"
+    ],
     "domain": "scientists_inventors",
     "eraId": "modern-era",
     "region": "Western Europe (England)",
@@ -380,17 +542,29 @@
     "deathYear": 1867,
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q8750",
-    "coreWorks": ["Experimental Researches in Electricity"],
+    "coreWorks": [
+      "Experimental Researches in Electricity"
+    ],
     "brief": null,
     "citations": [],
-    "influencedBy": ["newton"],
-    "influenced": ["maxwell"],
-    "seededByScript": true
+    "influencedBy": [
+      "newton"
+    ],
+    "influenced": [
+      "maxwell"
+    ],
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 51.5072,
+      "lng": -0.1276
+    }
   },
   {
     "slug": "maxwell",
     "name": "James Clerk Maxwell",
-    "transliterations": ["Maxwell"],
+    "transliterations": [
+      "Maxwell"
+    ],
     "domain": "scientists_inventors",
     "eraId": "modern-era",
     "region": "Western Europe (Scotland)",
@@ -400,17 +574,29 @@
     "deathYear": 1879,
     "verificationStatus": "seeded_pending",
     "wikidataId": "Q9095",
-    "coreWorks": ["A Treatise on Electricity and Magnetism"],
+    "coreWorks": [
+      "A Treatise on Electricity and Magnetism"
+    ],
     "brief": null,
     "citations": [],
-    "influencedBy": ["faraday"],
-    "influenced": ["einstein"],
-    "seededByScript": true
+    "influencedBy": [
+      "faraday"
+    ],
+    "influenced": [
+      "einstein"
+    ],
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 55.9533,
+      "lng": -3.1883
+    }
   },
   {
     "slug": "ramanujan",
     "name": "Srinivasa Ramanujan",
-    "transliterations": ["Ramanujan"],
+    "transliterations": [
+      "Ramanujan"
+    ],
     "domain": "scientists_inventors",
     "eraId": "modern-era",
     "region": "South Asia (India)",
@@ -425,12 +611,18 @@
     "citations": [],
     "influencedBy": [],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 10.9601,
+      "lng": 79.3845
+    }
   },
   {
     "slug": "rosalind-franklin",
     "name": "Rosalind Franklin",
-    "transliterations": ["Franklin"],
+    "transliterations": [
+      "Franklin"
+    ],
     "domain": "scientists_inventors",
     "eraId": "modern-era",
     "region": "Western Europe (England)",
@@ -443,8 +635,14 @@
     "coreWorks": [],
     "brief": null,
     "citations": [],
-    "influencedBy": ["marie-curie"],
+    "influencedBy": [
+      "marie-curie"
+    ],
     "influenced": [],
-    "seededByScript": true
+    "seededByScript": true,
+    "coordinates": {
+      "lat": 51.5072,
+      "lng": -0.1276
+    }
   }
 ]

@@ -69,6 +69,7 @@ function toCompactEntry(record: FigureRecord): CompactFigureIndexEntry {
     citationCount: record.citations.length,
     influencedBy: record.influencedBy,
     influenced: record.influenced,
+    ...(record.coordinates ? { coordinates: record.coordinates } : {}),
   };
 }
 
@@ -86,6 +87,7 @@ export function compileDataset(rootDir = process.cwd()): CompiledDataset {
     generatedAt: "2026-12-25",
     eras: lint.eras,
     contextEvents: lint.contextEvents,
+    learningPaths: lint.learningPaths ?? [],
     figures: compactFigures,
   };
   const indexJson = JSON.stringify(indexPayload);

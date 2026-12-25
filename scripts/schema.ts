@@ -139,6 +139,31 @@ export interface CompactFigureIndexEntry {
   citationCount: number;
   influencedBy: string[];
   influenced: string[];
+  coordinates?: Coordinates;
+}
+
+export const LEARNING_PATH_VIEWS = [
+  "timeline",
+  "lineage",
+  "map",
+  "grid",
+] as const;
+
+export type LearningPathRecommendedView = (typeof LEARNING_PATH_VIEWS)[number];
+
+export interface LearningPathStep {
+  slug: string;
+  focusNote: string;
+}
+
+export interface LearningPath {
+  id: string;
+  title: string;
+  subtitle: string;
+  themeTag: string;
+  recommendedView: LearningPathRecommendedView;
+  estimatedMinutes: number;
+  steps: LearningPathStep[];
 }
 
 export interface EraDefinition {
@@ -172,6 +197,7 @@ export interface DataIndexPayload {
   generatedAt: string;
   eras: EraDefinition[];
   contextEvents: ContextEvent[];
+  learningPaths: LearningPath[];
   figures: CompactFigureIndexEntry[];
 }
 
@@ -465,9 +491,15 @@ export function validateFigureRecord(
     if (
       !isRecord(input.coordinates) ||
       typeof input.coordinates.lat !== "number" ||
-      typeof input.coordinates.lng !== "number"
+      typeof input.coordinates.lng !== "number" ||
+      !Number.isFinite(input.coordinates.lat) ||
+      !Number.isFinite(input.coordinates.lng) ||
+      input.coordinates.lat < -90 ||
+      input.coordinates.lat > 90 ||
+      input.coordinates.lng < -180 ||
+      input.coordinates.lng > 180
     ) {
-      errors.push(`${label}: coordinates must have numeric lat and lng.`);
+      errors.push(`${label}: coordinates must have finite lat [-90, 90] and lng [-180, 180].`);
     }
   }
 
@@ -529,4 +561,66 @@ export function validateFigureRecord(
 
   if (errors.length > 0) return { ok: false, errors };
   return { ok: true, value: input as unknown as FigureRecord };
+}
+
+export function validateLearningPaths(input: unknown): ValidationResult<LearningPath[]> {
+  const errors: string[] = [];
+  if (!Array.isArray(input) || input.length === 0) {
+    return { ok: false, errors: ["learning-paths.json must be a non-empty array."] };
+  }
+  const ids = new Set<string>();
+  input.forEach((raw, idx) => {
+    const prefix = `learningPaths[${idx}]`;
+    if (!isRecord(raw)) {
+      errors.push(`${prefix} must be an object.`);
+      return;
+    }
+    if (!isNonEmptyString(raw.id) || !SLUG_PATTERN.test(raw.id)) {
+      errors.push(`${prefix}.id must be a kebab-case string.`);
+    } else if (ids.has(raw.id)) {
+      errors.push(`${prefix}.id duplicates "${raw.id}".`);
+    } else {
+      ids.add(raw.id);
+    }
+    if (!isNonEmptyString(raw.title)) errors.push(`${prefix}.title is required.`);
+    if (!isNonEmptyString(raw.subtitle)) errors.push(`${prefix}.subtitle is required.`);
+    if (!isNonEmptyString(raw.themeTag)) errors.push(`${prefix}.themeTag is required.`);
+    if (
+      typeof raw.recommendedView !== "string" ||
+      !(LEARNING_PATH_VIEWS as readonly string[]).includes(raw.recommendedView)
+    ) {
+      errors.push(`${prefix}.recommendedView must be one of ${LEARNING_PATH_VIEWS.join(", ")}.`);
+    }
+    if (
+      typeof raw.estimatedMinutes !== "number" ||
+      !Number.isInteger(raw.estimatedMinutes) ||
+      raw.estimatedMinutes < 1
+    ) {
+      errors.push(`${prefix}.estimatedMinutes must be a positive integer.`);
+    }
+    if (!Array.isArray(raw.steps) || raw.steps.length < 2) {
+      errors.push(`${prefix}.steps must contain at least 2 steps.`);
+      return;
+    }
+    const stepSlugs = new Set<string>();
+    raw.steps.forEach((step, sIdx) => {
+      const sPrefix = `${prefix}.steps[${sIdx}]`;
+      if (!isRecord(step)) {
+        errors.push(`${sPrefix} must be an object.`);
+        return;
+      }
+      if (!isNonEmptyString(step.slug) || !SLUG_PATTERN.test(step.slug)) {
+        errors.push(`${sPrefix}.slug must be a kebab-case string.`);
+      } else if (stepSlugs.has(step.slug)) {
+        errors.push(`${sPrefix}.slug duplicates "${step.slug}" within path.`);
+      } else {
+        stepSlugs.add(step.slug);
+      }
+      if (!isNonEmptyString(step.focusNote)) {
+        errors.push(`${sPrefix}.focusNote is required.`);
+      }
+    });
+  });
+  if (errors.length > 0) return { ok: false, errors };
+  return { ok: true, value: input as LearningPath[] };
 }

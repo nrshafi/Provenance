@@ -1,0 +1,200 @@
+[
+  {
+    "id": "prophetic-chain-early-islam",
+    "title": "Prophetic Chain to Early Islam",
+    "subtitle": "From the sequence-only Quranic Prophets to the dated community of Madinah.",
+    "themeTag": "Prophetic History",
+    "recommendedView": "timeline",
+    "estimatedMinutes": 10,
+    "steps": [
+      {
+        "slug": "adam",
+        "focusNote": "Begins the undated Prophetic sequence as the first human being and prophet."
+      },
+      {
+        "slug": "nuh",
+        "focusNote": "Calls his people to pure monotheism across the earliest Quranic Messenger narrative."
+      },
+      {
+        "slug": "ibrahim",
+        "focusNote": "Establishes the Kaaba with Ismail and anchors the lineage of later prophets."
+      },
+      {
+        "slug": "musa",
+        "focusNote": "Receives the Torah and leads the Children of Israel in the most frequently cited Quranic prophetic account."
+      },
+      {
+        "slug": "isa",
+        "focusNote": "Closes the sequence-only zone before the dated Early Islam era begins."
+      },
+      {
+        "slug": "muhammad",
+        "focusNote": "Enters the dated historical continuum (570 to 632 CE) with the final revelation and the Madinan charter."
+      },
+      {
+        "slug": "abu-bakr",
+        "focusNote": "Preserves community cohesion after 632 CE and commissions the first compilation of the Quran."
+      },
+      {
+        "slug": "umar-ibn-al-khattab",
+        "focusNote": "Establishes the Hijri calendar, public treasury, and judicial administration across expanding provinces."
+      }
+    ]
+  },
+  {
+    "id": "optics-algebra-physics",
+    "title": "Optics, Algebra & Physics",
+    "subtitle": "How geometry, decimal arithmetic, and experimental optics shaped classical mechanics.",
+    "themeTag": "History of Science",
+    "recommendedView": "lineage",
+    "estimatedMinutes": 12,
+    "steps": [
+      {
+        "slug": "euclid",
+        "focusNote": "Sets the deductive axiomatic model in Alexandria through the Elements."
+      },
+      {
+        "slug": "aryabhata",
+        "focusNote": "Advances trigonometric tables and place-value astronomical calculation in South Asia."
+      },
+      {
+        "slug": "brahmagupta",
+        "focusNote": "Formalizes arithmetic rules for zero and negative numbers in the Brahmasphutasiddhanta."
+      },
+      {
+        "slug": "al-khwarizmi",
+        "focusNote": "Unifies systematic equation solving and Hindu-Arabic numerals in Baghdad."
+      },
+      {
+        "slug": "ibn-al-haytham",
+        "focusNote": "Demonstrates controlled optical experiments and the intromission theory of vision in Cairo."
+      },
+      {
+        "slug": "al-biruni",
+        "focusNote": "Measures Earth's radius with trigonometry and cross-checks astronomical tables across Central and South Asia."
+      },
+      {
+        "slug": "galileo",
+        "focusNote": "Pairs telescopic observation with mathematical laws of falling bodies."
+      },
+      {
+        "slug": "newton",
+        "focusNote": "Synthesizes terrestrial and celestial mechanics with universal gravitation and calculus."
+      }
+    ]
+  },
+  {
+    "id": "hadith-fiqh-historiography",
+    "title": "Hadith, Fiqh & Historiography",
+    "subtitle": "How early narration, legal methodology, and historical criticism matured across six centuries.",
+    "themeTag": "Islamic Scholarship",
+    "recommendedView": "lineage",
+    "estimatedMinutes": 12,
+    "steps": [
+      {
+        "slug": "aisha-bint-abi-bakr",
+        "focusNote": "Transmits primary reports on prophetic practice and legal reasoning in Madinah."
+      },
+      {
+        "slug": "abu-hanifa",
+        "focusNote": "Organizes juristic analogy and systematic legal questions in Kufa."
+      },
+      {
+        "slug": "malik-ibn-anas",
+        "focusNote": "Compiles Al-Muwatta uniting hadith reports with the living practice of Madinah."
+      },
+      {
+        "slug": "al-shafii",
+        "focusNote": "Codifies principles of jurisprudence (usul al-fiqh) in Al-Risalah."
+      },
+      {
+        "slug": "al-bukhari",
+        "focusNote": "Applies strict chain and text verification standards in Sahih al-Bukhari."
+      },
+      {
+        "slug": "al-tabari",
+        "focusNote": "Records chain-backed universal history and Quranic exegesis in Baghdad."
+      },
+      {
+        "slug": "al-ghazali",
+        "focusNote": "Examines theology, legal theory, and spiritual ethics across Nishapur and Baghdad."
+      },
+      {
+        "slug": "ibn-khaldun",
+        "focusNote": "Formulates sociological and economic analysis of civilizations in the Muqaddimah."
+      }
+    ]
+  },
+  {
+    "id": "institutions-and-civic-builders",
+    "title": "Institutions & Civic Builders",
+    "subtitle": "States, endowments, libraries, and trade networks spanning four continents.",
+    "themeTag": "Global Geography",
+    "recommendedView": "map",
+    "estimatedMinutes": 9,
+    "steps": [
+      {
+        "slug": "cyrus-the-great",
+        "focusNote": "Administers a multi-ethnic Persian realm with charter decrees protecting local worship."
+      },
+      {
+        "slug": "ashoka",
+        "focusNote": "Inscribes civic ethics, hospitals, and road networks across the Mauryan Empire."
+      },
+      {
+        "slug": "harun-al-rashid",
+        "focusNote": "Supports Abbasid scholarship, diplomatic exchanges, and Baghdad's translation patronage."
+      },
+      {
+        "slug": "fatima-al-fihri",
+        "focusNote": "Endows al-Qarawiyyin in Fez, one of the oldest continuously operating learning institutions."
+      },
+      {
+        "slug": "salah-al-din",
+        "focusNote": "Restores civic endowments, madrasas, and hospitals across Egypt and the Levant."
+      },
+      {
+        "slug": "mansa-musa",
+        "focusNote": "Connects West Africa's trans-Saharan trade routes with Cairo and centers of learning in Timbuktu."
+      },
+      {
+        "slug": "suleiman-magnificent",
+        "focusNote": "Codifies imperial law and commissions major public architecture across Istanbul and the Balkans."
+      }
+    ]
+  },
+  {
+    "id": "foundations-of-modern-science",
+    "title": "Foundations of Modern Science",
+    "subtitle": "Print, computation, radiation physics, relativity, and spaceflight mathematics.",
+    "themeTag": "Modern Era",
+    "recommendedView": "timeline",
+    "estimatedMinutes": 8,
+    "steps": [
+      {
+        "slug": "gutenberg",
+        "focusNote": "Scales movable type printing across Europe, accelerating scientific publication."
+      },
+      {
+        "slug": "ada-lovelace",
+        "focusNote": "Writes the first published algorithm for a general-purpose mechanical computer."
+      },
+      {
+        "slug": "marie-curie",
+        "focusNote": "Isolates radioactive elements and pioneers experimental nuclear physics."
+      },
+      {
+        "slug": "einstein",
+        "focusNote": "Reframes space, time, and gravitation through special and general relativity."
+      },
+      {
+        "slug": "turing",
+        "focusNote": "Defines the universal computing machine and formal foundations of computer science."
+      },
+      {
+        "slug": "katherine-johnson",
+        "focusNote": "Computes orbital trajectories enabling human spaceflight up to the 2020 cutoff."
+      }
+    ]
+  }
+]

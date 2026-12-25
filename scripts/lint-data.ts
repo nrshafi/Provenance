@@ -7,10 +7,12 @@ import {
   validateContextEvents,
   validateEras,
   validateFigureRecord,
+  validateLearningPaths,
   type BlocklistConfig,
   type ContextEvent,
   type EraDefinition,
   type FigureRecord,
+  type LearningPath,
 } from "./schema.ts";
 
 export type DataDirectoryKind = "prophets-and-sahabah" | "curated" | "stubs";
@@ -38,6 +40,7 @@ export interface LintResult {
   blocklist?: BlocklistConfig;
   eras?: EraDefinition[];
   contextEvents?: ContextEvent[];
+  learningPaths?: LearningPath[];
   records: FigureRecord[];
 }
 
@@ -437,6 +440,91 @@ export function lintDataset(options?: { rootDir?: string }): LintResult {
     }
   }
 
+  // 5. Validate learning-paths.json (optional only in legacy fixtures without it)
+  const pathsPath = path.join(dataDir, "learning-paths.json");
+  const relPathsFile = path.relative(rootDir, pathsPath).replace(/\\/g, "/");
+  let learningPaths: LearningPath[] | undefined;
+  if (existsSync(pathsPath)) {
+    const pathsRead = readJsonFile(pathsPath);
+    if (!pathsRead.ok) {
+      errors.push({ file: relPathsFile, rule: "parse", message: pathsRead.error });
+    } else {
+      const validPaths = validateLearningPaths(pathsRead.data);
+      if (!validPaths.ok) {
+        validPaths.errors.forEach((message) =>
+          errors.push({ file: relPathsFile, rule: "schema", message })
+        );
+      } else {
+        learningPaths = validPaths.value;
+        const recordsBySlug = new Map(records.map((rec) => [rec.slug, rec]));
+        for (const lp of learningPaths) {
+          const pathText = [lp.title, lp.subtitle, lp.themeTag].join(" ");
+          if (blocklist) {
+            scanValueForMediaUrls(lp, blocklist.blockedMediaExtensions, relPathsFile, lp.id, lp.id, errors);
+            for (const term of blocklist.blockedSources) {
+              if (matchesBlockedSourceTerm(pathText, term)) {
+                errors.push({
+                  file: relPathsFile,
+                  slug: lp.id,
+                  rule: "blocked-source",
+                  message: `Learning path "${lp.id}" references blocked source term "${term}".`,
+                });
+              }
+            }
+            const matchedDomain = isBlockedDomain(pathText, blocklist.blockedDomains);
+            if (matchedDomain) {
+              errors.push({
+                file: relPathsFile,
+                slug: lp.id,
+                rule: "blocked-domain",
+                message: `Learning path "${lp.id}" references blocked domain "${matchedDomain}".`,
+              });
+            }
+          }
+          lp.steps.forEach((step, sIdx) => {
+            const target = recordsBySlug.get(step.slug);
+            if (!target) {
+              errors.push({
+                file: relPathsFile,
+                slug: lp.id,
+                rule: "learning-path-slug",
+                message: `Learning path "${lp.id}" step[${sIdx}] references unknown slug "${step.slug}".`,
+              });
+            } else if (target.verificationStatus !== "primary_verified") {
+              errors.push({
+                file: relPathsFile,
+                slug: lp.id,
+                rule: "learning-path-unverified",
+                message: `Learning path "${lp.id}" step[${sIdx}] ("${step.slug}") must be primary_verified.`,
+              });
+            }
+            if (blocklist) {
+              for (const term of blocklist.blockedSources) {
+                if (matchesBlockedSourceTerm(step.focusNote, term)) {
+                  errors.push({
+                    file: relPathsFile,
+                    slug: lp.id,
+                    rule: "blocked-source",
+                    message: `Learning path "${lp.id}" step[${sIdx}] references blocked source term "${term}".`,
+                  });
+                }
+              }
+              const stepDomain = isBlockedDomain(step.focusNote, blocklist.blockedDomains);
+              if (stepDomain) {
+                errors.push({
+                  file: relPathsFile,
+                  slug: lp.id,
+                  rule: "blocked-domain",
+                  message: `Learning path "${lp.id}" step[${sIdx}] references blocked domain "${stepDomain}".`,
+                });
+              }
+            }
+          });
+        }
+      }
+    }
+  }
+
   return {
     ok: errors.length === 0,
     errors,
@@ -445,6 +533,7 @@ export function lintDataset(options?: { rootDir?: string }): LintResult {
     blocklist,
     eras,
     contextEvents,
+    learningPaths,
     records,
   };
 }

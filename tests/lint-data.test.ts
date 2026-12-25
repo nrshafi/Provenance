@@ -325,4 +325,65 @@ describe("data citation & chronology linter", () => {
     expect(stub?.brief).toBeNull();
     expect(stub?.citations).toEqual([]);
   });
+
+  test("validates learning paths, rejects unknown/unverified steps, blocked notes, and invalid coordinates", () => {
+    const repoLint = lintDataset({ rootDir: process.cwd() });
+    expect(repoLint.ok).toBe(true);
+    expect(repoLint.learningPaths?.length).toBe(5);
+    const datedWithCoords = repoLint.records.filter(
+      (r) => r.dateKind === "dated" && r.coordinates !== undefined
+    );
+    expect(datedWithCoords.length).toBe(88);
+
+    const dir = createTempRepoCopy();
+    try {
+      writeFileSync(
+        path.join(dir, "data", "learning-paths.json"),
+        JSON.stringify([
+          {
+            id: "bad-path",
+            title: "Bad Path",
+            subtitle: "Testing invalid steps.",
+            themeTag: "QA",
+            recommendedView: "lineage",
+            estimatedMinutes: 5,
+            steps: [
+              { slug: "non-existent-slug", focusNote: "Missing figure." },
+              { slug: "plato", focusNote: "Stub figure with folklore note." },
+            ],
+          },
+        ])
+      );
+      writeFileSync(
+        path.join(dir, "data", "stubs", "bad-coords.json"),
+        JSON.stringify({
+          slug: "bad-coords-fig",
+          name: "Bad Coords",
+          transliterations: [],
+          domain: "scientists_inventors",
+          eraId: "modern-era",
+          region: "Europe",
+          civilization: "Modern",
+          dateKind: "dated",
+          birthYear: 1800,
+          deathYear: 1850,
+          verificationStatus: "seeded_pending",
+          coreWorks: [],
+          brief: null,
+          citations: [],
+          influencedBy: [],
+          influenced: [],
+          coordinates: { lat: 120, lng: 40 },
+        })
+      );
+      const res = lintDataset({ rootDir: dir });
+      expect(res.ok).toBe(false);
+      expect(res.errors.some((e) => e.rule === "learning-path-slug")).toBe(true);
+      expect(res.errors.some((e) => e.rule === "learning-path-unverified")).toBe(true);
+      expect(res.errors.some((e) => e.rule === "blocked-source")).toBe(true);
+      expect(res.errors.some((e) => e.message.includes("coordinates must have finite lat"))).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

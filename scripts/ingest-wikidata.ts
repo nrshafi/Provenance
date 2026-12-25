@@ -18,6 +18,7 @@ export interface RawWikidataRow {
   deathYear: number | null;
   coreWorks?: string[];
   transliterations?: string[];
+  coordinates?: { lat: number; lng: number };
 }
 
 export function slugifyName(name: string): string {
@@ -79,6 +80,15 @@ export function transformWikidataRowToStub(
   const slug = slugifyName(row.label);
   if (!slug) return null;
 
+  const hasValidCoords =
+    row.coordinates !== undefined &&
+    Number.isFinite(row.coordinates.lat) &&
+    Number.isFinite(row.coordinates.lng) &&
+    row.coordinates.lat >= -90 &&
+    row.coordinates.lat <= 90 &&
+    row.coordinates.lng >= -180 &&
+    row.coordinates.lng <= 180;
+
   return {
     slug,
     name: row.label.trim(),
@@ -98,6 +108,7 @@ export function transformWikidataRowToStub(
     citations: [],
     influencedBy: [],
     influenced: [],
+    ...(hasValidCoords ? { coordinates: { lat: row.coordinates!.lat, lng: row.coordinates!.lng } } : {}),
     importedAt,
     seededByScript: true,
   };
