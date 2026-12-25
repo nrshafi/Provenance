@@ -492,7 +492,7 @@ export function TimelineView({
                   return (
                     <div
                       key={seg.era.id}
-                      className="absolute bottom-0 top-0 flex flex-col justify-center overflow-x-clip border-r px-3"
+                      className="absolute bottom-0 top-0 flex flex-col items-start justify-center overflow-x-clip border-r px-3"
                       style={{
                         left: `${seg.xStart}px`,
                         width: `${seg.width}px`,
@@ -500,7 +500,10 @@ export function TimelineView({
                         backgroundColor: seg.era.isSequenceOnly ? "var(--accent-soft)" : "transparent",
                       }}
                     >
-                      <div className="sticky left-[196px] inline-flex max-w-full flex-col">
+                      <div
+                        className="sticky left-[200px] inline-flex w-fit flex-col"
+                        style={{ maxWidth: `${Math.max(120, Math.min(seg.width - 24, 340))}px` }}
+                      >
                         <div className="truncate font-display text-xs font-semibold" style={{ color: seg.era.isSequenceOnly ? "var(--domain-prophets)" : "var(--text-primary)" }}>
                           {seg.era.label}
                         </div>
