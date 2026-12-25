@@ -1,0 +1,234 @@
+import type { CompactFigureIndexEntry, DomainId } from "../../scripts/schema.ts";
+import type { LineageEdge } from "./lineage-graph.ts";
+import {
+  continuousToHistorical,
+  DEFAULT_UNKNOWN_LIFESPAN_YEARS,
+  historicalToContinuous,
+} from "./timeline-math.ts";
+
+export const MAP_WIDTH = 1200;
+export const MAP_HEIGHT = 560;
+export const MIN_LNG = -180;
+export const MAX_LNG = 180;
+export const MIN_LAT = -56;
+export const MAX_LAT = 78;
+
+export interface MapRegionPreset {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export const MAP_REGION_PRESETS: MapRegionPreset[] = [
+  { id: "global", label: "Global", x: 0, y: 0, width: MAP_WIDTH, height: MAP_HEIGHT },
+  { id: "arabia-levant", label: "Arabia & Levant", x: 665, y: 155, width: 145, height: 120 },
+  { id: "persia-central-asia", label: "Persia & Central Asia", x: 715, y: 110, width: 175, height: 140 },
+  { id: "mediterranean-europe", label: "Mediterranean & Europe", x: 520, y: 55, width: 225, height: 165 },
+  { id: "south-east-asia", label: "South & East Asia", x: 805, y: 135, width: 265, height: 185 },
+  { id: "africa", label: "Africa", x: 510, y: 165, width: 235, height: 245 },
+  { id: "americas", label: "Americas", x: 125, y: 50, width: 325, height: 390 },
+];
+
+export interface MapCluster {
+  id: string;
+  x: number;
+  y: number;
+  lat: number;
+  lng: number;
+  figures: CompactFigureIndexEntry[];
+  primaryDomain: DomainId;
+  domainCounts: Partial<Record<DomainId, number>>;
+  label: string;
+}
+
+export interface MapInfluenceArc {
+  id: string;
+  sourceSlug: string;
+  targetSlug: string;
+  d: string;
+  lengthPx: number;
+}
+
+export function projectLatLng(
+  lat: number,
+  lng: number,
+  width = MAP_WIDTH,
+  height = MAP_HEIGHT
+): { x: number; y: number } {
+  const clampedLng = Math.max(MIN_LNG, Math.min(MAX_LNG, lng));
+  const clampedLat = Math.max(MIN_LAT, Math.min(MAX_LAT, lat));
+  const x = ((clampedLng - MIN_LNG) / (MAX_LNG - MIN_LNG)) * width;
+  const y = ((MAX_LAT - clampedLat) / (MAX_LAT - MIN_LAT)) * height;
+  return { x, y };
+}
+
+function getLabelFromFigures(figures: CompactFigureIndexEntry[]): string {
+  const first = figures[0];
+  if (!first) return "Location";
+  const parenMatch = /\(([^)]+)\)/.exec(first.region);
+  if (parenMatch?.[1]) return parenMatch[1];
+  return first.region.split("&")[0]?.trim() || first.region;
+}
+
+export function clusterMapFigures(
+  figures: CompactFigureIndexEntry[],
+  zoomScale = 1,
+  width = MAP_WIDTH,
+  height = MAP_HEIGHT
+): {
+  clusters: MapCluster[];
+  plottedCount: number;
+  unplottedCount: number;
+} {
+  const geocoded = figures.filter((f) => f.coordinates !== undefined);
+  const unplottedCount = figures.length - geocoded.length;
+  const threshold = 22 / Math.max(1, zoomScale);
+
+  const sorted = [...geocoded].sort((a, b) => a.slug.localeCompare(b.slug));
+  const buckets: {
+    sumX: number;
+    sumY: number;
+    sumLat: number;
+    sumLng: number;
+    figures: CompactFigureIndexEntry[];
+  }[] = [];
+
+  for (const fig of sorted) {
+    const coords = fig.coordinates!;
+    const pt = projectLatLng(coords.lat, coords.lng, width, height);
+    let matched = buckets.find((bucket) => {
+      const cx = bucket.sumX / bucket.figures.length;
+      const cy = bucket.sumY / bucket.figures.length;
+      return Math.hypot(pt.x - cx, pt.y - cy) <= threshold;
+    });
+    if (matched) {
+      matched.sumX += pt.x;
+      matched.sumY += pt.y;
+      matched.sumLat += coords.lat;
+      matched.sumLng += coords.lng;
+      matched.figures.push(fig);
+    } else {
+      buckets.push({
+        sumX: pt.x,
+        sumY: pt.y,
+        sumLat: coords.lat,
+        sumLng: coords.lng,
+        figures: [fig],
+      });
+    }
+  }
+
+  const clusters: MapCluster[] = buckets.map((b) => {
+    const count = b.figures.length;
+    const domainCounts: Partial<Record<DomainId, number>> = {};
+    for (const fig of b.figures) {
+      domainCounts[fig.domain] = (domainCounts[fig.domain] ?? 0) + 1;
+    }
+    const primaryDomain = (Object.entries(domainCounts).sort(
+      (a, bEntry) => (bEntry[1] ?? 0) - (a[1] ?? 0) || a[0].localeCompare(bEntry[0])
+    )[0]?.[0] ?? "scientists_inventors") as DomainId;
+
+    return {
+      id: b.figures.map((f) => f.slug).slice(0, 3).join("-") + (count > 3 ? `-${count}` : ""),
+      x: b.sumX / count,
+      y: b.sumY / count,
+      lat: b.sumLat / count,
+      lng: b.sumLng / count,
+      figures: [...b.figures].sort((a, c) => a.name.localeCompare(c.name)),
+      primaryDomain,
+      domainCounts,
+      label: getLabelFromFigures(b.figures),
+    };
+  });
+
+  clusters.sort((a, b) => b.figures.length - a.figures.length || a.label.localeCompare(b.label));
+
+  return {
+    clusters,
+    plottedCount: geocoded.length,
+    unplottedCount,
+  };
+}
+
+export function buildMapInfluenceArcs(
+  figures: CompactFigureIndexEntry[],
+  edges: LineageEdge[],
+  focusSlug: string | null,
+  width = MAP_WIDTH,
+  height = MAP_HEIGHT,
+  maxGlobalArcs = 38
+): MapInfluenceArc[] {
+  const bySlug = new Map<string, CompactFigureIndexEntry>();
+  for (const fig of figures) {
+    if (fig.coordinates) bySlug.set(fig.slug, fig);
+  }
+
+  const arcs: MapInfluenceArc[] = [];
+  for (const edge of edges) {
+    if (focusSlug && edge.source !== focusSlug && edge.target !== focusSlug) continue;
+    const src = bySlug.get(edge.source);
+    const dst = bySlug.get(edge.target);
+    if (!src?.coordinates || !dst?.coordinates) continue;
+    const p1 = projectLatLng(src.coordinates.lat, src.coordinates.lng, width, height);
+    const p2 = projectLatLng(dst.coordinates.lat, dst.coordinates.lng, width, height);
+    const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    if (dist < 10) continue;
+
+    const midX = (p1.x + p2.x) / 2;
+    const midY = (p1.y + p2.y) / 2;
+    const lift = Math.min(72, Math.max(14, dist * 0.22));
+    const ctrlY = Math.max(8, midY - lift);
+    const d = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${midX.toFixed(1)} ${ctrlY.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    arcs.push({
+      id: `${edge.source}->${edge.target}`,
+      sourceSlug: edge.source,
+      targetSlug: edge.target,
+      d,
+      lengthPx: dist,
+    });
+  }
+
+  if (!focusSlug && arcs.length > maxGlobalArcs) {
+    arcs.sort((a, b) => b.lengthPx - a.lengthPx || a.id.localeCompare(b.id));
+    return arcs.slice(0, maxGlobalArcs);
+  }
+  return arcs;
+}
+
+/** Filters figures whose lifespan overlaps [year - windowYears, year + windowYears], skipping year 0. */
+export function filterFiguresByMapYear(
+  figures: CompactFigureIndexEntry[],
+  year: number | null,
+  windowYears = 0
+): CompactFigureIndexEntry[] {
+  if (year === null) return figures;
+  if (year === 0) return [];
+  const centerC = historicalToContinuous(year);
+  const minC = centerC - windowYears;
+  const maxC = centerC + windowYears;
+
+  return figures.filter((fig) => {
+    if (fig.dateKind !== "dated" || fig.deathYear === null) return false;
+    const deathC = historicalToContinuous(fig.deathYear);
+    const birthC =
+      fig.birthYear !== null
+        ? historicalToContinuous(fig.birthYear)
+        : Math.max(historicalToContinuous(-650), deathC - DEFAULT_UNKNOWN_LIFESPAN_YEARS);
+    return birthC <= maxC && deathC >= minC;
+  });
+}
+
+/** Steps a map scrubber slider index smoothly over historical years without ever returning 0. */
+export function mapSliderValueToYear(val: number): number {
+  const clamped = Math.max(-650, Math.min(2020, Math.round(val)));
+  return clamped === 0 ? 1 : clamped;
+}
+
+export function stepHistoricalYear(year: number, delta: number): number {
+  const nextC = historicalToContinuous(year) + delta;
+  const bounded = Math.max(historicalToContinuous(-650), Math.min(historicalToContinuous(2020), nextC));
+  return continuousToHistorical(bounded);
+}

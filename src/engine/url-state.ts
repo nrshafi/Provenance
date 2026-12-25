@@ -1,7 +1,7 @@
 import { DOMAIN_IDS, type DomainId } from "../../scripts/schema.ts";
 import type { ZoomTier } from "./timeline-math.ts";
 
-export type ViewMode = "timeline" | "grid";
+export type ViewMode = "timeline" | "lineage" | "map" | "grid";
 export type LaneGroupBy = "domain" | "region" | "civilization";
 
 export interface UrlState {
@@ -17,6 +17,8 @@ export interface UrlState {
   dualDate: boolean;
   bookmarkedOnly: boolean;
   figure: string | null;
+  path: string | null;
+  focus: string | null;
 }
 
 export const DEFAULT_URL_STATE: UrlState = {
@@ -32,10 +34,14 @@ export const DEFAULT_URL_STATE: UrlState = {
   dualDate: false,
   bookmarkedOnly: false,
   figure: null,
+  path: null,
+  focus: null,
 };
 
+const SLUG_PARAM_PATTERN = /^[a-z0-9-]+$/i;
+
 function isViewMode(v: string | null): v is ViewMode {
-  return v === "timeline" || v === "grid";
+  return v === "timeline" || v === "lineage" || v === "map" || v === "grid";
 }
 
 function isZoomTier(v: string | null): v is ZoomTier {
@@ -52,6 +58,12 @@ function parseList(raw: string | null): string[] {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
+}
+
+function parseSlugParam(raw: string | null): string | null {
+  const clean = raw?.trim() ?? "";
+  if (!clean || !SLUG_PARAM_PATTERN.test(clean)) return null;
+  return clean.toLowerCase();
 }
 
 export function parseUrlState(search: string, pathname = "/"): UrlState {
@@ -80,13 +92,16 @@ export function parseUrlState(search: string, pathname = "/"): UrlState {
   const bookmarkedOnly = params.get("saved") === "1" || params.get("saved") === "true";
 
   // Support both ?figure=slug and /figure/slug deep links
-  let figure = params.get("figure")?.trim() || null;
+  let figure = parseSlugParam(params.get("figure"));
   if (!figure) {
     const pathMatch = /^\/figure\/([a-z0-9-]+)\/?$/i.exec(pathname);
     if (pathMatch?.[1]) {
       figure = pathMatch[1].toLowerCase();
     }
   }
+
+  const pathParam = parseSlugParam(params.get("path"));
+  const focus = parseSlugParam(params.get("focus"));
 
   return {
     view: isViewMode(viewRaw) ? viewRaw : DEFAULT_URL_STATE.view,
@@ -101,6 +116,8 @@ export function parseUrlState(search: string, pathname = "/"): UrlState {
     dualDate,
     bookmarkedOnly,
     figure,
+    path: pathParam,
+    focus,
   };
 }
 
@@ -118,6 +135,8 @@ export function serializeUrlState(state: UrlState): string {
   if (state.dualDate) params.set("dual", "1");
   if (state.bookmarkedOnly) params.set("saved", "1");
   if (state.figure) params.set("figure", state.figure);
+  if (state.path) params.set("path", state.path);
+  if (state.focus) params.set("focus", state.focus);
 
   const qs = params.toString();
   return qs ? `/?${qs}` : "/";
