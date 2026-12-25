@@ -236,6 +236,8 @@ export function TopBar({
           </svg>
           <input
             ref={searchInputRef}
+            id="atlas-search"
+            name="q"
             type="search"
             value={urlState.q}
             onChange={(e) => updateState({ q: e.target.value }, "replace")}
@@ -389,6 +391,8 @@ export function TopBar({
         {/* Selectors */}
         <div className="flex flex-wrap items-center gap-2 md:ml-auto">
           <select
+            id="filter-era"
+            name="era"
             aria-label="Filter by era"
             value={urlState.era ?? ""}
             onChange={(e) => updateState({ era: e.target.value || null }, "push")}
@@ -408,6 +412,8 @@ export function TopBar({
           </select>
 
           <select
+            id="filter-region"
+            name="region"
             aria-label="Filter by region"
             value={urlState.regions[0] ?? ""}
             onChange={(e) =>
@@ -430,6 +436,8 @@ export function TopBar({
 
           {urlState.view === "timeline" && (
             <select
+              id="filter-group"
+              name="group"
               aria-label="Group swimlanes by"
               value={urlState.groupBy}
               onChange={(e) =>

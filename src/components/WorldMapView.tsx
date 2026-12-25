@@ -243,6 +243,7 @@ export function WorldMapView({
           </label>
           <input
             id="map-year-slider"
+            name="sliceYear"
             type="range"
             min={-650}
             max={2020}
@@ -515,8 +516,10 @@ export function WorldMapView({
                             {fig.name}
                           </div>
                           {fig.arabicName && (
-                            <div dir="rtl" lang="ar" className="font-arabic text-xs" style={{ color: "var(--text-secondary)" }}>
-                              {fig.arabicName}
+                            <div className="text-left">
+                              <span dir="rtl" lang="ar" className="font-arabic inline-block text-xs" style={{ color: "var(--text-secondary)" }}>
+                                {fig.arabicName}
+                              </span>
                             </div>
                           )}
                         </div>

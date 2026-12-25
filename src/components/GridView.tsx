@@ -73,9 +73,11 @@ export function GridView({
           </p>
         </div>
 
-        <label className="flex items-center gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="grid-sort" className="flex items-center gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
           <span>Sort</span>
           <select
+            id="grid-sort"
+            name="sort"
             value={sortMode}
             onChange={(e) => {
               setSortMode(e.target.value as SortMode);

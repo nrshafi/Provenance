@@ -65,7 +65,49 @@ export function projectLatLng(
   return { x, y };
 }
 
-function getLabelFromFigures(figures: CompactFigureIndexEntry[]): string {
+function resolveClusterLabel(
+  lat: number,
+  lng: number,
+  figures: CompactFigureIndexEntry[]
+): string {
+  const count = figures.length;
+  if (count === 1) {
+    const slug = figures[0]?.slug;
+    if (slug === "ibn-al-haytham") return "Cairo";
+    if (slug === "al-azami") return "Riyadh";
+    if (slug === "rumi") return "Konya";
+    if (slug === "einstein") return "Princeton";
+    if (slug === "al-shafii") return "Cairo";
+    if (slug === "al-farabi") return "Damascus";
+    if (slug === "ibn-khaldun") return "Tunis";
+    if (slug === "ibn-arabi") return "Murcia & Damascus";
+    if (slug === "ibn-battuta") return "Tangier";
+    if (slug === "zheng-he") return "Nanjing";
+    const first = figures[0];
+    if (!first) return "Location";
+    const parenMatches = [...first.region.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]).filter(Boolean);
+    if (parenMatches.length === 1 && parenMatches[0]) return parenMatches[0];
+    const parts = first.region.split("&").map((s) => s.trim()).filter(Boolean);
+    return parts[parts.length - 1] ?? first.region;
+  }
+
+  // Disambiguate multi-figure geographic clusters using centroid coordinates
+  if (lat >= 35 && lat <= 43 && lng >= -80 && lng <= -70) return "US East Coast";
+  if (lat >= 48 && lat <= 55 && lng >= -4 && lng <= 9) return "Western Europe";
+  if (lat >= 53 && lat <= 57 && lng >= 17 && lng <= 23) return "Baltic & Prussia";
+  if (lat >= 44 && lat <= 52 && lng >= 9 && lng <= 16) return "Central Europe & N. Italy";
+  if (lat >= 34 && lat <= 40 && lng >= -7 && lng <= 1) return "Iberia & Morocco";
+  if (lat >= 36 && lat <= 43 && lng >= 9 && lng <= 17) return "Italy, Sicily & Tunis";
+  if (lat >= 36 && lat <= 43 && lng >= 22 && lng <= 30) return "Athens & Istanbul";
+  if (lat >= 28 && lat <= 33 && lng >= 28 && lng <= 33) return "Egypt (Cairo & Alexandria)";
+  if (lat >= 31 && lat <= 35 && lng >= 34 && lng <= 38) return "Levant (Damascus & Jerusalem)";
+  if (lat >= 21 && lat <= 26 && lng >= 38 && lng <= 42) return "Hijaz (Makkah & Madinah)";
+  if (lat >= 31 && lat <= 36 && lng >= 42 && lng <= 47) return "Iraq (Baghdad & Kufa)";
+  if (lat >= 35 && lat <= 43 && lng >= 56 && lng <= 66) return "Khurasan & Transoxiana";
+  if (lat >= 24 && lat <= 29 && lng >= 74 && lng <= 80) return "Northern India";
+  if (lat >= 24 && lat <= 28 && lng >= 82 && lng <= 88) return "Patna (Kusumapura)";
+  if (lat >= 30 && lat <= 38 && lng >= 110 && lng <= 122) return "Eastern China";
+
   const first = figures[0];
   if (!first) return "Location";
   const parenMatch = /\(([^)]+)\)/.exec(first.region);
@@ -131,16 +173,18 @@ export function clusterMapFigures(
       (a, bEntry) => (bEntry[1] ?? 0) - (a[1] ?? 0) || a[0].localeCompare(bEntry[0])
     )[0]?.[0] ?? "scientists_inventors") as DomainId;
 
+    const lat = b.sumLat / count;
+    const lng = b.sumLng / count;
     return {
       id: b.figures.map((f) => f.slug).slice(0, 3).join("-") + (count > 3 ? `-${count}` : ""),
       x: b.sumX / count,
       y: b.sumY / count,
-      lat: b.sumLat / count,
-      lng: b.sumLng / count,
+      lat,
+      lng,
       figures: [...b.figures].sort((a, c) => a.name.localeCompare(c.name)),
       primaryDomain,
       domainCounts,
-      label: getLabelFromFigures(b.figures),
+      label: resolveClusterLabel(lat, lng, b.figures),
     };
   });
 

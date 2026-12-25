@@ -219,6 +219,7 @@ export function LineageView({
               </label>
               <select
                 id="lineage-focus-select"
+                name="focus"
                 value={effectiveFocusSlug ?? ""}
                 onChange={(e) => onChangeFocus(e.target.value || null)}
                 className="min-h-[34px] max-w-[180px] rounded border px-2 text-[11px] md:min-h-[26px]"
@@ -236,6 +237,8 @@ export function LineageView({
               </select>
 
               <select
+                id="lineage-hops-select"
+                name="hops"
                 aria-label="Hop depth"
                 value={String(maxHops)}
                 onChange={(e) => setMaxHops(Number(e.target.value))}
@@ -348,9 +351,11 @@ export function LineageView({
 
         {traceOpen && (
           <div className="flex flex-wrap items-center gap-2 border-t pt-2" style={{ borderColor: "var(--border-subtle)" }}>
-            <label className="flex items-center gap-1.5 text-[11px]" style={{ color: "var(--text-secondary)" }}>
+            <label htmlFor="lineage-trace-from" className="flex items-center gap-1.5 text-[11px]" style={{ color: "var(--text-secondary)" }}>
               <span>From</span>
               <select
+                id="lineage-trace-from"
+                name="traceFrom"
                 value={traceFrom}
                 onChange={(e) => setTraceFrom(e.target.value)}
                 className="min-h-[32px] max-w-[160px] rounded border px-2 text-[11px] md:min-h-[26px]"
@@ -361,9 +366,11 @@ export function LineageView({
                 ))}
               </select>
             </label>
-            <label className="flex items-center gap-1.5 text-[11px]" style={{ color: "var(--text-secondary)" }}>
+            <label htmlFor="lineage-trace-to" className="flex items-center gap-1.5 text-[11px]" style={{ color: "var(--text-secondary)" }}>
               <span>To</span>
               <select
+                id="lineage-trace-to"
+                name="traceTo"
                 value={traceTo}
                 onChange={(e) => setTraceTo(e.target.value)}
                 className="min-h-[32px] max-w-[160px] rounded border px-2 text-[11px] md:min-h-[26px]"
@@ -426,8 +433,10 @@ export function LineageView({
               {focusFigure.name}
             </h1>
             {focusFigure.arabicName && (
-              <div dir="rtl" lang="ar" className="font-arabic text-base" style={{ color: "var(--text-secondary)" }}>
-                {focusFigure.arabicName}
+              <div className="text-left">
+                <span dir="rtl" lang="ar" className="font-arabic inline-block text-base" style={{ color: "var(--text-secondary)" }}>
+                  {focusFigure.arabicName}
+                </span>
               </div>
             )}
             <div className="font-mono-tabular mt-1 text-[11px]" style={{ color: "var(--text-secondary)" }}>
