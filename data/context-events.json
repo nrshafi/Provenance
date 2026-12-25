@@ -1,0 +1,182 @@
+[
+  {
+    "id": "achaemenid-empire",
+    "label": "Achaemenid Empire",
+    "startYear": -550,
+    "endYear": -330,
+    "region": "Persia & Near East",
+    "kind": "empire",
+    "note": "First Persian imperial administration spanning Egypt to the Indus Valley."
+  },
+  {
+    "id": "classical-athens",
+    "label": "Classical Athens",
+    "startYear": -480,
+    "endYear": -323,
+    "region": "Mediterranean",
+    "kind": "institution",
+    "note": "Civic schools of philosophy, drama, geometry, and historiography."
+  },
+  {
+    "id": "maurya-empire",
+    "label": "Maurya Empire",
+    "startYear": -322,
+    "endYear": -185,
+    "region": "South Asia",
+    "kind": "empire",
+    "note": "Unified much of the Indian subcontinent and spread stone-inscribed edicts."
+  },
+  {
+    "id": "han-dynasty",
+    "label": "Han Dynasty",
+    "startYear": -202,
+    "endYear": 220,
+    "region": "East Asia",
+    "kind": "empire",
+    "note": "Standardized civil bureaucracy, papermaking, and Silk Road trade networks."
+  },
+  {
+    "id": "roman-empire",
+    "label": "Roman Empire",
+    "startYear": -27,
+    "endYear": 476,
+    "region": "Mediterranean & Europe",
+    "kind": "empire",
+    "note": "Mediterranean legal, civic, and road infrastructure across three continents."
+  },
+  {
+    "id": "sasanian-empire",
+    "label": "Sasanian Empire",
+    "startYear": 224,
+    "endYear": 651,
+    "region": "Persia & Iraq",
+    "kind": "empire",
+    "note": "Late antique Iranian empire hosting the Academy of Gundeshapur."
+  },
+  {
+    "id": "hijrah-event",
+    "label": "The Hijrah (1 AH)",
+    "startYear": 622,
+    "endYear": 622,
+    "region": "Arabia",
+    "kind": "event",
+    "note": "Migration from Makkah to Madinah establishing the Islamic calendar epoch."
+  },
+  {
+    "id": "tang-dynasty",
+    "label": "Tang Dynasty",
+    "startYear": 618,
+    "endYear": 907,
+    "region": "East Asia",
+    "kind": "empire",
+    "note": "Cosmopolitan Chinese dynasty advancing woodblock printing and civil exams."
+  },
+  {
+    "id": "rashidun-caliphate",
+    "label": "Rashidun Caliphate",
+    "startYear": 632,
+    "endYear": 661,
+    "region": "Arabia & Levant",
+    "kind": "empire",
+    "note": "First four caliphs; codification of the written Quranic mushaf."
+  },
+  {
+    "id": "umayyad-caliphate",
+    "label": "Umayyad Caliphate",
+    "startYear": 661,
+    "endYear": 750,
+    "region": "Levant & North Africa",
+    "kind": "empire",
+    "note": "Damascus-centered administration linking Iberia to Transoxiana."
+  },
+  {
+    "id": "abbasid-bayt-al-hikmah",
+    "label": "Abbasid Caliphate & Bayt al-Hikmah",
+    "startYear": 750,
+    "endYear": 1258,
+    "region": "Iraq & Persia",
+    "kind": "empire",
+    "note": "Baghdad center of translation, mathematics, medicine, and jurisprudence."
+  },
+  {
+    "id": "al-qarawiyyin",
+    "label": "al-Qarawiyyin (859 CE)",
+    "startYear": 859,
+    "endYear": 859,
+    "region": "North Africa",
+    "kind": "institution",
+    "note": "Endowed by Fatima al-Fihri in Fez as a mosque and teaching center."
+  },
+  {
+    "id": "song-dynasty",
+    "label": "Song Dynasty",
+    "startYear": 960,
+    "endYear": 1279,
+    "region": "East Asia",
+    "kind": "empire",
+    "note": "Magnetic compass navigation, movable clay type, and astronomical clocks."
+  },
+  {
+    "id": "siege-of-baghdad",
+    "label": "Siege of Baghdad (1258)",
+    "startYear": 1258,
+    "endYear": 1258,
+    "region": "Iraq",
+    "kind": "event",
+    "note": "End of the Abbasid Caliphate in Baghdad during the Mongol campaign."
+  },
+  {
+    "id": "mali-empire",
+    "label": "Mali Empire",
+    "startYear": 1235,
+    "endYear": 1600,
+    "region": "West Africa",
+    "kind": "empire",
+    "note": "Trans-Saharan trade state anchoring Timbuktu manuscript scholarship."
+  },
+  {
+    "id": "ottoman-empire",
+    "label": "Ottoman Empire",
+    "startYear": 1299,
+    "endYear": 1922,
+    "region": "Anatolia & Mediterranean",
+    "kind": "empire",
+    "note": "Six-century imperial state spanning southeastern Europe, Levant, and North Africa."
+  },
+  {
+    "id": "gutenberg-press",
+    "label": "Movable-Type Press (c. 1450)",
+    "startYear": 1450,
+    "endYear": 1450,
+    "region": "Central Europe",
+    "kind": "event",
+    "note": "Mechanical metal movable type accelerates European book production."
+  },
+  {
+    "id": "mughal-empire",
+    "label": "Mughal Empire",
+    "startYear": 1526,
+    "endYear": 1857,
+    "region": "South Asia",
+    "kind": "empire",
+    "note": "Early modern South Asian empire uniting Persianate art, law, and architecture."
+  },
+  {
+    "id": "industrial-revolution",
+    "label": "Industrial Revolution",
+    "startYear": 1760,
+    "endYear": 1850,
+    "region": "Western Europe",
+    "kind": "event",
+    "note": "Steam power, mechanized manufacturing, and railway networks scale output."
+  },
+  {
+    "id": "computing-space-era",
+    "label": "Computing & Spaceflight Era",
+    "startYear": 1945,
+    "endYear": 2020,
+    "region": "Global",
+    "kind": "event",
+    "note": "Electronic digital computers, orbital mechanics, and global information networks."
+  }
+]

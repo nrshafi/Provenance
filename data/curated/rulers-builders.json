@@ -1,0 +1,397 @@
+[
+  {
+    "slug": "cyrus-the-great",
+    "name": "Cyrus II (Cyrus the Great)",
+    "transliterations": ["Cyrus", "Kurush"],
+    "domain": "rulers_builders",
+    "eraId": "classical-antiquity",
+    "region": "Persia & Near East",
+    "civilization": "Achaemenid Empire",
+    "dateKind": "dated",
+    "birthYear": -600,
+    "deathYear": -530,
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Cyrus Cylinder (Akkadian cuneiform edict, c. 539 BCE)"],
+    "brief": {
+      "whoTheyWere": "Founder of the Achaemenid Persian Empire uniting Media, Lydia, and Babylon.",
+      "whatTheyContributed": "Governed diverse provinces through local satraps and documented the return of displaced populations and restoration of local sanctuaries on the clay Cyrus Cylinder.",
+      "whyStillKnown": "Both Persian inscriptions and classical Greek historians describe a pragmatic model of multi-ethnic imperial governance.",
+      "shapedLaterLife": "Provided an early precedent for decentralized provincial rule and toleration of local religious customs."
+    },
+    "citations": [
+      { "title": "Cyrus Cylinder (BM 90920)", "sourceType": "archive", "location": "British Museum, Babylon c. 539 BCE" },
+      { "title": "Histories", "author": "Herodotus", "sourceType": "primary_chronicle", "location": "Book I" }
+    ],
+    "influencedBy": [],
+    "influenced": ["ashoka"],
+    "coordinates": { "lat": 30.1945, "lng": 53.1670 }
+  },
+  {
+    "slug": "ashoka",
+    "name": "Ashoka Maurya",
+    "transliterations": ["Asoka", "Ashoka the Great"],
+    "domain": "rulers_builders",
+    "eraId": "classical-antiquity",
+    "region": "South Asia",
+    "civilization": "Maurya Empire",
+    "dateKind": "dated",
+    "birthYear": -304,
+    "deathYear": -232,
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Major Rock Edicts and Pillar Edicts (Prakrit, Greek, Aramaic)"],
+    "brief": {
+      "whoTheyWere": "Third Mauryan emperor who ruled across most of the Indian subcontinent from Pataliputra.",
+      "whatTheyContributed": "Following the devastation of the Kalinga campaign, issued bilingual public stone edicts endorsing non-violence, religious forbearance, roadside trees, wells, and medical care for travelers and animals.",
+      "whyStillKnown": "Surviving stone inscriptions provide direct contemporary evidence of his policy turn and administrative ethics.",
+      "shapedLaterLife": "His Sarnath lion capital emblem was adopted directly in modern India's civic iconography."
+    },
+    "citations": [
+      { "title": "Major Rock Edict XIII (Kalinga) & Edict XII", "author": "Emperor Ashoka", "sourceType": "archive", "location": "Epigraphia Indica / Hultzsch Corpus Inscriptionum Indicarum Vol. I" }
+    ],
+    "influencedBy": ["cyrus-the-great"],
+    "influenced": ["akbar"],
+    "coordinates": { "lat": 25.5941, "lng": 85.1376 }
+  },
+  {
+    "slug": "augustus",
+    "name": "Augustus",
+    "transliterations": ["Octavian", "Gaius Octavius", "Caesar Augustus"],
+    "domain": "rulers_builders",
+    "eraId": "classical-antiquity",
+    "region": "Mediterranean (Rome)",
+    "civilization": "Roman Empire",
+    "dateKind": "dated",
+    "birthYear": -63,
+    "deathYear": 14,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Res Gestae Divi Augusti (14 CE)"],
+    "brief": {
+      "whoTheyWere": "First Roman emperor who ended decades of civil war by establishing the Principate across Rome and its provinces.",
+      "whatTheyContributed": "Reformed provincial taxation, organized a standing professional army, constructed roads and aqueducts, and founded the Pax Romana period of Mediterranean trade stability.",
+      "whyStillKnown": "Spanning 63 BCE to 14 CE, his forty-one-year reign bridges the Roman Republic into the imperial Mediterranean world.",
+      "shapedLaterLife": "Roman administrative law, urban road planning, and census registers set templates across Europe and the Levant."
+    },
+    "citations": [
+      { "title": "Res Gestae Divi Augusti", "author": "Augustus (Monumentum Ancyranum)", "sourceType": "archive", "location": "Ankara inscription, 14 CE" }
+    ],
+    "influencedBy": [],
+    "influenced": ["charlemagne"],
+    "coordinates": { "lat": 41.9028, "lng": 12.4964 }
+  },
+  {
+    "slug": "tang-taizong",
+    "name": "Emperor Taizong of Tang",
+    "transliterations": ["Li Shimin", "Tang Taizong"],
+    "domain": "rulers_builders",
+    "eraId": "early-islam",
+    "region": "East Asia (Chang'an)",
+    "civilization": "Tang Dynasty China",
+    "dateKind": "dated",
+    "birthYear": 598,
+    "deathYear": 649,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Reign of Zhenguan governance archive (Zhenguan Zhengyao)"],
+    "brief": {
+      "whoTheyWere": "Second emperor of the Tang dynasty who consolidated northern and western China from the cosmopolitan capital Chang'an.",
+      "whatTheyContributed": "Institutionalized merit-based civil service examinations, lowered rural tax burdens, welcomed criticism from court advisors such as Wei Zheng, and stabilized Silk Road commerce.",
+      "whyStillKnown": "His reign period (Zhenguan) is cited across East Asian statecraft treatises as a model of consultative rule.",
+      "shapedLaterLife": "Merit-based written examinations became a defining administrative institution in East Asia and later inspired global civil service reform."
+    },
+    "citations": [
+      { "title": "Zhenguan Zhengyao (Essentials of Governance in the Zhenguan Period)", "author": "Wu Jing", "sourceType": "primary_chronicle", "location": "Tang dynasty compilation, early 8th century" }
+    ],
+    "influencedBy": ["confucius"],
+    "influenced": [],
+    "coordinates": { "lat": 34.3416, "lng": 108.9398 }
+  },
+  {
+    "slug": "umar-ibn-abd-al-aziz",
+    "name": "Umar ibn Abd al-Aziz",
+    "arabicName": "عمر بن عبد العزيز",
+    "transliterations": ["Umar II", "Omar II"],
+    "domain": "rulers_builders",
+    "eraId": "early-islam",
+    "region": "Levant (Damascus)",
+    "civilization": "Umayyad Caliphate",
+    "dateKind": "dated",
+    "birthYear": 682,
+    "deathYear": 720,
+    "birthHijri": "61 AH",
+    "deathHijri": "101 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Official order for state-sponsored written hadith compilation", "Fiscal reform edicts"],
+    "brief": {
+      "whoTheyWere": "Eighth Umayyad Caliph and former governor of Madinah whose short reign (717 to 720 CE) focused on fiscal restraint and legal equity.",
+      "whatTheyContributed": "Returned wrongfully seized lands to the treasury, ended discriminatory taxation on new converts, curtailed court extravagance, and formally commissioned Abu Bakr ibn Hazm and Ibn Shihab al-Zuhri to record hadith in writing.",
+      "whyStillKnown": "Chronicles contrast his administrative austerity and written justice mandates against standard dynastic governance.",
+      "shapedLaterLife": "Directly catalyzed the transition from predominantly oral hadith circles to written regional anthologies."
+    },
+    "citations": [
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 3 (Knowledge), chapter on writing knowledge (letter of Umar ibn Abd al-Aziz)" },
+      { "title": "Sirat Umar ibn Abd al-Aziz", "author": "Ibn Abd al-Hakam", "sourceType": "primary_chronicle", "location": "Fiscal and judicial decrees" }
+    ],
+    "influencedBy": ["umar-ibn-al-khattab"],
+    "influenced": ["malik-ibn-anas", "al-bukhari"],
+    "coordinates": { "lat": 33.5138, "lng": 36.2765 }
+  },
+  {
+    "slug": "harun-al-rashid",
+    "name": "Harun al-Rashid",
+    "arabicName": "هارون الرشيد",
+    "transliterations": ["Harun al-Rashid", "Haroon"],
+    "domain": "rulers_builders",
+    "eraId": "golden-age",
+    "region": "Iraq (Baghdad)",
+    "civilization": "Abbasid Caliphate",
+    "dateKind": "dated",
+    "birthYear": 763,
+    "deathYear": 809,
+    "birthHijri": "145 AH",
+    "deathHijri": "193 AH",
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Patronage of Baghdad library and diplomatic exchanges with Tang China and Charlemagne"],
+    "brief": {
+      "whoTheyWere": "Fifth Abbasid Caliph presiding over Baghdad near the height of its commercial, diplomatic, and scholarly networks.",
+      "whatTheyContributed": "Expanded the royal library collection (Khizanat al-Hikmah) that developed into Bayt al-Hikmah under al-Ma'mun, patronized jurists such as Abu Yusuf, and maintained diplomatic ties with Charlemagne.",
+      "whyStillKnown": "Documented in al-Tabari and Frankish royal annals for trade reach, public hospitals, and scholarly patronage.",
+      "shapedLaterLife": "Provided the institutional library base supporting al-Khwarizmi and the Abbasid translation movement."
+    },
+    "citations": [
+      { "title": "Tarikh al-Rusul wa al-Muluk", "author": "Abu Ja'far al-Tabari", "sourceType": "primary_chronicle", "location": "Events of 170 AH to 193 AH" },
+      { "title": "Kitab al-Kharaj", "author": "Abu Yusuf", "sourceType": "primary_treatise", "location": "Commissioned by Harun al-Rashid" }
+    ],
+    "influencedBy": ["abu-hanifa"],
+    "influenced": ["al-khwarizmi"],
+    "coordinates": { "lat": 33.3152, "lng": 44.3661 }
+  },
+  {
+    "slug": "charlemagne",
+    "name": "Charlemagne",
+    "transliterations": ["Charles the Great", "Carolus Magnus"],
+    "domain": "rulers_builders",
+    "eraId": "golden-age",
+    "region": "Western Europe (Aachen)",
+    "civilization": "Carolingian Empire",
+    "dateKind": "dated",
+    "birthYear": 748,
+    "deathYear": 814,
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Admonitio Generalis (789 CE)", "Carolingian minuscule standardization"],
+    "brief": {
+      "whoTheyWere": "King of the Franks and Lombards crowned Emperor in 800 CE, uniting much of Western Europe.",
+      "whatTheyContributed": "Promoted cathedral and monastic schools, standardized the legible Carolingian minuscule script, and reformed silver coinage across Western European trade.",
+      "whyStillKnown": "Manuscripts copied in Carolingian minuscule preserved much of surviving Latin classical literature.",
+      "shapedLaterLife": "Renaissance printers modeled lowercase Roman typeface letters directly on Carolingian minuscule."
+    },
+    "citations": [
+      { "title": "Vita Karoli Magni", "author": "Einhard", "sourceType": "primary_chronicle", "location": "Chapters 24-26 (diplomacy, learning, and Aachen)" }
+    ],
+    "influencedBy": ["augustus"],
+    "influenced": ["gutenberg"],
+    "coordinates": { "lat": 50.7753, "lng": 6.0839 }
+  },
+  {
+    "slug": "salah-al-din",
+    "name": "Salah al-Din al-Ayyubi",
+    "arabicName": "صلاح الدين الأيوبي",
+    "transliterations": ["Saladin", "Yusuf ibn Ayyub"],
+    "domain": "rulers_builders",
+    "eraId": "golden-age",
+    "region": "Egypt & Levant",
+    "civilization": "Ayyubid Sultanate",
+    "dateKind": "dated",
+    "birthYear": 1137,
+    "deathYear": 1193,
+    "birthHijri": "532 AH",
+    "deathHijri": "589 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Citadel of Cairo fortification", "Treaty of Jaffa (1192)"],
+    "brief": {
+      "whoTheyWere": "Kurdish-born commander and founder of the Ayyubid dynasty uniting Egypt, Syria, and Upper Mesopotamia.",
+      "whatTheyContributed": "Reclaimed Jerusalem in 1187 CE with strict discipline prohibiting indiscriminate massacre, rebuilt Cairo's defensive citadel and hospitals, and negotiated the 1192 Treaty of Jaffa ensuring pilgrim access.",
+      "whyStillKnown": "Praised by both Muslim biographer Baha al-Din ibn Shaddad and contemporary European chronicles for keeping treaty obligations.",
+      "shapedLaterLife": "Set durable norms of diplomatic reciprocity, prisoner protection, and multi-confessional civic access during wartime."
+    },
+    "citations": [
+      { "title": "al-Nawadir al-Sultaniyyah (The Rare and Excellent History of Saladin)", "author": "Baha al-Din ibn Shaddad", "sourceType": "primary_chronicle", "location": "1187 Jerusalem entry and 1192 Treaty of Jaffa" }
+    ],
+    "influencedBy": [],
+    "influenced": [],
+    "coordinates": { "lat": 31.7683, "lng": 35.2137 }
+  },
+  {
+    "slug": "mansa-musa",
+    "name": "Mansa Musa I",
+    "arabicName": "مانسا موسى",
+    "transliterations": ["Musa I of Mali", "Kanku Musa"],
+    "domain": "rulers_builders",
+    "eraId": "late-medieval-early-modern",
+    "region": "West Africa (Mali & Timbuktu)",
+    "civilization": "Mali Empire",
+    "dateKind": "dated",
+    "birthYear": 1280,
+    "deathYear": 1337,
+    "birthApprox": true,
+    "deathApprox": true,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Djinguereber Mosque expansion in Timbuktu", "Gao and Timbuktu scholarship patronage"],
+    "brief": {
+      "whoTheyWere": "Ninth Mansa (emperor) of the West African Mali Empire spanning the Niger basin and trans-Saharan trade routes.",
+      "whatTheyContributed": "Completed a celebrated 1324 CE Hajj documented in Cairo, expanded Djinguereber Mosque in Timbuktu, and recruited jurists, architects, and manuscript copyists into West Africa.",
+      "whyStillKnown": "Recorded in al-Umari's Cairo interviews and placed prominently on the 1375 Catalan Atlas.",
+      "shapedLaterLife": "Turned Timbuktu into a lasting center of West African manuscript production, law, and astronomy."
+    },
+    "citations": [
+      { "title": "Masalik al-Absar fi Mamalik al-Amsar", "author": "Ibn Fadl Allah al-Umari", "sourceType": "primary_chronicle", "location": "Chapter on Mali (testimony of Cairo officials after 1324 CE)" }
+    ],
+    "influencedBy": [],
+    "influenced": [],
+    "coordinates": { "lat": 16.7666, "lng": -3.0026 }
+  },
+  {
+    "slug": "mehmed-ii",
+    "name": "Mehmed II",
+    "arabicName": "محمد الفاتح",
+    "transliterations": ["Mehmed the Conqueror", "Fatih Sultan Mehmed"],
+    "domain": "rulers_builders",
+    "eraId": "late-medieval-early-modern",
+    "region": "Anatolia & Balkans (Istanbul)",
+    "civilization": "Ottoman Empire",
+    "dateKind": "dated",
+    "birthYear": 1432,
+    "deathYear": 1481,
+    "birthHijri": "835 AH",
+    "deathHijri": "886 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Kanunname legal codification", "Fatih Mosque & Sahn-i Seman complex"],
+    "brief": {
+      "whoTheyWere": "Seventh Ottoman Sultan who conquered Constantinople in 1453 CE and transformed it into an imperial capital.",
+      "whatTheyContributed": "Codified Ottoman administrative and penal law (Kanunname), rebuilt Istanbul's aqueducts, bazaars, and Sahn-i Seman madrasas, and issued protections for the Greek Orthodox Patriarchate and minority communities.",
+      "whyStillKnown": "Spoke multiple languages and invited astronomers, cartographers, and engineers from across the Mediterranean and Central Asia.",
+      "shapedLaterLife": "Built institutional infrastructure governing trade and multi-community coexistence across southeastern Europe and Anatolia for centuries."
+    },
+    "citations": [
+      { "title": "History of Mehmed the Conqueror", "author": "Kritovoulos of Imbros", "sourceType": "primary_chronicle", "location": "Books I-V (1453 rebuilding and repopulation)" }
+    ],
+    "influencedBy": [],
+    "influenced": ["suleiman-magnificent"],
+    "coordinates": { "lat": 41.0082, "lng": 28.9784 }
+  },
+  {
+    "slug": "suleiman-magnificent",
+    "name": "Suleiman I",
+    "arabicName": "سليمان القانوني",
+    "transliterations": ["Suleiman the Magnificent", "Kanuni Sultan Suleyman"],
+    "domain": "rulers_builders",
+    "eraId": "late-medieval-early-modern",
+    "region": "Anatolia, Levant & Balkans",
+    "civilization": "Ottoman Empire",
+    "dateKind": "dated",
+    "birthYear": 1494,
+    "deathYear": 1566,
+    "birthHijri": "900 AH",
+    "deathHijri": "974 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Kanun-i Osmani legal revisions", "Suleymaniye Mosque complex (with Mimar Sinan)"],
+    "brief": {
+      "whoTheyWere": "Tenth Ottoman Sultan, known domestically as al-Qanuni (the Lawgiver), reigning forty-six years.",
+      "whatTheyContributed": "Harmonized state administrative statutes with Islamic jurisprudence alongside Chief Jurist Ebussuud Efendi, reformed peasant tax codes, and patronized architect Mimar Sinan's civic complexes.",
+      "whyStillKnown": "Oversaw public schools, hospitals, kitchens, and aqueducts across Istanbul, Jerusalem, Damascus, and Makkah.",
+      "shapedLaterLife": "Institutionalized Ottoman statutory codification and monumental seismic-resilient civic architecture."
+    },
+    "citations": [
+      { "title": "Tabaqat al-Mamalik fi Darajat al-Masalik", "author": "Celalzade Mustafa Celebi", "sourceType": "primary_chronicle", "location": "Ottoman chancellery record of Kanun reforms" }
+    ],
+    "influencedBy": ["mehmed-ii"],
+    "influenced": [],
+    "coordinates": { "lat": 41.0082, "lng": 28.9784 }
+  },
+  {
+    "slug": "akbar",
+    "name": "Akbar I",
+    "arabicName": "جلال الدين أكبر",
+    "transliterations": ["Jalal al-Din Muhammad Akbar", "Akbar the Great"],
+    "domain": "rulers_builders",
+    "eraId": "late-medieval-early-modern",
+    "region": "South Asia (Agra & Fatehpur Sikri)",
+    "civilization": "Mughal Empire",
+    "dateKind": "dated",
+    "birthYear": 1542,
+    "deathYear": 1605,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Ain-i-Akbari administrative survey (via Abu al-Fazl)"],
+    "brief": {
+      "whoTheyWere": "Third Mughal emperor who consolidated administration across northern and central India.",
+      "whatTheyContributed": "Instituted standardized land-survey taxation (zabt) with Todar Mal, incorporated Rajput and regional nobles into central administration, and sponsored extensive Persian translations and census registers.",
+      "whyStillKnown": "The Ain-i-Akbari remains one of the most detailed quantitative administrative surveys of any early modern state.",
+      "shapedLaterLife": "Standardized South Asian revenue registries and land-classification vocabulary that survived into colonial and modern eras."
+    },
+    "citations": [
+      { "title": "Akbarnama & Ain-i-Akbari", "author": "Abu al-Fazl ibn Mubarak", "sourceType": "primary_chronicle", "location": "Books I-III (imperial revenue and provincial surveys)" }
+    ],
+    "influencedBy": ["ashoka"],
+    "influenced": [],
+    "coordinates": { "lat": 27.1767, "lng": 78.0081 }
+  },
+  {
+    "slug": "lincoln",
+    "name": "Abraham Lincoln",
+    "transliterations": ["Lincoln"],
+    "domain": "rulers_builders",
+    "eraId": "modern-era",
+    "region": "North America (United States)",
+    "civilization": "Modern Constitutional Era",
+    "dateKind": "dated",
+    "birthYear": 1809,
+    "deathYear": 1865,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Emancipation Proclamation (1863)", "Gettysburg Address (1863)", "Second Inaugural Address (1865)"],
+    "brief": {
+      "whoTheyWere": "Sixteenth President of the United States leading the federal government through the American Civil War.",
+      "whatTheyContributed": "Issued the Emancipation Proclamation, pressed passage of the Thirteenth Amendment abolishing chattel slavery, and maintained constitutional union while framing post-war reconciliation without malice.",
+      "whyStillKnown": "His speeches distilled democratic self-government and legal equality into concise public prose.",
+      "shapedLaterLife": "Constitutional abolition of slavery altered global labor law and civil-rights jurisprudence."
+    },
+    "citations": [
+      { "title": "Emancipation Proclamation & Gettysburg Address", "author": "Abraham Lincoln", "sourceType": "archive", "location": "U.S. National Archives, January 1 and November 19, 1863" }
+    ],
+    "influencedBy": [],
+    "influenced": ["nelson-mandela"],
+    "coordinates": { "lat": 38.8977, "lng": -77.0365 }
+  },
+  {
+    "slug": "nelson-mandela",
+    "name": "Nelson Mandela",
+    "transliterations": ["Nelson Rolihlahla Mandela", "Madiba"],
+    "domain": "rulers_builders",
+    "eraId": "modern-era",
+    "region": "Southern Africa (South Africa)",
+    "civilization": "Modern Constitutional Era",
+    "dateKind": "dated",
+    "birthYear": 1918,
+    "deathYear": 2013,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["I Am Prepared to Die (Rivonia Trial statement, 1964)", "Long Walk to Freedom (1994)"],
+    "brief": {
+      "whoTheyWere": "South African anti-apartheid lawyer, political prisoner for twenty-seven years, and the country's first democratically elected Black president (1994 to 1999).",
+      "whatTheyContributed": "Negotiated the peaceful dismantling of apartheid without full-scale civil war, signed South Africa's 1996 Constitution, and supported the Truth and Reconciliation Commission.",
+      "whyStillKnown": "Voluntarily stepped down after one presidential term to reinforce constitutional term limits across the region.",
+      "shapedLaterLife": "Set a contemporary precedent for restorative justice transitions and accountable democratic handoffs."
+    },
+    "citations": [
+      { "title": "Statement from the Dock (Rivonia Trial)", "author": "Nelson Mandela", "sourceType": "archive", "location": "Supreme Court of South Africa, Pretoria, April 20, 1964" },
+      { "title": "Constitution of the Republic of South Africa", "sourceType": "archive", "location": "Act 108 of 1996 (signed December 10, 1996)" }
+    ],
+    "influencedBy": ["lincoln"],
+    "influenced": [],
+    "coordinates": { "lat": -25.7479, "lng": 28.2293 }
+  }
+]

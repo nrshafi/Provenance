@@ -1,0 +1,529 @@
+[
+  {
+    "slug": "euclid",
+    "name": "Euclid",
+    "arabicName": "إقليدس",
+    "transliterations": ["Eukleides", "Euclid of Alexandria"],
+    "domain": "scientists_inventors",
+    "eraId": "classical-antiquity",
+    "region": "Egypt (Alexandria)",
+    "civilization": "Hellenistic World",
+    "dateKind": "dated",
+    "birthYear": null,
+    "deathYear": -270,
+    "birthApprox": true,
+    "deathApprox": true,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Elements (Stoicheia)", "Optics", "Data"],
+    "brief": {
+      "whoTheyWere": "Greek mathematician active in Alexandria around 300 BCE during the reign of Ptolemy I.",
+      "whatTheyContributed": "Organized plane geometry, solid geometry, and number theory into thirteen axiomatic books deriving theorems deductively from five postulates.",
+      "whyStillKnown": "The Elements remained a primary mathematical textbook across Greek, Arabic, Latin, and modern curricula for over two millennia.",
+      "shapedLaterLife": "Established the axiomatic proof standard still foundational to mathematics, formal logic, and theoretical physics."
+    },
+    "citations": [
+      { "title": "The Thirteen Books of Euclid's Elements", "author": "Euclid (ed. T. L. Heath)", "sourceType": "academic_edition", "location": "Cambridge University Press, Books I-XIII" }
+    ],
+    "influencedBy": ["aristotle"],
+    "influenced": ["archimedes", "al-khwarizmi", "ibn-al-haytham", "newton"],
+    "coordinates": { "lat": 31.2001, "lng": 29.9187 }
+  },
+  {
+    "slug": "archimedes",
+    "name": "Archimedes",
+    "arabicName": "أرخميدس",
+    "transliterations": ["Archimedes of Syracuse"],
+    "domain": "scientists_inventors",
+    "eraId": "classical-antiquity",
+    "region": "Mediterranean (Syracuse)",
+    "civilization": "Hellenistic World",
+    "dateKind": "dated",
+    "birthYear": -287,
+    "deathYear": -212,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["On Floating Bodies", "On the Sphere and Cylinder", "Measurement of a Circle"],
+    "brief": {
+      "whoTheyWere": "Mathematician, physicist, and mechanical engineer from Syracuse in Sicily.",
+      "whatTheyContributed": "Formulated hydrostatics and the law of the lever, bounded pi precisely using inscribed and circumscribed polygons, and used exhaustion methods anticipating integral calculus.",
+      "whyStillKnown": "His mechanical principles and surviving treatises transformed both Arabic mechanics and early modern European physics.",
+      "shapedLaterLife": "Directly underpinned ship buoyancy engineering, structural statics, and seventeenth-century calculus."
+    },
+    "citations": [
+      { "title": "The Works of Archimedes", "author": "Archimedes (ed. T. L. Heath)", "sourceType": "academic_edition", "location": "On Floating Bodies, Book I; Measurement of a Circle" }
+    ],
+    "influencedBy": ["euclid"],
+    "influenced": ["ibn-al-haytham", "al-biruni", "galileo", "newton"],
+    "coordinates": { "lat": 37.0755, "lng": 15.2866 }
+  },
+  {
+    "slug": "aryabhata",
+    "name": "Aryabhata",
+    "transliterations": ["Aryabhata I"],
+    "domain": "scientists_inventors",
+    "eraId": "classical-antiquity",
+    "region": "South Asia (Kusumapura)",
+    "civilization": "Gupta India",
+    "dateKind": "dated",
+    "birthYear": 476,
+    "deathYear": 550,
+    "deathApprox": true,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Aryabhatiya"],
+    "brief": {
+      "whoTheyWere": "Mathematician and astronomer working in Kusumapura (near modern Patna) who completed the Aryabhatiya at age twenty-three.",
+      "whatTheyContributed": "Used decimal place-value notation, tabulated sine differences, approximated pi accurately to four decimals (3.1416), and modeled planetary motion and eclipses using Earth's axial rotation.",
+      "whyStillKnown": "The Aryabhatiya was translated into Arabic as Zij al-Arjabhar and informed both Indian and Abbasid astronomical tables.",
+      "shapedLaterLife": "Helped carry decimal positional arithmetic and trigonometric tables into global astronomy and calculation."
+    },
+    "citations": [
+      { "title": "Aryabhatiya", "author": "Aryabhata (trans. K. S. Shukla & K. V. Sarma)", "sourceType": "academic_edition", "location": "Ganitapada and Golapada sections, INSA 1976" }
+    ],
+    "influencedBy": [],
+    "influenced": ["brahmagupta", "al-khwarizmi", "al-biruni"],
+    "coordinates": { "lat": 25.5941, "lng": 85.1376 }
+  },
+  {
+    "slug": "brahmagupta",
+    "name": "Brahmagupta",
+    "transliterations": ["Brahmagupta"],
+    "domain": "scientists_inventors",
+    "eraId": "early-islam",
+    "region": "South Asia (Bhillamala)",
+    "civilization": "Early Medieval India",
+    "dateKind": "dated",
+    "birthYear": 598,
+    "deathYear": 668,
+    "deathApprox": true,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Brahmasphutasiddhanta", "Khandakhadyaka"],
+    "brief": {
+      "whoTheyWere": "Indian mathematician and head of the astronomical observatory at Ujjain.",
+      "whatTheyContributed": "Stated explicit arithmetic rules for zero and negative numbers, solved general quadratic equations, and gave the formula for the area of a cyclic quadrilateral.",
+      "whyStillKnown": "The eighth-century Arabic translation of Brahmasphutasiddhanta (al-Sindhind) accelerated decimal calculation in Abbasid Baghdad.",
+      "shapedLaterLife": "Standardized zero and signed-number operations essential to all modern algebra, accounting, and computing."
+    },
+    "citations": [
+      { "title": "Brahmasphutasiddhanta", "author": "Brahmagupta", "sourceType": "primary_treatise", "location": "Chapter 18 (Kuttaka) and Chapter 12 (Ganita)" }
+    ],
+    "influencedBy": ["aryabhata"],
+    "influenced": ["al-khwarizmi", "al-biruni"],
+    "coordinates": { "lat": 23.1765, "lng": 75.7885 }
+  },
+  {
+    "slug": "al-khwarizmi",
+    "name": "Muhammad ibn Musa al-Khwarizmi",
+    "arabicName": "محمد بن موسى الخوارزمي",
+    "transliterations": ["al-Khwarizmi", "Algoritmi"],
+    "domain": "scientists_inventors",
+    "eraId": "golden-age",
+    "region": "Iraq (Baghdad)",
+    "civilization": "Abbasid Caliphate",
+    "dateKind": "dated",
+    "birthYear": 780,
+    "deathYear": 850,
+    "birthApprox": true,
+    "deathApprox": true,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabalah", "Kitab Surat al-Ard", "Zij al-Sindhind"],
+    "brief": {
+      "whoTheyWere": "Mathematician, astronomer, and geographer from Khwarazm appointed to Bayt al-Hikmah in Baghdad under Caliph al-Ma'mun.",
+      "whatTheyContributed": "Established algebra as an independent discipline for solving linear and quadratic equations using general steps, and popularized Hindu-Arabic positional numerals.",
+      "whyStillKnown": "The word 'algebra' derives from al-jabr in his book title, and 'algorithm' comes from the Latinized form of his name, Algoritmi.",
+      "shapedLaterLife": "Every equation solver, compiler, and digital procedure rests on systematic algebraic abstraction and algorithmic steps."
+    },
+    "citations": [
+      { "title": "al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabalah", "author": "Muhammad ibn Musa al-Khwarizmi", "sourceType": "primary_treatise", "location": "Six canonical equation forms and geometric proofs" }
+    ],
+    "influencedBy": ["euclid", "aryabhata", "brahmagupta", "harun-al-rashid"],
+    "influenced": ["ibn-al-haytham", "descartes", "ada-lovelace", "turing"],
+    "coordinates": { "lat": 33.3152, "lng": 44.3661 }
+  },
+  {
+    "slug": "abbas-ibn-firnas",
+    "name": "Abbas ibn Firnas",
+    "arabicName": "عباس بن فرناس",
+    "transliterations": ["Ibn Firnas", "Armen Firman"],
+    "domain": "scientists_inventors",
+    "eraId": "golden-age",
+    "region": "Iberia (Cordoba)",
+    "civilization": "Umayyad al-Andalus",
+    "dateKind": "dated",
+    "birthYear": 810,
+    "deathYear": 887,
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Planetary mechanical model (armillary device)", "Clear glass manufacturing from sand", "Water clock (al-Maqata)"],
+    "brief": {
+      "whoTheyWere": "Andalusian polymath, glassmaker, astronomer, and engineer working in Umayyad Cordoba.",
+      "whatTheyContributed": "Manufactured clear quartz-sand glass and corrective reading stones, built a mechanized planetarium simulating stars and weather, and conducted an attested winged gliding experiment documented in later Andalusian history.",
+      "whyStillKnown": "Documented by Ibn Hayyan and al-Maqqari as an early practical experimenter in aerodynamics, optics, and horology.",
+      "shapedLaterLife": "His clear glass fabrication and experimental glider note sit inside the long material lineage of optics and flight engineering."
+    },
+    "citations": [
+      { "title": "Nafh al-Tib min Ghusn al-Andalus al-Ratib", "author": "Ahmad ibn Muhammad al-Maqqari (citing Ibn Hayyan)", "sourceType": "primary_chronicle", "location": "Account of Abbas ibn Firnas in Cordoba" }
+    ],
+    "influencedBy": [],
+    "influenced": [],
+    "coordinates": { "lat": 37.8882, "lng": -4.7794 }
+  },
+  {
+    "slug": "al-razi",
+    "name": "Abu Bakr al-Razi",
+    "arabicName": "أبو بكر الرازي",
+    "transliterations": ["Rhazes", "al-Razi", "Abu Bakr Muhammad ibn Zakariyya"],
+    "domain": "scientists_inventors",
+    "eraId": "golden-age",
+    "region": "Persia (Rayy) & Iraq (Baghdad)",
+    "civilization": "Abbasid Era",
+    "dateKind": "dated",
+    "birthYear": 865,
+    "deathYear": 925,
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Kitab al-Jadari wa al-Hasbah", "al-Hawi fi al-Tibb", "Kitab al-Mansuri"],
+    "brief": {
+      "whoTheyWere": "Physician, hospital director, and chemist born in Rayy who led hospitals in Rayy and Baghdad.",
+      "whatTheyContributed": "Wrote the first surviving clinical treatise distinguishing smallpox from measles, compiled detailed bedside case notebooks (al-Hawi), and documented laboratory apparatus for distillation and calcination.",
+      "whyStillKnown": "Applied early control-group comparisons when evaluating bloodletting treatments and kept honest records of patient outcomes.",
+      "shapedLaterLife": "His hospital teaching rounds and differential diagnosis method shaped clinical medicine in both Islamic bimaristans and European universities."
+    },
+    "citations": [
+      { "title": "Kitab al-Jadari wa al-Hasbah", "author": "Abu Bakr al-Razi", "sourceType": "primary_treatise", "location": "Clinical differentiation chapters (trans. W. A. Greenhill)" },
+      { "title": "al-Hawi fi al-Tibb", "author": "Abu Bakr al-Razi", "sourceType": "primary_treatise", "location": "Clinical case observations" }
+    ],
+    "influencedBy": [],
+    "influenced": ["ibn-sina"],
+    "coordinates": { "lat": 35.5951, "lng": 51.4398 }
+  },
+  {
+    "slug": "ibn-al-haytham",
+    "name": "Ibn al-Haytham",
+    "arabicName": "الحسن بن الهيثم",
+    "transliterations": ["Alhazen", "al-Hasan ibn al-Haytham"],
+    "domain": "scientists_inventors",
+    "eraId": "golden-age",
+    "region": "Iraq (Basra) & Egypt (Cairo)",
+    "civilization": "Abbasid & Fatimid Era",
+    "dateKind": "dated",
+    "birthYear": 965,
+    "deathYear": 1040,
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Kitab al-Manazir (Book of Optics)", "al-Shukuk ala Batlamyus"],
+    "brief": {
+      "whoTheyWere": "Mathematician, astronomer, and physicist born in Basra who conducted his optical experiments in Cairo.",
+      "whatTheyContributed": "Proved through camera obscura and darkened-chamber experiments that vision occurs when light rays enter the eye from objects, not from rays emitted by the eye, and insisted on controlled repeatable testing (i'tibar).",
+      "whyStillKnown": "His seven-volume Book of Optics resolved centuries of debate between emission and intromission theories and analyzed refraction, mirrors, and visual perception.",
+      "shapedLaterLife": "His Latin translation (De aspectibus) directly informed Roger Bacon, Kepler, and the modern camera lens and experimental method."
+    },
+    "citations": [
+      { "title": "Kitab al-Manazir (Book of Optics)", "author": "al-Hasan ibn al-Haytham (trans. A. I. Sabra)", "sourceType": "academic_edition", "location": "Warburg Institute, Books I-III" }
+    ],
+    "influencedBy": ["euclid", "archimedes", "al-khwarizmi"],
+    "influenced": ["galileo", "newton", "einstein"],
+    "coordinates": { "lat": 30.0444, "lng": 31.2357 }
+  },
+  {
+    "slug": "al-biruni",
+    "name": "Abu Rayhan al-Biruni",
+    "arabicName": "أبو الريحان البيروني",
+    "transliterations": ["al-Biruni", "Alberuni"],
+    "domain": "scientists_inventors",
+    "eraId": "golden-age",
+    "region": "Central Asia & South Asia",
+    "civilization": "Khwarazm & Ghaznavid Era",
+    "dateKind": "dated",
+    "birthYear": 973,
+    "deathYear": 1048,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Kitab al-Qanun al-Mas'udi", "Tahqiq ma lil-Hind", "Kitab Tahdid Nihayat al-Amakin"],
+    "brief": {
+      "whoTheyWere": "Polymath, geodesist, astronomer, and comparative historian born in Kath (Khwarazm).",
+      "whatTheyContributed": "Calculated Earth's radius from a mountain height and horizon dip angle within roughly 1 percent of modern figures, measured specific gravities of minerals, and wrote an ethnographic study of Indian science and philosophy.",
+      "whyStillKnown": "Corresponded critically with Ibn Sina on vacuum, gravity, and Aristotelian cosmology, favoring measurement over authority.",
+      "shapedLaterLife": "Pioneered empirical geodesy, cross-cultural comparative history, and error-conscious experimental measurement."
+    },
+    "citations": [
+      { "title": "Kitab Tahdid Nihayat al-Amakin (Determination of Coordinates of Positions)", "author": "Abu Rayhan al-Biruni", "sourceType": "primary_treatise", "location": "Nandana mountain-dip calculation of Earth's radius" },
+      { "title": "Tahqiq ma lil-Hind", "author": "Abu Rayhan al-Biruni", "sourceType": "primary_treatise", "location": "Preface on impartial comparative method" }
+    ],
+    "influencedBy": ["aryabhata", "brahmagupta", "archimedes"],
+    "influenced": ["galileo"],
+    "coordinates": { "lat": 41.6833, "lng": 60.6333 }
+  },
+  {
+    "slug": "ibn-sina",
+    "name": "Ibn Sina",
+    "arabicName": "ابن سينا",
+    "transliterations": ["Avicenna", "Abu Ali al-Husayn ibn Abdallah ibn Sina"],
+    "domain": "scientists_inventors",
+    "eraId": "golden-age",
+    "region": "Central Asia & Persia",
+    "civilization": "Samanid & Buyid Era",
+    "dateKind": "dated",
+    "birthYear": 980,
+    "deathYear": 1037,
+    "birthHijri": "370 AH",
+    "deathHijri": "428 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["al-Qanun fi al-Tibb (Canon of Medicine)", "Kitab al-Shifa"],
+    "brief": {
+      "whoTheyWere": "Physician, philosopher, and polymath born near Bukhara who mastered medicine and logic by age eighteen.",
+      "whatTheyContributed": "Synthesized medical knowledge in the five-book Canon of Medicine, introduced systematic rules for testing drug efficacy, described infectious transmission via invisible agents, and built an influential philosophical system distinguishing essence from existence.",
+      "whyStillKnown": "The Canon served as a core medical textbook across Islamic hospitals and European faculties including Padua and Montpellier into the seventeenth century.",
+      "shapedLaterLife": "Shaped clinical pharmacology, medical encyclopedia organization, and later medieval metaphysics across Christian and Islamic thought."
+    },
+    "citations": [
+      { "title": "al-Qanun fi al-Tibb", "author": "Abu Ali ibn Sina", "sourceType": "primary_treatise", "location": "Book II, rules for testing new medicines (seven conditions)" },
+      { "title": "Kitab al-Shifa (al-Ilahiyyat)", "author": "Abu Ali ibn Sina", "sourceType": "primary_treatise", "location": "Book I, Chapters 5-6 (necessary and contingent existence)" }
+    ],
+    "influencedBy": ["aristotle", "al-farabi", "al-razi"],
+    "influenced": ["al-ghazali", "ibn-rushd"],
+    "coordinates": { "lat": 39.7681, "lng": 64.4556 }
+  },
+  {
+    "slug": "al-jazari",
+    "name": "Badi al-Zaman al-Jazari",
+    "arabicName": "بديع الزمان الجزري",
+    "transliterations": ["al-Jazari", "Ismail al-Jazari"],
+    "domain": "scientists_inventors",
+    "eraId": "golden-age",
+    "region": "Upper Mesopotamia (Diyarbakir)",
+    "civilization": "Artuqid Dynasty",
+    "dateKind": "dated",
+    "birthYear": 1136,
+    "deathYear": 1206,
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["al-Jami bayn al-Ilm wal-Amal al-Nafi fi Sina'at al-Hiyal (1206)"],
+    "brief": {
+      "whoTheyWere": "Chief engineer and craftsman serving the Artuqid court in Diyarbakir.",
+      "whatTheyContributed": "Documented fifty working mechanical devices with construction schematics, including the crankshaft-connecting rod pump, camshafts, conical valves, segmental gears, and programmable water-driven automata.",
+      "whyStillKnown": "Unlike theoretical tracts, his 1206 treatise supplies reproducible measurements, materials, and calibration notes for builders.",
+      "shapedLaterLife": "Mechanical power conversion via crankshafts and connecting rods underpins internal combustion engines, reciprocating pumps, and industrial automation."
+    },
+    "citations": [
+      { "title": "The Book of Knowledge of Ingenious Mechanical Devices", "author": "Ibn al-Razzaz al-Jazari (trans. D. R. Hill)", "sourceType": "academic_edition", "location": "Reidel, 1974; Category V water-raising pumps" }
+    ],
+    "influencedBy": [],
+    "influenced": ["gutenberg"],
+    "coordinates": { "lat": 37.9144, "lng": 40.2306 }
+  },
+  {
+    "slug": "gutenberg",
+    "name": "Johannes Gutenberg",
+    "transliterations": ["Gutenberg", "Johannes Gensfleisch"],
+    "domain": "scientists_inventors",
+    "eraId": "late-medieval-early-modern",
+    "region": "Central Europe (Mainz)",
+    "civilization": "Holy Roman Empire",
+    "dateKind": "dated",
+    "birthYear": 1400,
+    "deathYear": 1468,
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Metal movable-type hand mold", "42-line Gutenberg Bible (1455)"],
+    "brief": {
+      "whoTheyWere": "Goldsmith and inventor from Mainz who combined metallurgical casting, oil-based ink, and screw-press mechanics.",
+      "whatTheyContributed": "Built an adjustable hand mold for casting durable lead-tin-antimony movable type and adapted the screw press to print standardized sheets at scale.",
+      "whyStillKnown": "Within fifty years of his press, millions of printed books circulated across Europe, drastically reducing copying errors and book prices.",
+      "shapedLaterLife": "Accelerated scientific replication, vernacular literacy, standardized scholarly citations, and public journalism."
+    },
+    "citations": [
+      { "title": "42-Line Bible (Mainz edition)", "author": "Johannes Gutenberg workshop", "sourceType": "archive", "location": "Mainz, c. 1455 (Gutenberg Museum surviving copies)" }
+    ],
+    "influencedBy": ["al-jazari"],
+    "influenced": ["galileo", "newton", "descartes"],
+    "coordinates": { "lat": 49.9929, "lng": 8.2473 }
+  },
+  {
+    "slug": "galileo",
+    "name": "Galileo Galilei",
+    "transliterations": ["Galileo"],
+    "domain": "scientists_inventors",
+    "eraId": "late-medieval-early-modern",
+    "region": "Mediterranean (Pisa & Padua)",
+    "civilization": "Early Modern Italy",
+    "dateKind": "dated",
+    "birthYear": 1564,
+    "deathYear": 1642,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Sidereus Nuncius (1610)", "Two New Sciences (1638)"],
+    "brief": {
+      "whoTheyWere": "Italian astronomer, physicist, and mathematician teaching at Pisa and Padua.",
+      "whatTheyContributed": "Improved the refracting telescope to document lunar craters, Jupiter's moons, and Venus's phases, and quantified falling-body acceleration and projectile parabolas with inclined-plane experiments.",
+      "whyStillKnown": "Two New Sciences formulated kinematic motion mathematically rather than qualitatively.",
+      "shapedLaterLife": "Laid the experimental mechanics foundation that Isaac Newton synthesized into universal laws of motion."
+    },
+    "citations": [
+      { "title": "Sidereus Nuncius", "author": "Galileo Galilei", "sourceType": "primary_treatise", "location": "Venice, 1610" },
+      { "title": "Discorsi e dimostrazioni matematiche intorno a due nuove scienze", "author": "Galileo Galilei", "sourceType": "primary_treatise", "location": "Leiden, 1638 (Third Day: naturally accelerated motion)" }
+    ],
+    "influencedBy": ["archimedes", "ibn-al-haytham", "gutenberg"],
+    "influenced": ["newton"],
+    "coordinates": { "lat": 45.4064, "lng": 11.8768 }
+  },
+  {
+    "slug": "newton",
+    "name": "Isaac Newton",
+    "transliterations": ["Newton"],
+    "domain": "scientists_inventors",
+    "eraId": "late-medieval-early-modern",
+    "region": "Western Europe (England)",
+    "civilization": "Early Modern Britain",
+    "dateKind": "dated",
+    "birthYear": 1643,
+    "deathYear": 1727,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Philosophiae Naturalis Principia Mathematica (1687)", "Opticks (1704)"],
+    "brief": {
+      "whoTheyWere": "English physicist, mathematician, and Lucasian Professor at Cambridge.",
+      "whatTheyContributed": "Formulated the three laws of motion and universal gravitation, co-developed calculus (fluxions), and demonstrated through prism experiments that white light disperses into spectral components.",
+      "whyStillKnown": "The Principia unified terrestrial falling bodies and planetary orbits under one predictive mathematical law.",
+      "shapedLaterLife": "Classical engineering, orbital mechanics, bridge statics, and spacecraft trajectory calculations still apply Newtonian mechanics."
+    },
+    "citations": [
+      { "title": "Philosophiae Naturalis Principia Mathematica", "author": "Isaac Newton", "sourceType": "primary_treatise", "location": "Royal Society, London, 1687, Axioms and Book III" },
+      { "title": "Opticks", "author": "Isaac Newton", "sourceType": "primary_treatise", "location": "London, 1704, Book I" }
+    ],
+    "influencedBy": ["euclid", "archimedes", "ibn-al-haytham", "galileo"],
+    "influenced": ["ada-lovelace", "einstein", "katherine-johnson"],
+    "coordinates": { "lat": 52.2053, "lng": 0.1218 }
+  },
+  {
+    "slug": "ada-lovelace",
+    "name": "Ada Lovelace",
+    "transliterations": ["Augusta Ada King", "Countess of Lovelace"],
+    "domain": "scientists_inventors",
+    "eraId": "modern-era",
+    "region": "Western Europe (London)",
+    "civilization": "Industrial Britain",
+    "dateKind": "dated",
+    "birthYear": 1815,
+    "deathYear": 1852,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Sketch of the Analytical Engine with Notes A-G (1843)"],
+    "brief": {
+      "whoTheyWere": "English mathematician and analyst collaborating with Charles Babbage on the proposed mechanical Analytical Engine.",
+      "whatTheyContributed": "Published the first explicit step-by-step algorithm intended for machine execution (computing Bernoulli numbers in Note G) and recognized that general symbol processors could manipulate music, logic, and text, not just arithmetic.",
+      "whyStillKnown": "Articulated the separation between programmable instructions and mechanical hardware a century before electronic computers.",
+      "shapedLaterLife": "Anticipated general-purpose software engineering and symbolic computing."
+    },
+    "citations": [
+      { "title": "Sketch of the Analytical Engine (Taylor's Scientific Memoirs, Vol. 3)", "author": "L. F. Menabrea, trans. & annotated by Ada Augusta Lovelace", "sourceType": "primary_treatise", "location": "London, 1843, Notes A and G" }
+    ],
+    "influencedBy": ["al-khwarizmi", "newton"],
+    "influenced": ["turing"],
+    "coordinates": { "lat": 51.5072, "lng": -0.1276 }
+  },
+  {
+    "slug": "marie-curie",
+    "name": "Marie Curie",
+    "transliterations": ["Maria Sklodowska-Curie"],
+    "domain": "scientists_inventors",
+    "eraId": "modern-era",
+    "region": "Europe (Poland & France)",
+    "civilization": "Modern Scientific Era",
+    "dateKind": "dated",
+    "birthYear": 1867,
+    "deathYear": 1934,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Recherches sur les substances radioactives (1903)"],
+    "brief": {
+      "whoTheyWere": "Polish-French physicist and chemist who conducted pioneering radiation research in Paris.",
+      "whatTheyContributed": "Coined the term radioactivity, isolated polonium and radium from tons of pitchblende ore, and equipped mobile X-ray radiography units during World War I.",
+      "whyStillKnown": "Remains the only scientist to win Nobel Prizes in two distinct scientific disciplines (Physics 1903, Chemistry 1911).",
+      "shapedLaterLife": "Enabled modern diagnostic X-ray imaging, radiation oncology, and nuclear chemistry."
+    },
+    "citations": [
+      { "title": "Recherches sur les substances radioactives", "author": "Marie Sklodowska-Curie", "sourceType": "primary_treatise", "location": "Doctoral thesis, Faculte des sciences de Paris, 1903" }
+    ],
+    "influencedBy": ["newton"],
+    "influenced": ["einstein"],
+    "coordinates": { "lat": 48.8566, "lng": 2.3522 }
+  },
+  {
+    "slug": "einstein",
+    "name": "Albert Einstein",
+    "transliterations": ["Einstein"],
+    "domain": "scientists_inventors",
+    "eraId": "modern-era",
+    "region": "Central Europe & North America",
+    "civilization": "Modern Scientific Era",
+    "dateKind": "dated",
+    "birthYear": 1879,
+    "deathYear": 1955,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["On the Electrodynamics of Moving Bodies (1905)", "The Foundation of the General Theory of Relativity (1916)"],
+    "brief": {
+      "whoTheyWere": "German-born theoretical physicist who formulated special and general relativity and explained the photoelectric effect.",
+      "whatTheyContributed": "Derived mass-energy equivalence, showed light carries quantized energy (photons), and described gravity as curvature of spacetime rather than an instantaneous force.",
+      "whyStillKnown": "Replaced absolute space and time with experimentally tested relativistic laws verified by eclipses, atomic clocks, and gravitational waves.",
+      "shapedLaterLife": "GPS satellite navigation requires relativistic clock corrections daily, and photoelectric physics underpins solar cells and digital camera sensors."
+    },
+    "citations": [
+      { "title": "Zur Elektrodynamik bewegter Korper", "author": "Albert Einstein", "sourceType": "primary_treatise", "location": "Annalen der Physik 17 (1905), pp. 891-921" },
+      { "title": "Die Grundlage der allgemeinen Relativitatstheorie", "author": "Albert Einstein", "sourceType": "primary_treatise", "location": "Annalen der Physik 49 (1916), pp. 769-822" }
+    ],
+    "influencedBy": ["newton", "ibn-al-haytham", "marie-curie"],
+    "influenced": ["katherine-johnson"],
+    "coordinates": { "lat": 40.3573, "lng": -74.6672 }
+  },
+  {
+    "slug": "turing",
+    "name": "Alan Turing",
+    "transliterations": ["Alan Mathison Turing"],
+    "domain": "scientists_inventors",
+    "eraId": "modern-era",
+    "region": "Western Europe (United Kingdom)",
+    "civilization": "Modern Computing Era",
+    "dateKind": "dated",
+    "birthYear": 1912,
+    "deathYear": 1954,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["On Computable Numbers (1936)", "Computing Machinery and Intelligence (1950)"],
+    "brief": {
+      "whoTheyWere": "British mathematician, logician, and wartime cryptanalyst.",
+      "whatTheyContributed": "Defined the universal Turing machine to formalize computability, resolved the Entscheidungsproblem negatively, led Bletchley Park cryptanalysis of Enigma, and outlined early stored-program electronic computer designs.",
+      "whyStillKnown": "Provided the mathematical theory separating what algorithms can compute from what remains undecidable.",
+      "shapedLaterLife": "Every modern CPU, programming language runtime, and cryptography protocol operates inside the computability framework Turing defined."
+    },
+    "citations": [
+      { "title": "On Computable Numbers, with an Application to the Entscheidungsproblem", "author": "A. M. Turing", "sourceType": "primary_treatise", "location": "Proceedings of the London Mathematical Society s2-42 (1936), pp. 230-265" }
+    ],
+    "influencedBy": ["al-khwarizmi", "ada-lovelace"],
+    "influenced": [],
+    "coordinates": { "lat": 52.2053, "lng": 0.1218 }
+  },
+  {
+    "slug": "katherine-johnson",
+    "name": "Katherine Johnson",
+    "transliterations": ["Katherine Coleman Goble Johnson"],
+    "domain": "scientists_inventors",
+    "eraId": "modern-era",
+    "region": "North America (United States)",
+    "civilization": "Modern Computing & Space Era",
+    "dateKind": "dated",
+    "birthYear": 1918,
+    "deathYear": 2020,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Determination of Azimuth Angle at Burnout for Placing a Satellite Over a Selected Earth Position (NASA TN D-233, 1960)"],
+    "brief": {
+      "whoTheyWere": "American mathematician who worked as a research mathematician at NACA and NASA's Langley Research Center from 1953 to 1986.",
+      "whatTheyContributed": "Computed orbital trajectories, launch windows, and emergency return paths for Project Mercury (including John Glenn's 1962 orbital flight) and contributed trajectory checks for Apollo 11 and Apollo 13.",
+      "whyStillKnown": "Became the first woman in the Flight Research Division credited as author of a technical research report while breaking racial segregation barriers in federal aerospace science.",
+      "shapedLaterLife": "Demonstrated rigorous analytical verification of computer-generated orbital mechanics in safety-critical human spaceflight."
+    },
+    "citations": [
+      { "title": "Determination of Azimuth Angle at Burnout for Placing a Satellite Over a Selected Earth Position", "author": "T. H. Skopinski & Katherine G. Johnson", "sourceType": "archive", "location": "NASA Technical Note D-233, September 1960" }
+    ],
+    "influencedBy": ["newton", "einstein"],
+    "influenced": [],
+    "coordinates": { "lat": 37.0920, "lng": -76.3820 }
+  }
+]

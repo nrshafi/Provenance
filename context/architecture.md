@@ -1,62 +1,69 @@
 # Architecture context
 
-> Template instructions. Replace every `[placeholder]` with confirmed decisions. If an optional section does not apply (for example auth or database in a local CLI tool), set `Status: N/A` with a one-line reason and remove unused placeholders. Remove this block once approved.
-
 ## Stack
 
 | Layer | Technology and version | Role |
 | --- | --- | --- |
-| Language / runtime | [e.g. Go 1.24 / TypeScript 5.8 / Python 3.12 / Kotlin] | [Primary execution runtime] |
-| Framework / toolkit | [e.g. Wails v3 / React + TanStack / FastAPI / Standard library] | [Core application structure] |
-| UI / interface | [e.g. Tailwind CSS / Jetpack Compose / CLI flags / N/A] | [User or caller interface] |
-| Data / storage | [e.g. SQLite / PostgreSQL / Local JSON files / N/A] | [Persistence layer] |
-| Build / packaging | [e.g. Bun / Vite / Go build / Gradle / PyInstaller] | [Build and release pipeline] |
-| Testing | [e.g. Vitest / Go test / Pytest / JUnit] | [Automated verification] |
+| Language and runtime | Bun `1.5.0`, TypeScript (strict mode) | Runtime, package manager, bundler, test runner |
+| UI framework | React 19 | Component rendering and client state |
+| Styling | Tailwind CSS v4 (`bun-plugin-tailwind` with `@tailwindcss/cli` fallback) | Utility styles, theme tokens, print stylesheet |
+| Data format | Versioned JSON files compiled to split hashed JSON | Static atlas dataset with lazy per-figure payloads |
+| Client persistence | Browser `localStorage` | Theme, bookmarks, and read progress only |
+| Hosting | Cloudflare Pages (Direct Upload via Wrangler `4.177.0`) | Static CDN with `_headers` and `_redirects` |
+| Testing | `bun test` | Unit and data linter tests |
 
 ## System boundaries
 
-Map top-level directories or modules to single, clear responsibilities.
-
-- `[path/]` owns [responsibility and what stays out of this module]
-- `[path/]` owns [responsibility]
-- `[path/]` owns [responsibility]
-- `[path/]` owns [responsibility]
+- `data/` holds raw versioned source data: `prophets-and-sahabah/` (manual only, protected), `curated/` (`primary_verified` biographies), `stubs/` (`seeded_pending` metadata only), `blocklist.json`, `eras.json`, and `context-events.json`.
+- `scripts/` owns shared schema validation (`schema.ts`), build-blocking data linting (`lint-data.ts`), Wikidata stub ingestion (`ingest-wikidata.ts`), dataset compilation (`compile-data.ts`), production bundling (`build.ts`), and local dev serving (`dev.ts`).
+- `src/engine/` owns pure framework-agnostic logic: non-linear timeline math (`timeline-math.ts`), Arabic/Latin fuzzy search (`search.ts`), lifespan overlap calculation (`contemporaries.ts`), typed URL state serialization (`url-state.ts`), and guarded `localStorage` helpers (`storage.ts`).
+- `src/svg/` owns the text-and-SVG visual system: color-blind-safe domain palettes and 5 shape markers (`domain-markers.tsx`), 25 minimalist Arabic calligraphic Prophet medallions (`prophets/index.tsx`), deterministic geometric emblem generation (`emblem-generator.ts`), and standalone SVG study card export (`study-card-svg.ts`).
+- `src/components/` owns React presentation components (`TopBar.tsx`, `TimelineView.tsx`, `MobileTimeline.tsx`, `GridView.tsx`, `BiographyDrawer.tsx`).
+- `src/styles/` owns Tailwind v4 theme configuration, dark/parchment CSS custom properties, cartographic textures, and `@media print` CSS.
+- `tests/` owns automated unit and negative/positive linter tests.
+- `.github/ISSUE_TEMPLATE/` owns community contribution forms (`source-dispute.yml`, `submit-biography.yml`).
 
 ## Data flow
 
-Summarize how inputs enter the system, get processed, and produce outputs or side effects.
+1. Contributors edit JSON records in `data/prophets-and-sahabah/` (manual only) or `data/curated/`, or run `scripts/ingest-wikidata.ts` to write metadata-only records into `data/stubs/`.
+2. `scripts/build.ts` executes `lintDataset()` from `scripts/lint-data.ts` and aborts immediately on any error.
+3. `scripts/build.ts` executes `bun test` and aborts immediately on any failure.
+4. `scripts/compile-data.ts` compiles raw records into a sorted compact index (`dist/data/index.<hash>.json`), per-figure payloads (`dist/data/figures/<slug>.<hash>.json`), and `dist/data/manifest.json`.
+5. `scripts/build.ts` bundles `src/index.html` with `Bun.build` (`target: "browser"`, `minify: true`, `publicPath: "/"`) and `bun-plugin-tailwind` (falling back to `@tailwindcss/cli` if Tailwind utilities are not compiled).
+6. `scripts/build.ts` emits a hashed SVG favicon, `dist/_redirects`, and `dist/_headers`.
+7. In the browser, `src/App.tsx` fetches `/data/manifest.json`, then `/data/index.<hash>.json`, and lazy-loads `/data/figures/<slug>.<hash>.json` on demand when a figure drawer opens.
+8. View, zoom, focal year, lane grouping, filters, search query, `verifiedOnly`, `dualDate`, and open `figure` slug synchronize with `URLSearchParams` through the History API.
 
-1. [Entry point, e.g. UI action, CLI args, HTTP request, event hook]
-2. [Validation and core domain logic]
-3. [Persistence, external call, or output rendering]
+## Storage and persistence
 
-## Storage and persistence (optional)
+Status: Active (`localStorage` only)
 
-Status: [Active | N/A (reason)]
+- Browser `localStorage` stores three keys only: `provenance:theme` (`"dark"` or `"parchment"`), `provenance:bookmarks` (JSON array of slugs), and `provenance:read` (JSON array of slugs).
+- No server database, cookies, sessions, or cloud sync exist.
 
-- [Primary store, e.g. SQLite database] holds [metadata, records, relational state].
-- [File or object store, e.g. local app data dir or blob storage] holds [media, exports, large artifacts].
-- [Config or cache] holds [user settings, transient state].
+## Auth, permissions, and security
 
-## Auth, permissions, and security (optional)
+Status: N/A (zero backend, zero user accounts, zero authentication)
 
-Status: [Active | N/A (reason)]
+- Static assets are public and read-only.
+- `_headers` sets `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` on `/index.html`.
+- No secrets are used at runtime or stored in the repository.
 
-- Authentication. [How identity is verified, or N/A]
-- Authorization. [Ownership, roles, or OS permission model]
-- Secrets and sensitive data. [Where secrets live and what must never be logged or committed]
+## External integrations
 
-## External integrations (optional)
+Status: Active (build-time and links only)
 
-Status: [Active | N/A (reason)]
-
-- [Service, SDK, or OS API] used for [purpose], with failure behavior [retry, fallback, or fail-fast].
+- Wikidata SPARQL endpoint (optional, run manually via `scripts/ingest-wikidata.ts` only; never called from the browser). Fails fast if unreachable and accepts `--fixture` for deterministic offline runs.
+- Google Fonts stylesheet loaded in `src/index.html` (`Newsreader`, `Plus Jakarta Sans`, `JetBrains Mono`, `Amiri`) with system font fallbacks.
+- GitHub Issues links generated client-side from `BiographyDrawer` pointing to repository issue templates (`source-dispute.yml` and `submit-biography.yml`).
+- Cloudflare Pages Direct Upload via `wrangler pages deploy dist` targeting account `shafi.origin@gmail.com` (`004edbba5c2bcea9f103ae2111889af7`).
 
 ## Invariants
 
-Rules the codebase must never violate. Breaking any invariant blocks unit completion.
-
-1. [Invariant one, e.g. Core domain logic has zero dependency on UI or transport layers]
-2. [Invariant two, e.g. External inputs are validated at system boundaries before use]
-3. [Invariant three, e.g. Long-running work never blocks the UI thread or request handler]
-4. [Invariant four]
+1. `scripts/lint-data.ts` blocks the build on any schema violation, missing citation on `primary_verified`, blocklisted domain or weak-narration/Isra'iliyyat source, post-2020 or living figure, forbidden media URL, duplicate slug, or invalid era/medallion reference.
+2. `data/prophets-and-sahabah/` is strictly manual-only; scripts must refuse to write there, and linter rules reject any importer provenance field inside it or any `prophets_sahabah` record inside `data/stubs/`.
+3. `seeded_pending` stubs must have `brief: null` and zero prose fields (`summary`, `bio`, `description`).
+4. Every dated figure satisfies `deathYear <= 2020`, `deathYear !== 0`, and if `birthYear !== null`, `birthYear !== 0` and `birthYear <= deathYear`.
+5. No depictions of Prophets or Sahabah and no external images, audio, or video files appear anywhere in the app or dataset.
+6. Pure modules under `src/engine/` have zero React dependency and use continuous year math with no year 0 when crossing BCE/CE.
+7. Phase 1 ships only `Timeline` and `Grid` views; Phase 2 features remain deferred with optional data fields (`influencedBy`, `influenced`, `coordinates`).

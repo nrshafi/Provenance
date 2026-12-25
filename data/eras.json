@@ -1,0 +1,62 @@
+[
+  {
+    "id": "prophetic-sequence",
+    "label": "Prophetic Sequence",
+    "shortLabel": "Prophetic",
+    "subtitle": "Adam (AS) to Isa (AS) · Sequence only, no dates assigned",
+    "isSequenceOnly": true,
+    "startYear": null,
+    "endYear": null,
+    "pixelsPerYearBase": 0
+  },
+  {
+    "id": "classical-antiquity",
+    "label": "Classical Antiquity",
+    "shortLabel": "Antiquity",
+    "subtitle": "650 BCE – 499 CE",
+    "isSequenceOnly": false,
+    "startYear": -650,
+    "endYear": 499,
+    "pixelsPerYearBase": 1.15
+  },
+  {
+    "id": "early-islam",
+    "label": "Early Islam & Rashidun",
+    "shortLabel": "Early Islam",
+    "subtitle": "500 – 749 CE",
+    "isSequenceOnly": false,
+    "startYear": 500,
+    "endYear": 749,
+    "pixelsPerYearBase": 3.5
+  },
+  {
+    "id": "golden-age",
+    "label": "Classical Scholarship & Golden Age",
+    "shortLabel": "Golden Age",
+    "subtitle": "750 – 1258 CE",
+    "isSequenceOnly": false,
+    "startYear": 750,
+    "endYear": 1258,
+    "pixelsPerYearBase": 3.6
+  },
+  {
+    "id": "late-medieval-early-modern",
+    "label": "Late Medieval & Early Modern",
+    "shortLabel": "Early Modern",
+    "subtitle": "1259 – 1699 CE",
+    "isSequenceOnly": false,
+    "startYear": 1259,
+    "endYear": 1699,
+    "pixelsPerYearBase": 2.9
+  },
+  {
+    "id": "modern-era",
+    "label": "Modern Era (Capped at 2020)",
+    "shortLabel": "Modern",
+    "subtitle": "1700 – 2020 CE",
+    "isSequenceOnly": false,
+    "startYear": 1700,
+    "endYear": 2020,
+    "pixelsPerYearBase": 3.4
+  }
+]

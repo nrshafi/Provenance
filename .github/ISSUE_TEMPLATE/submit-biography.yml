@@ -1,0 +1,110 @@
+name: Submit primary-cited biography
+description: Propose a new primary-verified biography or upgrade an existing seeded_pending stub.
+title: "[Biography] "
+labels: ["biography", "data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a biography for a historical figure who died in 2020 or earlier.
+        Do not include portraits, external media links, living figures, weak narrations, or Isra'iliyyat.
+        Entries under `data/prophets-and-sahabah/` receive extra manual scholarly review.
+  - type: input
+    id: name
+    attributes:
+      label: English name
+      placeholder: Ibn al-Nafis
+    validations:
+      required: true
+  - type: input
+    id: arabic_name
+    attributes:
+      label: Arabic name (optional)
+      placeholder: ابن النفيس
+  - type: input
+    id: slug
+    attributes:
+      label: Slug
+      description: Lowercase kebab-case identifier (reuse existing slug if upgrading a stub).
+      placeholder: ibn-al-nafis
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options:
+        - prophets_sahabah
+        - islamic_scholars
+        - scientists_inventors
+        - philosophers_thinkers
+        - rulers_builders
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: Lifespan dates (BCE/CE, and AH if applicable)
+      description: Death year must be 2020 or earlier. Mark unknown birth year explicitly.
+      placeholder: 1213-1288 CE (607-687 AH)
+    validations:
+      required: true
+  - type: input
+    id: region_civilization
+    attributes:
+      label: Region and civilization
+      placeholder: Levant & Egypt / Ayyubid & Mamluk
+    validations:
+      required: true
+  - type: textarea
+    id: who_they_were
+    attributes:
+      label: Who they were
+      description: Concise factual identification (1 to 3 sentences).
+    validations:
+      required: true
+  - type: textarea
+    id: what_they_contributed
+    attributes:
+      label: What they contributed
+      description: Major verifiable works, discoveries, rulings, or institutions.
+    validations:
+      required: true
+  - type: textarea
+    id: why_still_known
+    attributes:
+      label: Why they are still known
+      description: Lasting scholarly, scientific, literary, or civic relevance.
+    validations:
+      required: true
+  - type: textarea
+    id: shaped_later_life
+    attributes:
+      label: How they shaped later life
+      description: Concrete documented influence on later figures, institutions, or modern practice.
+    validations:
+      required: true
+  - type: textarea
+    id: core_works
+    attributes:
+      label: Core works (one per line)
+    validations:
+      required: false
+  - type: textarea
+    id: primary_citations
+    attributes:
+      label: Primary citations
+      description: List title, author, exact location (Surah:Ayah, book/chapter, page, manuscript, or DOI), and source type.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Editorial rules checklist
+      options:
+        - label: This figure died in 2020 or earlier (not living, not post-2020).
+          required: true
+        - label: Every claim is backed by primary or peer-reviewed academic citations (zero Wikipedia, blogs, or folklore).
+          required: true
+        - label: Zero weak narrations, Isra'iliyyat, depictions of Prophets or Sahabah, or external image/audio/video links are included.
+          required: true

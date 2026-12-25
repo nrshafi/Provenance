@@ -1,0 +1,32 @@
+{
+  "name": "provenance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static, primary-cited, text-and-SVG historical atlas from Adam (AS) to 2020 CE.",
+  "engines": {
+    "bun": "1.5.0"
+  },
+  "scripts": {
+    "dev": "bun ./scripts/dev.ts",
+    "lint:data": "bun ./scripts/lint-data.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "build": "bun ./scripts/build.ts",
+    "ingest:wikidata": "bun ./scripts/ingest-wikidata.ts"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "@types/bun": "latest",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "bun-plugin-tailwind": "latest",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.0.0"
+  }
+}

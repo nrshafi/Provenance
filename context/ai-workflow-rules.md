@@ -1,65 +1,47 @@
 # AI workflow rules
 
-> Template instructions. Confirm project-specific split rules, protected files, and verification commands during initialization. Remove this block once approved.
-
 ## Approach
 
-Build this project incrementally using a spec-driven workflow. The files in `context/` define what to build, how to build it, and current progress. Implement against those specs rather than inventing unspecified features.
+Follow the specs in `context/`. Keep changes cohesive, verifiable, and strictly inside Phase 1 scope defined in `context/project-overview.md`.
 
 ## Scoping rules
 
-- Work on one cohesive feature unit at a time.
-- Prefer small, verifiable increments over wide speculative rewrites.
-- Do not mix unrelated refactors, formatting sweeps, or extra features into a unit.
+- Work one cohesive unit at a time (schema and data, scripts, pure engine, SVG system, UI views, tests, build QA, deployment).
+- Do not mix Phase 2 features (Lineage Graph, World Map, Guided Learning Paths) into Phase 1 builds.
+- Keep data fields (`influencedBy`, `influenced`, `coordinates`) clean and optional so Phase 2 can build on them later.
 
 ## When to split work
 
-Split an implementation step if it combines any of the following:
-
-- Changes across unrelated system boundaries (for example UI layout changes and storage schema migrations).
-- Multiple independent commands, screens, or endpoints.
-- Unspecified behavior that first needs a decision in `context/`.
-
-If a change cannot be verified end to end quickly, split it into smaller units.
+Split a change when it crosses unrelated layers or combines schema changes with unrelated UI polish. Run verification commands after completing each major layer.
 
 ## Handling missing or ambiguous requirements
 
-- Do not invent product behavior omitted from `context/`.
-- When a requirement is ambiguous, clarify it with the user and update the relevant context file before implementing.
-- Log unresolved non-blocking questions under `Open questions` in `context/progress-tracker.md`.
+- When operating interactively, ask the user before making a product decision that changes scope.
+- When the user explicitly delegates autonomous end-to-end execution, pick the safest option that honors every hard constraint, record it under `Architecture decisions` or `Auto-approved items for post-implementation review` in `context/progress-tracker.md`, and flag it in the final report.
 
 ## Protected files and paths
 
-Do not modify these paths unless the user explicitly asks:
+Do not overwrite or auto-generate files in these paths:
 
-- [e.g. Generated vendor or UI primitive directories]
-- [e.g. Lockfiles outside intentional dependency updates]
-- [e.g. Secret or local environment files such as `.env*`]
-- Third-party dependency internals.
+- `data/prophets-and-sahabah/` (manual scholarly curation only; never targeted by import scripts).
+- `data/blocklist.json` (do not weaken blocklist entries without explicit user review).
+- `.env*` and credential files.
+- `bun.lock` outside intentional dependency changes.
 
 ## Git and change hygiene
 
-- Keep working changes scoped to the active unit.
-- Never revert, reset, or overwrite unrelated uncommitted changes in the working tree.
-- Never run destructive git commands (such as `git reset --hard`, `git clean -fd`, force pushes, or branch deletion) without explicit user approval.
-- Never commit secrets, API keys, tokens, or private local config files.
-- [Commit preference, e.g. Commit only when requested, or make small focused commits per verified unit]
+- Never commit secrets, tokens, or `.wrangler/` state.
+- Keep working tree clean of temporary test artifacts and scratch files (store browser scripts and screenshots outside the repo or inside gitignored temp paths).
+- Never run destructive git commands (`git reset --hard`, `git clean -fd`, force push) without explicit user approval.
+- Never deploy to any Cloudflare account other than `shafi.origin@gmail.com` (`CLOUDFLARE_ACCOUNT_ID=004edbba5c2bcea9f103ae2111889af7`).
 
 ## Keeping context in sync
 
-Update the relevant context file before continuing whenever implementation changes:
+Update the relevant file under `context/` whenever scope, stack, module boundaries, design tokens, or commands change. Record completed units, decisions, and verified doc citations in `context/progress-tracker.md`.
 
-- Feature scope or core user flow (`context/project-overview.md`)
-- Stack, module boundaries, storage, auth, or invariants (`context/architecture.md`)
-- Design tokens, layout, or interface conventions (`context/ui-context.md`)
-- Code conventions or verification commands (`context/code-standards.md`)
+## Before finishing a unit
 
-## Before moving to the next unit
-
-Verify every item below before marking a unit complete:
-
-1. The unit works end to end within its defined scope.
-2. No invariant in `context/architecture.md` was violated.
-3. All active verification commands in `context/code-standards.md` (format, lint, typecheck, build, test) pass.
-4. No unintended edits or stray debug artifacts remain in the diff.
-5. `context/progress-tracker.md` records the completed unit, date/time, any architectural decisions, and doc citations.
+1. Changes satisfy every invariant in `context/architecture.md`.
+2. `bun run lint:data`, `bun run typecheck`, `bun test`, and `bun run build` pass.
+3. Visual QA in Ego browser passes on desktop and mobile with zero console errors or failed requests.
+4. `context/progress-tracker.md` reflects current status and review items.

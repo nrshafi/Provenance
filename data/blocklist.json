@@ -1,0 +1,52 @@
+{
+  "blockedDomains": [
+    "wikipedia.org",
+    "wikiquote.org",
+    "wiktionary.org",
+    "britannica.com",
+    "quora.com",
+    "reddit.com",
+    "medium.com",
+    "goodreads.com",
+    "history.com",
+    "biography.com",
+    "famousbirthdays.com",
+    "tiktok.com",
+    "youtube.com",
+    "youtu.be",
+    "blogspot.com",
+    "wordpress.com",
+    "pinterest.com",
+    "fandom.com"
+  ],
+  "blockedSources": [
+    "isra'iliyyat",
+    "israiliyyat",
+    "weak hadith",
+    "da'if",
+    "daif",
+    "mawdu",
+    "fabricated hadith",
+    "al-mawdu'at",
+    "folklore",
+    "oral legend",
+    "unverified tradition",
+    "apocrypha",
+    "gospel of barnabas",
+    "legendary attribution"
+  ],
+  "blockedMediaExtensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".gif",
+    ".bmp",
+    ".mp3",
+    ".wav",
+    ".ogg",
+    ".mp4",
+    ".webm",
+    ".mov"
+  ]
+}

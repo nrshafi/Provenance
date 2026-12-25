@@ -1,0 +1,420 @@
+[
+  {
+    "slug": "abu-hanifa",
+    "name": "Abu Hanifa al-Nu'man",
+    "arabicName": "أبو حنيفة النعمان",
+    "transliterations": ["Abu Hanifa", "Imam Azam", "al-Nu'man ibn Thabit"],
+    "domain": "islamic_scholars",
+    "eraId": "early-islam",
+    "region": "Iraq (Kufa)",
+    "civilization": "Umayyad & Abbasid Caliphate",
+    "dateKind": "dated",
+    "birthYear": 699,
+    "deathYear": 767,
+    "birthHijri": "80 AH",
+    "deathHijri": "150 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["al-Fiqh al-Akbar", "Kitab al-Athar (via disciples)"],
+    "brief": {
+      "whoTheyWere": "Silk merchant, theologian, and jurist in Kufa who founded the Hanafi school of Islamic jurisprudence.",
+      "whatTheyContributed": "Organized systematic legal reasoning (qiyas and istihsan) through collaborative council discussions recorded by Abu Yusuf and Muhammad al-Shaybani.",
+      "whyStillKnown": "His school became the legal framework of the Abbasid, Ottoman, and Mughal empires and remains widely followed today.",
+      "shapedLaterLife": "Demonstrated how commercial ethics, hypothetical case law, and independent judicial integrity operate alongside political authority."
+    },
+    "citations": [
+      { "title": "Tarikh Baghdad", "author": "al-Khatib al-Baghdadi", "sourceType": "primary_chronicle", "location": "Biography of al-Nu'man ibn Thabit, Vol. 13" },
+      { "title": "Kitab al-Kharaj", "author": "Abu Yusuf Yaqub ibn Ibrahim", "sourceType": "primary_treatise", "location": "Opening transmission citing Abu Hanifa" }
+    ],
+    "influencedBy": ["ali-ibn-abi-talib"],
+    "influenced": ["al-shafii", "shah-waliullah"],
+    "coordinates": { "lat": 32.0333, "lng": 44.4000 }
+  },
+  {
+    "slug": "malik-ibn-anas",
+    "name": "Malik ibn Anas",
+    "arabicName": "مالك بن أنس",
+    "transliterations": ["Imam Malik", "Malik ibn Anas", "Imam Dar al-Hijrah"],
+    "domain": "islamic_scholars",
+    "eraId": "early-islam",
+    "region": "Arabia (Madinah)",
+    "civilization": "Abbasid Era",
+    "dateKind": "dated",
+    "birthYear": 711,
+    "deathYear": 795,
+    "birthHijri": "93 AH",
+    "deathHijri": "179 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["al-Muwatta"],
+    "brief": {
+      "whoTheyWere": "Jurist and hadith scholar of Madinah whose teaching circle established the Maliki school of law.",
+      "whatTheyContributed": "Compiled al-Muwatta, one of the earliest surviving joint collections of prophetic reports and legal practice, and championed the living normative practice of Madinah (amal ahl al-Madinah).",
+      "whyStillKnown": "Refused Caliph al-Mansur's proposal to impose al-Muwatta as a single state code, preserving legal pluralism.",
+      "shapedLaterLife": "Anchored North and West African as well as Andalusian legal scholarship and modeled respect for scholarly diversity."
+    },
+    "citations": [
+      { "title": "al-Muwatta", "author": "Malik ibn Anas", "sourceType": "primary_treatise", "location": "Recension of Yahya ibn Yahya al-Laythi" },
+      { "title": "Tartib al-Madarik", "author": "Qadi Iyad", "sourceType": "primary_chronicle", "location": "Life of Malik ibn Anas" }
+    ],
+    "influencedBy": ["aisha-bint-abi-bakr"],
+    "influenced": ["al-shafii", "ibn-khaldun"],
+    "coordinates": { "lat": 24.4672, "lng": 39.6111 }
+  },
+  {
+    "slug": "al-shafii",
+    "name": "Muhammad ibn Idris al-Shafi'i",
+    "arabicName": "محمد بن إدريس الشافعي",
+    "transliterations": ["Imam al-Shafii", "al-Shafi'i", "Shafi'i"],
+    "domain": "islamic_scholars",
+    "eraId": "golden-age",
+    "region": "Palestine, Arabia & Egypt",
+    "civilization": "Abbasid Caliphate",
+    "dateKind": "dated",
+    "birthYear": 767,
+    "deathYear": 820,
+    "birthHijri": "150 AH",
+    "deathHijri": "204 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["al-Risalah", "Kitab al-Umm"],
+    "brief": {
+      "whoTheyWere": "Jurist, linguist, and founder of the Shafi'i school who studied under both Imam Malik in Madinah and Muhammad al-Shaybani in Iraq.",
+      "whatTheyContributed": "Authored al-Risalah, the first surviving treatise systematizing Islamic legal theory (usul al-fiqh) across Quran, Sunnah, consensus (ijma), and analogy (qiyas).",
+      "whyStillKnown": "Bridged regional legal traditions into a shared methodological grammar used across legal schools.",
+      "shapedLaterLife": "His jurisprudence theory shaped centuries of constitutional, commercial, and evidentiary reasoning across the Muslim world."
+    },
+    "citations": [
+      { "title": "al-Risalah", "author": "Muhammad ibn Idris al-Shafi'i", "sourceType": "primary_treatise", "location": "Chapters on Bayan, Sunnah, Ijma, and Qiyas" },
+      { "title": "Kitab al-Umm", "author": "Muhammad ibn Idris al-Shafi'i", "sourceType": "primary_treatise", "location": "Vol. 1-7, Cairo edition" }
+    ],
+    "influencedBy": ["abu-hanifa", "malik-ibn-anas"],
+    "influenced": ["ahmad-ibn-hanbal", "al-ghazali"],
+    "coordinates": { "lat": 30.0444, "lng": 31.2357 }
+  },
+  {
+    "slug": "ahmad-ibn-hanbal",
+    "name": "Ahmad ibn Hanbal",
+    "arabicName": "أحمد بن حنبل",
+    "transliterations": ["Imam Ahmad", "Ibn Hanbal", "Ahmad ibn Hanbal"],
+    "domain": "islamic_scholars",
+    "eraId": "golden-age",
+    "region": "Iraq (Baghdad)",
+    "civilization": "Abbasid Caliphate",
+    "dateKind": "dated",
+    "birthYear": 780,
+    "deathYear": 855,
+    "birthHijri": "164 AH",
+    "deathHijri": "241 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["al-Musnad", "Kitab al-Zuhd"],
+    "brief": {
+      "whoTheyWere": "Hadith compiler, jurist, and eponym of the Hanbali school who studied extensively in Baghdad and traveled across Iraq, Hijaz, and Yemen.",
+      "whatTheyContributed": "Compiled al-Musnad, preserving over 27,000 narrations organized by Companion transmitter, and stood firm against state-enforced doctrinal inquisition (mihnah).",
+      "whyStillKnown": "His refusal to yield under imprisonment during the Abbasid mihnah cemented the principle that theological authority sits outside state coercion.",
+      "shapedLaterLife": "Provided an enduring reference for hadith preservation and scholarly independence."
+    },
+    "citations": [
+      { "title": "Musnad al-Imam Ahmad ibn Hanbal", "author": "Ahmad ibn Hanbal", "sourceType": "primary_treatise", "location": "Mu'assasat al-Risalah critical edition" },
+      { "title": "Siyar A'lam al-Nubala", "author": "Shams al-Din al-Dhahabi", "sourceType": "primary_chronicle", "location": "Vol. 11, biography of Ahmad ibn Hanbal" }
+    ],
+    "influencedBy": ["al-shafii"],
+    "influenced": ["al-bukhari", "muslim-ibn-al-hajjaj", "ibn-taymiyyah"],
+    "coordinates": { "lat": 33.3152, "lng": 44.3661 }
+  },
+  {
+    "slug": "al-bukhari",
+    "name": "Muhammad ibn Ismail al-Bukhari",
+    "arabicName": "محمد بن إسماعيل البخاري",
+    "transliterations": ["Imam al-Bukhari", "al-Bukhari", "Bukhari"],
+    "domain": "islamic_scholars",
+    "eraId": "golden-age",
+    "region": "Central Asia (Bukhara) & Khurasan",
+    "civilization": "Abbasid Era",
+    "dateKind": "dated",
+    "birthYear": 810,
+    "deathYear": 870,
+    "birthHijri": "194 AH",
+    "deathHijri": "256 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["al-Jami al-Sahih (Sahih al-Bukhari)", "al-Tarikh al-Kabir", "al-Adab al-Mufrad"],
+    "brief": {
+      "whoTheyWere": "Hadith critic and historian born in Bukhara who traveled across Central Asia, Iraq, Syria, Egypt, and the Hijaz auditing oral and written transmissions.",
+      "whatTheyContributed": "Authored Sahih al-Bukhari after applying stringent verification conditions on transmitter reliability and direct historical meeting, alongside the biographical dictionary al-Tarikh al-Kabir.",
+      "whyStillKnown": "Widely regarded as the most rigorously vetted hadith anthology in Islamic scholarship.",
+      "shapedLaterLife": "His transmitter-verification methodology influenced historical source criticism and prosopography across the premodern world."
+    },
+    "citations": [
+      { "title": "al-Jami al-Sahih", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Books 1-97 (Dar Tawq al-Najah edition)" },
+      { "title": "al-Tarikh al-Kabir", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "primary_chronicle", "location": "Introduction and transmitter entries" }
+    ],
+    "influencedBy": ["muhammad", "ahmad-ibn-hanbal", "aisha-bint-abi-bakr", "zayd-ibn-thabit"],
+    "influenced": ["muslim-ibn-al-hajjaj", "ibn-hajar-al-asqalani"],
+    "coordinates": { "lat": 39.7681, "lng": 64.4556 }
+  },
+  {
+    "slug": "muslim-ibn-al-hajjaj",
+    "name": "Muslim ibn al-Hajjaj",
+    "arabicName": "مسلم بن الحجاج القشيري",
+    "transliterations": ["Imam Muslim", "Muslim al-Nisaburi"],
+    "domain": "islamic_scholars",
+    "eraId": "golden-age",
+    "region": "Persia (Nishapur)",
+    "civilization": "Abbasid Era",
+    "dateKind": "dated",
+    "birthYear": 821,
+    "deathYear": 875,
+    "birthHijri": "206 AH",
+    "deathHijri": "261 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["al-Musnad al-Sahih (Sahih Muslim)", "Kitab al-Tamyiz"],
+    "brief": {
+      "whoTheyWere": "Hadith specialist from Nishapur and student of al-Bukhari and Ahmad ibn Hanbal.",
+      "whatTheyContributed": "Structured Sahih Muslim by grouping every variant chain of a narration side by side in one thematic location and wrote a methodological introduction analyzing transmission flaws.",
+      "whyStillKnown": "Paired with Sahih al-Bukhari as the Sahihayn, the two cornerstone authenticated hadith collections.",
+      "shapedLaterLife": "His editorial layout enabled later scholars to compare textual variants and pinpoint narrator memory slips efficiently."
+    },
+    "citations": [
+      { "title": "Sahih Muslim", "author": "Muslim ibn al-Hajjaj", "sourceType": "hadith_sahih", "location": "Muqaddimah (methodological preface) and Books 1-56" }
+    ],
+    "influencedBy": ["al-bukhari", "ahmad-ibn-hanbal"],
+    "influenced": ["ibn-hajar-al-asqalani"],
+    "coordinates": { "lat": 36.2133, "lng": 58.7958 }
+  },
+  {
+    "slug": "fatima-al-fihri",
+    "name": "Fatima al-Fihri",
+    "arabicName": "فاطمة الفهرية",
+    "transliterations": ["Fatima al-Fihriyya", "Umm al-Banin"],
+    "domain": "islamic_scholars",
+    "eraId": "golden-age",
+    "region": "North Africa (Fez)",
+    "civilization": "Idrisid Morocco",
+    "dateKind": "dated",
+    "birthYear": null,
+    "deathYear": 880,
+    "deathHijri": "266 AH",
+    "birthApprox": true,
+    "deathApprox": true,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Endowment of al-Qarawiyyin Mosque (859 CE / 245 AH)"],
+    "brief": {
+      "whoTheyWere": "Patron and builder from Kairouan who settled in Fez and dedicated her inheritance to founding al-Qarawiyyin Mosque in 859 CE (245 AH).",
+      "whatTheyContributed": "Financed and personally oversaw construction of al-Qarawiyyin, which expanded into a major center of higher study in jurisprudence, Arabic, mathematics, and astronomy.",
+      "whyStillKnown": "Remembered through early Marinid historical chronicles as the founder of one of the oldest continuously operating institutions of learning.",
+      "shapedLaterLife": "Illustrated how private charitable endowments (waqf) funded enduring public higher education accessible across regions."
+    },
+    "citations": [
+      { "title": "Rawd al-Qirtas", "author": "Ibn Abi Zar'", "sourceType": "primary_chronicle", "location": "Account of the founding of Masjid al-Qarawiyyin in 245 AH" }
+    ],
+    "influencedBy": [],
+    "influenced": ["ibn-khaldun"],
+    "coordinates": { "lat": 34.0647, "lng": -4.9735 }
+  },
+  {
+    "slug": "al-tabari",
+    "name": "Abu Ja'far al-Tabari",
+    "arabicName": "محمد بن جرير الطبري",
+    "transliterations": ["al-Tabari", "Ibn Jarir al-Tabari"],
+    "domain": "islamic_scholars",
+    "eraId": "golden-age",
+    "region": "Persia & Iraq (Baghdad)",
+    "civilization": "Abbasid Caliphate",
+    "dateKind": "dated",
+    "birthYear": 839,
+    "deathYear": 923,
+    "birthHijri": "224 AH",
+    "deathHijri": "310 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Jami al-Bayan (Tafsir al-Tabari)", "Tarikh al-Rusul wa al-Muluk"],
+    "brief": {
+      "whoTheyWere": "Baghdad-based historian, Quran exegete, and jurist born in Amul, Tabaristan.",
+      "whatTheyContributed": "Produced an encyclopedic chain-attributed Quran commentary and the multi-volume universal chronicle Tarikh al-Tabari covering world history year by year up to 915 CE.",
+      "whyStillKnown": "Preserved earlier lost historical reports verbatim with transmitter chains so readers can audit conflicting versions.",
+      "shapedLaterLife": "Set a lasting archival benchmark for annalistic historiography and transparent source attribution."
+    },
+    "citations": [
+      { "title": "Tarikh al-Rusul wa al-Muluk", "author": "Abu Ja'far al-Tabari", "sourceType": "primary_chronicle", "location": "Preface and annalistic entries through 302 AH" },
+      { "title": "Jami al-Bayan an Ta'wil Ay al-Quran", "author": "Abu Ja'far al-Tabari", "sourceType": "primary_treatise", "location": "Introduction" }
+    ],
+    "influencedBy": ["al-bukhari"],
+    "influenced": ["ibn-khaldun", "ibn-hajar-al-asqalani"],
+    "coordinates": { "lat": 33.3152, "lng": 44.3661 }
+  },
+  {
+    "slug": "al-ghazali",
+    "name": "Abu Hamid al-Ghazali",
+    "arabicName": "أبو حامد الغزالي",
+    "transliterations": ["al-Ghazali", "Algazel", "Hujjat al-Islam"],
+    "domain": "islamic_scholars",
+    "eraId": "golden-age",
+    "region": "Persia, Iraq & Levant",
+    "civilization": "Seljuk & Abbasid Era",
+    "dateKind": "dated",
+    "birthYear": 1058,
+    "deathYear": 1111,
+    "birthHijri": "450 AH",
+    "deathHijri": "505 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Ihya Ulum al-Din", "Tahafut al-Falasifah", "al-Munqidh min al-Dalal", "al-Mustasfa"],
+    "brief": {
+      "whoTheyWere": "Jurist, theologian, and logician from Tus who chaired the Nizamiyyah college in Baghdad before spending a decade in reflective retreat.",
+      "whatTheyContributed": "Integrated formal Aristotelian logic into Islamic legal theory (al-Mustasfa), critiqued causal determinism in Tahafut al-Falasifah, and authored the ethical synthesis Ihya Ulum al-Din.",
+      "whyStillKnown": "His intellectual autobiography al-Munqidh min al-Dalal examines foundational doubt and methods of knowing centuries before Descartes.",
+      "shapedLaterLife": "Reoriented Islamic higher education around ethics, logic, and inward sincerity alongside legal precision."
+    },
+    "citations": [
+      { "title": "al-Munqidh min al-Dalal", "author": "Abu Hamid al-Ghazali", "sourceType": "primary_treatise", "location": "Epistemological inquiry and Baghdad crisis" },
+      { "title": "Tahafut al-Falasifah", "author": "Abu Hamid al-Ghazali", "sourceType": "primary_treatise", "location": "17th Discussion on causality" }
+    ],
+    "influencedBy": ["al-shafii", "ibn-sina"],
+    "influenced": ["ibn-rushd", "descartes", "shah-waliullah"],
+    "coordinates": { "lat": 36.4847, "lng": 59.5172 }
+  },
+  {
+    "slug": "ibn-taymiyyah",
+    "name": "Taqi al-Din Ibn Taymiyyah",
+    "arabicName": "تقي الدين ابن تيمية",
+    "transliterations": ["Ibn Taymiyyah", "Ibn Taimiyah"],
+    "domain": "islamic_scholars",
+    "eraId": "late-medieval-early-modern",
+    "region": "Levant (Damascus)",
+    "civilization": "Mamluk Sultanate",
+    "dateKind": "dated",
+    "birthYear": 1263,
+    "deathYear": 1328,
+    "birthHijri": "661 AH",
+    "deathHijri": "728 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Majmu al-Fatawa", "al-Radd ala al-Mantiqiyyin", "al-Siyasah al-Shar'iyyah"],
+    "brief": {
+      "whoTheyWere": "Damascene Hanbali jurist, theologian, and critic of formal syllogistics writing in the wake of the Mongol invasions.",
+      "whatTheyContributed": "Authored hundreds of legal and philosophical treatises, offered an early nominalist critique of Greek essential definitions and syllogisms, and wrote on public governance and accountability.",
+      "whyStillKnown": "His arguments against blind imitation (taqlid) and his sharp engagement with Greek logic remain widely studied by jurists and historians of philosophy.",
+      "shapedLaterLife": "Influenced modern legal reform debates, critiques of formal logic, and discussions on governance and public welfare."
+    },
+    "citations": [
+      { "title": "al-Radd ala al-Mantiqiyyin", "author": "Ahmad ibn Abd al-Halim Ibn Taymiyyah", "sourceType": "primary_treatise", "location": "Critique of definition (hadd) and syllogism (qiyas)" },
+      { "title": "al-Bidayah wa al-Nihayah", "author": "Ibn Kathir", "sourceType": "primary_chronicle", "location": "Events of 728 AH" }
+    ],
+    "influencedBy": ["ahmad-ibn-hanbal"],
+    "influenced": ["ibn-hajar-al-asqalani", "shah-waliullah"],
+    "coordinates": { "lat": 33.5138, "lng": 36.2765 }
+  },
+  {
+    "slug": "ibn-khaldun",
+    "name": "Ibn Khaldun",
+    "arabicName": "عبد الرحمن بن خلدون",
+    "transliterations": ["Ibn Khaldun", "Abd al-Rahman ibn Khaldun"],
+    "domain": "islamic_scholars",
+    "eraId": "late-medieval-early-modern",
+    "region": "North Africa & Egypt",
+    "civilization": "Hafsid, Marinid & Mamluk States",
+    "dateKind": "dated",
+    "birthYear": 1332,
+    "deathYear": 1406,
+    "birthHijri": "732 AH",
+    "deathHijri": "808 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["al-Muqaddimah", "Kitab al-Ibar"],
+    "brief": {
+      "whoTheyWere": "Tunisian-born historian, judge, and statesman who served courts across North Africa, Granada, and Mamluk Cairo.",
+      "whatTheyContributed": "Wrote the Muqaddimah in 1377 CE proposing a new science of human social organization (ilm al-umran), examining social cohesion (asabiyyah), fiscal taxation, division of labor, and cyclical dynasty rise and decline.",
+      "whyStillKnown": "Recognized globally as a foundational theorist of historiography, sociology, demography, and institutional economics.",
+      "shapedLaterLife": "His observation that high tax rates eventually shrink total state revenue anticipated modern fiscal analysis by centuries."
+    },
+    "citations": [
+      { "title": "al-Muqaddimah", "author": "Abd al-Rahman ibn Khaldun", "sourceType": "primary_treatise", "location": "Book 1, Chapters 1-3 (asabiyyah and taxation)" },
+      { "title": "The Muqaddimah: An Introduction to History", "author": "Franz Rosenthal (trans.)", "sourceType": "academic_edition", "location": "Princeton University Press, Vol. 1-3" }
+    ],
+    "influencedBy": ["malik-ibn-anas", "al-tabari", "fatima-al-fihri"],
+    "influenced": ["shah-waliullah", "al-azami"],
+    "coordinates": { "lat": 36.8065, "lng": 10.1815 }
+  },
+  {
+    "slug": "ibn-hajar-al-asqalani",
+    "name": "Ibn Hajar al-Asqalani",
+    "arabicName": "ابن حجر العسقلاني",
+    "transliterations": ["Ibn Hajar", "al-Asqalani"],
+    "domain": "islamic_scholars",
+    "eraId": "late-medieval-early-modern",
+    "region": "Egypt (Cairo)",
+    "civilization": "Mamluk Sultanate",
+    "dateKind": "dated",
+    "birthYear": 1372,
+    "deathYear": 1449,
+    "birthHijri": "773 AH",
+    "deathHijri": "852 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Fath al-Bari", "al-Isabah fi Tamyiz al-Sahabah", "Nuzhat al-Nazar"],
+    "brief": {
+      "whoTheyWere": "Chief Shafi'i judge of Egypt, hadith critic, and historian who spent roughly twenty-five years composing his commentary on Sahih al-Bukhari.",
+      "whatTheyContributed": "Authored Fath al-Bari, refined hadith classification terminology in Nuzhat al-Nazar, and compiled exhaustive biographical dictionaries including al-Isabah.",
+      "whyStillKnown": "Fath al-Bari remains the primary reference work for interpreting Sahih al-Bukhari across linguistic, legal, and historical dimensions.",
+      "shapedLaterLife": "Demonstrated rigorous comparative textual scholarship drawing on thousands of earlier manuscripts."
+    },
+    "citations": [
+      { "title": "Fath al-Bari bi-Sharh Sahih al-Bukhari", "author": "Ibn Hajar al-Asqalani", "sourceType": "primary_treatise", "location": "Muqaddimah (Hady al-Sari) and commentary" },
+      { "title": "Nuzhat al-Nazar", "author": "Ibn Hajar al-Asqalani", "sourceType": "primary_treatise", "location": "Classification of sahih, hasan, and rejected reports" }
+    ],
+    "influencedBy": ["al-bukhari", "muslim-ibn-al-hajjaj", "al-tabari", "ibn-taymiyyah"],
+    "influenced": ["shah-waliullah", "al-azami"],
+    "coordinates": { "lat": 30.0444, "lng": 31.2357 }
+  },
+  {
+    "slug": "shah-waliullah",
+    "name": "Shah Waliullah Dehlawi",
+    "arabicName": "شاه ولي الله الدهلوي",
+    "transliterations": ["Shah Waliullah", "Qutb al-Din Ahmad"],
+    "domain": "islamic_scholars",
+    "eraId": "modern-era",
+    "region": "South Asia (Delhi)",
+    "civilization": "Late Mughal India",
+    "dateKind": "dated",
+    "birthYear": 1703,
+    "deathYear": 1762,
+    "birthHijri": "1114 AH",
+    "deathHijri": "1176 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Hujjat Allah al-Balighah", "Fath al-Rahman (Persian Quran translation)"],
+    "brief": {
+      "whoTheyWere": "Delhi scholar, jurist, and reformer writing during the decentralization of the Mughal Empire.",
+      "whatTheyContributed": "Authored Hujjat Allah al-Balighah analyzing the ethical and social purposes of Islamic rulings and translated the Quran into Persian to widen public comprehension in South Asia.",
+      "whyStillKnown": "Bridged Hanafi jurisprudence, hadith study, and social-economic ethics across linguistic boundaries.",
+      "shapedLaterLife": "Shaped nearly all subsequent South Asian Islamic scholarship, educational institutions, and constitutional reform discussions."
+    },
+    "citations": [
+      { "title": "Hujjat Allah al-Balighah", "author": "Shah Waliullah Dehlawi", "sourceType": "primary_treatise", "location": "Chapters on irtifaqat (stages of civic life)" }
+    ],
+    "influencedBy": ["abu-hanifa", "al-ghazali", "ibn-khaldun", "ibn-hajar-al-asqalani"],
+    "influenced": ["muhammad-iqbal"],
+    "coordinates": { "lat": 28.6139, "lng": 77.2090 }
+  },
+  {
+    "slug": "al-azami",
+    "name": "Muhammad Mustafa al-A'zami",
+    "arabicName": "محمد مصطفى الأعظمي",
+    "transliterations": ["M. M. al-Azami", "al-Azami"],
+    "domain": "islamic_scholars",
+    "eraId": "modern-era",
+    "region": "South Asia & Arabia",
+    "civilization": "Modern Academic Era",
+    "dateKind": "dated",
+    "birthYear": 1930,
+    "deathYear": 2017,
+    "birthHijri": "1349 AH",
+    "deathHijri": "1439 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Studies in Early Hadith Literature", "The History of the Quranic Text"],
+    "brief": {
+      "whoTheyWere": "Indian-born hadith and Quranic manuscript scholar trained at Deoband, al-Azhar, and Cambridge University.",
+      "whatTheyContributed": "Documented early written hadith notebooks from the first and second Islamic centuries and compiled archival comparisons of early Quranic codices against Western orientalist hypotheses.",
+      "whyStillKnown": "Received the King Faisal International Prize for Islamic Studies in 1980 for manuscript-based verification work.",
+      "shapedLaterLife": "Modernized isnad-cum-matn and early Quranic paleography studies using cross-referenced manuscript cataloging."
+    },
+    "citations": [
+      { "title": "Studies in Early Hadith Literature", "author": "Muhammad Mustafa al-Azami", "sourceType": "academic_edition", "location": "American Trust Publications, 1978" },
+      { "title": "The History of the Quranic Text", "author": "Muhammad Mustafa al-Azami", "sourceType": "academic_edition", "location": "UK Islamic Academy, 2003" }
+    ],
+    "influencedBy": ["al-bukhari", "ibn-hajar-al-asqalani", "ibn-khaldun"],
+    "influenced": [],
+    "coordinates": { "lat": 24.7136, "lng": 46.6753 }
+  }
+]

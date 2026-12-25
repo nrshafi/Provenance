@@ -1,0 +1,771 @@
+[
+  {
+    "slug": "adam",
+    "name": "Adam",
+    "arabicName": "آدم",
+    "honorific": "AS",
+    "transliterations": ["Adam", "Aadam", "Abu al-Bashar"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Universal",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 1,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "adam",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "The first human being and first Prophet in Islam, created by Allah directly and taught the names of all things.",
+      "whatTheyContributed": "Established human stewardship (khilafah) on earth, moral accountability, and the pattern of sincere repentance (tawbah) after error.",
+      "whyStillKnown": "Named twenty-five times in the Quran as the shared ancestor of humanity and the starting point of prophetic guidance.",
+      "shapedLaterLife": "Set the foundational Islamic principle that human dignity rests on moral choice and forgiveness rather than inherited guilt."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Baqarah 2:30-37; Al-A'raf 7:19-25" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 60, Hadith 3326" }
+    ],
+    "influencedBy": [],
+    "influenced": ["idris", "nuh", "muhammad"]
+  },
+  {
+    "slug": "idris",
+    "name": "Idris",
+    "arabicName": "إدريس",
+    "honorific": "AS",
+    "transliterations": ["Idris", "Idrees"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Near East",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 2,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "idris",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A truthful Prophet (siddiq) commended in the Quran for steadfastness, patience, and high spiritual rank.",
+      "whatTheyContributed": "Modeled devotion, truthfulness, and patient perseverance within the early line of prophets between Adam and Nuh.",
+      "whyStillKnown": "Explicitly praised in Surah Maryam and Surah al-Anbiya among the righteous and truthful messengers.",
+      "shapedLaterLife": "Reinforced the Quranic standard linking prophethood directly to personal veracity and patient endurance."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Maryam 19:56-57; Al-Anbiya 21:85-86" }
+    ],
+    "influencedBy": ["adam"],
+    "influenced": ["nuh"]
+  },
+  {
+    "slug": "nuh",
+    "name": "Nuh",
+    "arabicName": "نوح",
+    "honorific": "AS",
+    "transliterations": ["Nuh", "Nooh", "Noah"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Mesopotamia",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 3,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "nuh",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "The first messenger sent to call people back from idol worship to strict monotheism, recognized among the five Prophets of firm resolve (Ulu al-Azm).",
+      "whatTheyContributed": "Preached tirelessly for 950 years according to the Quran and constructed the Ark by divine instruction to preserve the believers.",
+      "whyStillKnown": "An entire Surah bears his name, documenting his arguments with an obstinate society and his reliance on revelation.",
+      "shapedLaterLife": "Became the enduring model of long-term moral patience when facing social ridicule and minimal immediate response."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Nuh 71:1-28; Hud 11:25-48; Al-Ankabut 29:14" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 60, Hadith 3340" }
+    ],
+    "influencedBy": ["adam", "idris"],
+    "influenced": ["hud", "salih", "ibrahim"]
+  },
+  {
+    "slug": "hud",
+    "name": "Hud",
+    "arabicName": "هود",
+    "honorific": "AS",
+    "transliterations": ["Hud", "Hood"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Southern Arabia",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 4,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "hud",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A Prophet sent to the people of Ad in al-Ahqaf, a prosperous civilization noted in the Quran for monumental architecture and strength.",
+      "whatTheyContributed": "Called Ad to worship Allah alone, abandon arrogance, and seek forgiveness while asking no material reward for his message.",
+      "whyStillKnown": "Surah Hud carries his name and records his confrontation with political and military hubris.",
+      "shapedLaterLife": "Remains a central Quranic warning that material power and grand monuments cannot substitute for humility and justice."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Hud 11:50-60; Al-A'raf 7:65-72; Al-Ahqaf 46:21-25" }
+    ],
+    "influencedBy": ["nuh"],
+    "influenced": ["salih"]
+  },
+  {
+    "slug": "salih",
+    "name": "Salih",
+    "arabicName": "صالح",
+    "honorific": "AS",
+    "transliterations": ["Salih", "Saleh"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Northwestern Arabia",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 5,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "salih",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A Prophet sent to the people of Thamud, known for carving dwellings into rock mountains in the Hijaz region.",
+      "whatTheyContributed": "Summoned Thamud to monotheism and fair sharing of resources, signified by the miraculous she-camel whose right to water was mandated by Allah.",
+      "whyStillKnown": "Referenced across multiple Surahs as a moral test of respecting shared ecological limits and divine signs.",
+      "shapedLaterLife": "Illustrated in Islamic ethics that violating clear covenants and harming vulnerable creatures invites collective ruin."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-A'raf 7:73-79; Hud 11:61-68; Ash-Shu'ara 26:141-159" }
+    ],
+    "influencedBy": ["nuh", "hud"],
+    "influenced": ["ibrahim"]
+  },
+  {
+    "slug": "ibrahim",
+    "name": "Ibrahim",
+    "arabicName": "إبراهيم",
+    "honorific": "AS",
+    "transliterations": ["Ibrahim", "Abraham", "Khalilullah"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Mesopotamia, Levant & Arabia",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 6,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "ibrahim",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "One of the five Prophets of firm resolve (Ulu al-Azm), titled Khalilullah (friend of Allah), patriarch of Ismail and Ishaq.",
+      "whatTheyContributed": "Challenged celestial and idol worship through reasoned debate, migrated across the Levant and Arabia, and raised the foundations of the Ka'bah with Ismail.",
+      "whyStillKnown": "Central to daily Islamic prayer (salat), the rites of Hajj, and the shared monotheistic heritage referenced across the Quran.",
+      "shapedLaterLife": "Defined pure monotheism (hanifiyyah), hospitality, reasoned inquiry against blind conformity, and complete submission to Allah."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Baqarah 2:124-129; Al-An'am 6:74-83; Ibrahim 14:35-41" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 60, Hadith 3350, 3364" }
+    ],
+    "influencedBy": ["nuh"],
+    "influenced": ["lut", "ismail", "ishaq", "muhammad"]
+  },
+  {
+    "slug": "lut",
+    "name": "Lut",
+    "arabicName": "لوط",
+    "honorific": "AS",
+    "transliterations": ["Lut", "Lot"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 7,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "lut",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A contemporary and kinsman of Ibrahim who believed in his call and was appointed Prophet to the towns around the Dead Sea plain.",
+      "whatTheyContributed": "Confronted institutionalized indecency, highway robbery, and hostility toward guests while defending the duty of safe sanctuary.",
+      "whyStillKnown": "Repeatedly cited in the Quran for standing alone for moral integrity inside an antagonistic civic culture.",
+      "shapedLaterLife": "Anchored Islamic teachings on protecting travelers, refusing social coercion, and upholding ethical boundaries."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-A'raf 7:80-84; Hud 11:77-83; Al-Ankabut 29:28-35" }
+    ],
+    "influencedBy": ["ibrahim"],
+    "influenced": []
+  },
+  {
+    "slug": "ismail",
+    "name": "Ismail",
+    "arabicName": "إسماعيل",
+    "honorific": "AS",
+    "transliterations": ["Ismail", "Ishmael"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Arabia",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 8,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "ismail",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "Eldest son of Ibrahim, settled in the valley of Makkah, praised in the Quran for keeping promises and commanding prayer and charity.",
+      "whatTheyContributed": "Assisted Ibrahim in raising the foundations of the Ka'bah and established the sanctuary community connected to the well of Zamzam.",
+      "whyStillKnown": "Remembered every year during Hajj and Eid al-Adha for patient consent and steadfastness during trial.",
+      "shapedLaterLife": "Forms the prophetic lineage leading directly to Prophet Muhammad ﷺ in Makkah."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Baqarah 2:127; Maryam 19:54-55; As-Saffat 37:102-107" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 60, Hadith 3364" }
+    ],
+    "influencedBy": ["ibrahim"],
+    "influenced": ["muhammad"]
+  },
+  {
+    "slug": "ishaq",
+    "name": "Ishaq",
+    "arabicName": "إسحاق",
+    "honorific": "AS",
+    "transliterations": ["Ishaq", "Isaac"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 9,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "ishaq",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "Son of Ibrahim and Sarah, granted as glad tidings in their old age and honored as a righteous Prophet in the Levant.",
+      "whatTheyContributed": "Continued the Abrahamic covenant of monotheism, prayer, and charity as the father of Yaqub.",
+      "whyStillKnown": "Named alongside Ibrahim and Yaqub in the Quran and in daily blessings sent upon the Abrahamic household.",
+      "shapedLaterLife": "Carried forward the prophetic chain from which the Prophets of Bani Isra'il emerged."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Hud 11:71-73; Al-Anbiya 21:72-73; As-Saffat 37:112-113" }
+    ],
+    "influencedBy": ["ibrahim"],
+    "influenced": ["yaqub"]
+  },
+  {
+    "slug": "yaqub",
+    "name": "Yaqub",
+    "arabicName": "يعقوب",
+    "honorific": "AS",
+    "transliterations": ["Yaqub", "Jacob", "Isra'il"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant & Egypt",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 10,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "yaqub",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "Son of Ishaq and father of Yusuf, also titled Isra'il in the Quran, known for wisdom and graceful patience (sabr jamil).",
+      "whatTheyContributed": "Preserved the monotheistic covenant across his twelve sons and instructed them on his deathbed to remain devoted to the God of their forebears.",
+      "whyStillKnown": "His quiet endurance during years of grief over Yusuf stands as a defining Quranic example of faith without despair.",
+      "shapedLaterLife": "Established the twelve-tribe heritage of Bani Isra'il and the ethics of complaining only to Allah while staying hopeful."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Baqarah 2:132-133; Yusuf 12:18, 86; Maryam 19:49" }
+    ],
+    "influencedBy": ["ibrahim", "ishaq"],
+    "influenced": ["yusuf"]
+  },
+  {
+    "slug": "yusuf",
+    "name": "Yusuf",
+    "arabicName": "يوسف",
+    "honorific": "AS",
+    "transliterations": ["Yusuf", "Joseph"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant & Egypt",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 11,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "yusuf",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "Son of Yaqub, titled the noble son of three consecutive Prophets in Sahih al-Bukhari, whose story occupies a complete Quranic Surah.",
+      "whatTheyContributed": "Maintained chastity and integrity under temptation and imprisonment, then managed Egypt's state granaries through seven years of drought.",
+      "whyStillKnown": "Surah Yusuf models ethical public administration, food-security planning, and complete forgiveness toward estranged brothers.",
+      "shapedLaterLife": "Provided an enduring precedent for competent stewardship inside non-Muslim governance and reconciliation after betrayal."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Yusuf 12:1-111" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 60, Hadith 3382" }
+    ],
+    "influencedBy": ["yaqub"],
+    "influenced": []
+  },
+  {
+    "slug": "ayyub",
+    "name": "Ayyub",
+    "arabicName": "أيوب",
+    "honorific": "AS",
+    "transliterations": ["Ayyub", "Job"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 12,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "ayyub",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A Prophet tested with severe prolonged illness and the loss of family and wealth, honored in the Quran as an exemplary servant.",
+      "whatTheyContributed": "Demonstrated gratitude and restrained supplication during adversity before Allah restored his health and household.",
+      "whyStillKnown": "His concise prayer in Surah al-Anbiya remains widely recited by people facing illness or loss.",
+      "shapedLaterLife": "Set the Islamic ethical framework that hardship is a test of endurance rather than proof of divine abandonment."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Anbiya 21:83-84; Sad 38:41-44" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 5, Hadith 279" }
+    ],
+    "influencedBy": ["ibrahim"],
+    "influenced": []
+  },
+  {
+    "slug": "shuayb",
+    "name": "Shuayb",
+    "arabicName": "شعيب",
+    "honorific": "AS",
+    "transliterations": ["Shuayb", "Shu'ayb", "Shoaib"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Northwestern Arabia & Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 13,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "shuayb",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A Prophet sent to the trading communities of Madyan and al-Aykah along key Arabian-Levantine caravan routes.",
+      "whatTheyContributed": "Linked worship of Allah directly to honest weights, fair measures, and non-fraudulent commerce.",
+      "whyStillKnown": "His dialogues directly challenge the separation between personal worship and economic conduct.",
+      "shapedLaterLife": "Became a foundational Quranic reference for Islamic market supervision (hisbah) and commercial ethics."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-A'raf 7:85-93; Hud 11:84-95; Ash-Shu'ara 26:176-189" }
+    ],
+    "influencedBy": ["ibrahim"],
+    "influenced": ["musa"]
+  },
+  {
+    "slug": "musa",
+    "name": "Musa",
+    "arabicName": "موسى",
+    "honorific": "AS",
+    "transliterations": ["Musa", "Moses", "Kalimullah"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Egypt, Sinai & Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 14,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "musa",
+    "coreWorks": ["Tawrah (revelation, original form)"],
+    "brief": {
+      "whoTheyWere": "One of the five Ulu al-Azm Prophets, addressed directly by Allah (Kalimullah) and the Prophet most frequently named in the Quran.",
+      "whatTheyContributed": "Confronted the tyranny of Pharaoh, led Bani Isra'il out of bondage, and received the Tawrah outlining moral and legal guidance.",
+      "whyStillKnown": "Over one hundred Quranic mentions recount his courage against imperial arrogance, his humility in seeking knowledge, and his loyalty to his community.",
+      "shapedLaterLife": "Anchored the duty to stand for truth before oppressive power while preserving law, worship, and communal discipline."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Baqarah 2:49-61; Ta-Ha 20:9-98; Al-Qasas 28:3-43" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 60, Hadith 3398, 3407" }
+    ],
+    "influencedBy": ["ibrahim", "shuayb"],
+    "influenced": ["harun", "dawud", "muhammad"]
+  },
+  {
+    "slug": "harun",
+    "name": "Harun",
+    "arabicName": "هارون",
+    "honorific": "AS",
+    "transliterations": ["Harun", "Haroon", "Aaron"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Egypt & Sinai",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 15,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "harun",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "Brother of Musa, appointed as a Prophet and articulate spokesperson in answer to Musa's supplication.",
+      "whatTheyContributed": "Shared the mission before Pharaoh and worked to preserve communal unity among Bani Isra'il during Musa's absence at Sinai.",
+      "whyStillKnown": "Represents collaborative prophetic leadership grounded in eloquence, patience, and restraint against division.",
+      "shapedLaterLife": "Served as an explicit analogy cited by Prophet Muhammad ﷺ regarding trusted deputyship."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Ta-Ha 20:29-36, 90-94; Al-Furqan 25:35" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 64, Hadith 4416" }
+    ],
+    "influencedBy": ["musa"],
+    "influenced": []
+  },
+  {
+    "slug": "dhul-kifl",
+    "name": "Dhul-Kifl",
+    "arabicName": "ذو الكفل",
+    "honorific": "AS",
+    "transliterations": ["Dhul-Kifl", "Dhul Kifl", "Zul-Kifl"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Near East",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 16,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "dhul-kifl",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A Prophet named twice in the Quran among the patient, righteous, and chosen servants of Allah.",
+      "whatTheyContributed": "Honored alongside Ismail, Idris, and al-Yasa for steadfast adherence to divine command without elaborating unverified details.",
+      "whyStillKnown": "The Quran deliberately keeps his record concise, highlighting patience and admission into divine mercy.",
+      "shapedLaterLife": "Reminds historians and students to stop where authentic primary revelation stops rather than filling silence with speculation."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Anbiya 21:85-86; Sad 38:48" }
+    ],
+    "influencedBy": [],
+    "influenced": []
+  },
+  {
+    "slug": "dawud",
+    "name": "Dawud",
+    "arabicName": "داود",
+    "honorific": "AS",
+    "transliterations": ["Dawud", "Dawood", "David"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 17,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "dawud",
+    "coreWorks": ["Zabur (revelation, original form)"],
+    "brief": {
+      "whoTheyWere": "A Prophet-king of Bani Isra'il who received the Zabur and was granted decisive wisdom and sound judgment.",
+      "whatTheyContributed": "Combined just rule with manual craft (fashioning armor from softened iron), devotional fasting, and equitable dispute resolution.",
+      "whyStillKnown": "Praised in Sahih al-Bukhari for earning his livelihood by his own hands and observing balanced alternate-day fasting.",
+      "shapedLaterLife": "Established the Islamic ideal that political authority remains accountable to truth, repentance, and productive labor."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Baqarah 2:251; Saba 34:10-11; Sad 38:17-26" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 34, Hadith 2072; Book 60, Hadith 3418" }
+    ],
+    "influencedBy": ["musa"],
+    "influenced": ["sulayman"]
+  },
+  {
+    "slug": "sulayman",
+    "name": "Sulayman",
+    "arabicName": "سليمان",
+    "honorific": "AS",
+    "transliterations": ["Sulayman", "Sulaiman", "Solomon"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 18,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "sulayman",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "Son and heir of Dawud, granted both prophethood and an unmatched kingdom characterized by gratitude and restraint.",
+      "whatTheyContributed": "Exercised disciplined judicial wisdom, built monumental sacred architecture, and engaged foreign sovereignty through diplomatic correspondence rather than haste.",
+      "whyStillKnown": "The Quran explicitly clears him of sorcery accusations and highlights his immediate gratitude even when hearing an ant.",
+      "shapedLaterLife": "Frames extraordinary wealth and administrative capacity as tests requiring humility and accountability to Allah."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Baqarah 2:102; An-Naml 27:15-44; Saba 34:12-14; Sad 38:30-40" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 60, Hadith 3423" }
+    ],
+    "influencedBy": ["dawud"],
+    "influenced": []
+  },
+  {
+    "slug": "ilyas",
+    "name": "Ilyas",
+    "arabicName": "إلياس",
+    "honorific": "AS",
+    "transliterations": ["Ilyas", "Elias", "Elijah"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 19,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "ilyas",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A righteous Prophet sent to a community that turned away from the Creator to worship Ba'l.",
+      "whatTheyContributed": "Confronted idol worship with direct clarity and received divine commendation and peace among later generations.",
+      "whyStillKnown": "Cited in Surah as-Saffat as one of the steadfast messengers preserving pure monotheism during religious decline.",
+      "shapedLaterLife": "Exemplifies unwavering devotion when defending core creed against entrenched civic cults."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "As-Saffat 37:123-132; Al-An'am 6:85" }
+    ],
+    "influencedBy": ["musa"],
+    "influenced": ["al-yasa"]
+  },
+  {
+    "slug": "al-yasa",
+    "name": "Al-Yasa",
+    "arabicName": "اليسع",
+    "honorific": "AS",
+    "transliterations": ["Al-Yasa", "Alyasa", "Elisha"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 20,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "al-yasa",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A Prophet numbered in the Quran among those favored above the worlds and counted among the best (min al-akhyar).",
+      "whatTheyContributed": "Sustained the prophetic call to pure monotheism within the lineage of Bani Isra'il.",
+      "whyStillKnown": "Explicitly named in Surah al-An'am and Surah Sad as a guide placed on the straight path.",
+      "shapedLaterLife": "Reinforces continuity of prophetic witness across eras while adhering strictly to confirmed textual facts."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-An'am 6:86; Sad 38:48" }
+    ],
+    "influencedBy": ["ilyas"],
+    "influenced": []
+  },
+  {
+    "slug": "yunus",
+    "name": "Yunus",
+    "arabicName": "يونس",
+    "honorific": "AS",
+    "transliterations": ["Yunus", "Younus", "Jonah", "Dhu al-Nun"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Mesopotamia (Nineveh)",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 21,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "yunus",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A messenger sent to a city of over one hundred thousand people (Nineveh) whose inhabitants collectively repented and were spared.",
+      "whatTheyContributed": "Left an enduring prayer of humility and repentance uttered in darkness inside the whale, answered immediately by Allah.",
+      "whyStillKnown": "Surah Yunus carries his name, and Prophet Muhammad ﷺ specifically forbade claiming superiority over Yunus ibn Matta.",
+      "shapedLaterLife": "His supplication in Surah al-Anbiya remains central to personal repentance and relief from distress across the Muslim world."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Yunus 10:98; Al-Anbiya 21:87-88; As-Saffat 37:139-148" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 60, Hadith 3412" }
+    ],
+    "influencedBy": [],
+    "influenced": []
+  },
+  {
+    "slug": "zakariyya",
+    "name": "Zakariyya",
+    "arabicName": "زكريا",
+    "honorific": "AS",
+    "transliterations": ["Zakariyya", "Zakariya", "Zechariah"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant (Jerusalem)",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 22,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "zakariyya",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "A Prophet and guardian of Maryam in the sanctuary, known for quiet, persistent supplication even in advanced age.",
+      "whatTheyContributed": "Prayed for an heir to carry forward spiritual guardianship and sacred knowledge, answered with the birth of Yahya.",
+      "whyStillKnown": "Remembered for intimate private prayer combined with working modestly as a carpenter, as attested in Sahih Muslim.",
+      "shapedLaterLife": "Embodies dignity in humble trade alongside unwavering hope in divine mercy."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Imran 3:37-41; Maryam 19:2-11; Al-Anbiya 21:89-90" },
+      { "title": "Sahih Muslim", "author": "Muslim ibn al-Hajjaj", "sourceType": "hadith_sahih", "location": "Book 43, Hadith 2379" }
+    ],
+    "influencedBy": ["musa"],
+    "influenced": ["yahya", "isa"]
+  },
+  {
+    "slug": "yahya",
+    "name": "Yahya",
+    "arabicName": "يحيى",
+    "honorific": "AS",
+    "transliterations": ["Yahya", "John"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 23,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "yahya",
+    "coreWorks": [],
+    "brief": {
+      "whoTheyWere": "Son of Zakariyya, granted wisdom in youth, compassion, purity, and filial devotion.",
+      "whatTheyContributed": "Urged earnest adherence to the Scripture and confirmed the coming word from Allah through Isa.",
+      "whyStillKnown": "Surah Maryam grants him direct greetings of peace on his birth, his death, and the day he is raised.",
+      "shapedLaterLife": "Sets a Quranic model for early moral seriousness, gentleness toward parents, and freedom from arrogance."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Imran 3:39; Maryam 19:12-15; Al-Anbiya 21:90" }
+    ],
+    "influencedBy": ["zakariyya"],
+    "influenced": ["isa"]
+  },
+  {
+    "slug": "isa",
+    "name": "Isa",
+    "arabicName": "عيسى",
+    "honorific": "AS",
+    "transliterations": ["Isa", "Eesa", "Jesus", "al-Masih"],
+    "domain": "prophets_sahabah",
+    "eraId": "prophetic-sequence",
+    "region": "Levant",
+    "civilization": "Prophetic Tradition",
+    "dateKind": "sequence_only",
+    "sequenceOrder": 24,
+    "birthYear": null,
+    "deathYear": null,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "isa",
+    "coreWorks": ["Injil (revelation, original form)"],
+    "brief": {
+      "whoTheyWere": "Son of Maryam, the Messiah (al-Masih), one of the five Ulu al-Azm Prophets, born miraculously and sent to Bani Isra'il with the Injil.",
+      "whatTheyContributed": "Called people to worship Allah alone, practiced mercy and humility, healed the sick by Allah's permission, and confirmed the Tawrah before him.",
+      "whyStillKnown": "Extensively honored in the Quran and Sahih al-Bukhari as a servant and messenger of Allah who foretold the coming of Muhammad ﷺ.",
+      "shapedLaterLife": "Stands at the heart of Islamic respect for prior revelation, compassion toward the vulnerable, and strict monotheism."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Imran 3:45-55; Maryam 19:16-36; Al-Ma'idah 5:110-117; As-Saff 61:6" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 60, Hadith 3435, 3443" }
+    ],
+    "influencedBy": ["musa", "zakariyya", "yahya"],
+    "influenced": ["muhammad"]
+  },
+  {
+    "slug": "muhammad",
+    "name": "Muhammad",
+    "arabicName": "محمد",
+    "honorific": "ﷺ",
+    "transliterations": ["Muhammad", "Ahmad", "Khatam al-Nabiyyin"],
+    "domain": "prophets_sahabah",
+    "eraId": "early-islam",
+    "region": "Arabia",
+    "civilization": "Early Islamic Community",
+    "dateKind": "dated",
+    "birthYear": 570,
+    "deathYear": 632,
+    "birthHijri": "53 BH",
+    "deathHijri": "11 AH",
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "protectedManualOnly": true,
+    "medallionId": "muhammad",
+    "coreWorks": ["The Quran (revelation conveyed)", "Constitution of Madinah (Sahifat al-Madinah)"],
+    "brief": {
+      "whoTheyWere": "The final Prophet and Messenger (Khatam al-Nabiyyin), born in Makkah and sent as a mercy to all worlds.",
+      "whatTheyContributed": "Conveyed the preserved Quran, established a pluralistic civic charter in Madinah, ended tribal blood feuds, and codified ethical, legal, and spiritual guidance.",
+      "whyStillKnown": "His words, actions, and character were recorded through verified chains of transmission (isnad) across the six canonical collections and practiced daily by nearly two billion people.",
+      "shapedLaterLife": "Transformed Arabia and sparked enduring traditions in law, literacy, historiography, medicine, mathematics, charity (waqf), and global civic ethics."
+    },
+    "citations": [
+      { "title": "The Quran", "sourceType": "quran", "location": "Al-Anbiya 21:107; Al-Ahzab 33:40; Al-Fath 48:28-29" },
+      { "title": "Sahih al-Bukhari", "author": "Muhammad ibn Ismail al-Bukhari", "sourceType": "hadith_sahih", "location": "Book 1, Hadith 1-3; Book 64, Hadith 4428" },
+      { "title": "Sahih Muslim", "author": "Muslim ibn al-Hajjaj", "sourceType": "hadith_sahih", "location": "Book 15, Hadith 1218 (Farewell Pilgrimage sermon)" }
+    ],
+    "influencedBy": ["adam", "ibrahim", "ismail", "musa", "isa"],
+    "influenced": ["abu-bakr", "umar-ibn-al-khattab", "uthman-ibn-affan", "ali-ibn-abi-talib", "aisha-bint-abi-bakr", "zayd-ibn-thabit", "al-bukhari"],
+    "coordinates": { "lat": 24.4672, "lng": 39.6111 }
+  }
+]

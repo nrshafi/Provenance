@@ -1,0 +1,61 @@
+name: Source dispute or correction
+description: Report an inaccurate date, disputed claim, weak citation, or blocklisted source on an existing entry.
+title: "[Source Dispute] "
+labels: ["source-dispute", "data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Provenance keeps all corrections and source reviews in GitHub Issues instead of a backend database.
+        Please cite primary sources only (Quran, Sahihayn, primary historical chronicles, original treatises, or peer-reviewed academic editions).
+  - type: input
+    id: slug
+    attributes:
+      label: Figure slug
+      description: Slug from the URL query parameter (for example, `ibn-sina` or `al-khwarizmi`).
+      placeholder: ibn-sina
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue category
+      options:
+        - Inaccurate or disputed date
+        - Weak narration, Isra'iliyyat, or folklore
+        - Blocklisted or secondary source citation
+        - Factual error in biography brief
+        - Transliteration, Arabic spelling, or diacritic error
+        - Other primary-source correction
+    validations:
+      required: true
+  - type: textarea
+    id: disputed_claim
+    attributes:
+      label: Disputed claim or citation
+      description: Quote the exact text, date, or citation that needs correction.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+      description: State the corrected claim, date, or wording.
+    validations:
+      required: true
+  - type: textarea
+    id: primary_sources
+    attributes:
+      label: Supporting primary sources
+      description: Provide exact Surah:Ayah, hadith collection and number, book title/chapter/page, or DOI.
+    validations:
+      required: true
+  - type: checkboxes
+    id: attestations
+    attributes:
+      label: Authenticity checklist
+      options:
+        - label: My proposed correction cites primary or peer-reviewed academic sources (not Wikipedia, social media, blogs, or folklore).
+          required: true
+        - label: My proposed correction includes zero weak narrations, Isra'iliyyat, or unverified oral legends.
+          required: true

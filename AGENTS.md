@@ -8,50 +8,41 @@ Read these files in order before writing code or making architectural decisions:
 
 1. `context/project-overview.md` (product definition, goals, features, and scope)
 2. `context/architecture.md` (stack, module boundaries, data flow, and invariants)
-3. `context/ui-context.md` (visual design and interaction rules; skip if marked `N/A`)
+3. `context/ui-context.md` (visual design tokens, domain palettes, typography, and layout rules)
 4. `context/code-standards.md` (language, style, testing, and verification commands)
-5. `context/ai-workflow-rules.md` (scoping, git hygiene, and completion gates)
-6. `context/progress-tracker.md` (current status, completed units, decisions, and next steps)
+5. `context/ai-workflow-rules.md` (scoping, protected paths, git hygiene, and completion gates)
+6. `context/progress-tracker.md` (current status, completed units, decisions, and review items)
 
 Update `context/progress-tracker.md` after each meaningful implementation change. If implementation changes scope, architecture, or standards, update the relevant context file before continuing.
 
-## Project initialization (template mode)
+## Project-specific rules (Provenance)
 
-Check whether the repository is still in template mode before writing code. Template mode is active if `context/progress-tracker.md` has `Status: Template (uninitialized)` or if context files still contain `[placeholder]` markers.
-
-When template mode is active, run this startup sequence in order:
-
-1. Inspect the workspace first. Check existing source files, git status, and dependency manifests (such as `package.json`, `go.mod`, `pyproject.toml`, `Cargo.toml`, `CMakeLists.txt`, or Gradle files) so you do not ask for facts already present in the repo.
-2. Interview the user in focused rounds. Group related questions, suggest sensible defaults, and ask only what is missing across these areas:
-   - Project goal, target users, core workflow, scope boundaries, and success criteria.
-   - Target platform, tech stack, architecture boundaries, persistence or storage, auth or security model, and external integrations.
-   - User interface needs (visual tokens, layout, accessibility, or CLI output rules), or confirm `context/ui-context.md` should be marked `N/A`.
-   - Code conventions, build/lint/typecheck/test commands, protected paths, and git preferences.
-3. Populate every file in `context/`. Replace all `[placeholder]` values with concrete project details. Mark unused optional files or sections explicitly as `N/A` with a short reason instead of leaving blank placeholders or inventing unneeded components.
-4. Set `Status: Initialized, awaiting approval` in `context/progress-tracker.md`, summarize the filled context files plus any open questions, and stop.
-5. Wait for explicit user approval before writing production code, scaffolding application files, or running state-changing commands. Once approved, set `Status: In progress` in `context/progress-tracker.md` and start the first unit.
+- **Hard non-goals.** Never add a backend, Cloudflare Worker, user accounts, cloud sync, Vite, WASM, or Blood toolchain. Never include post-2020 or living figures (`deathYear <= 2020`). Never auto-write or infer prose on `seeded_pending` stubs. Never cite weak narrations, Isra'iliyyat, folklore, or blocklisted secondary domains. Never depict Prophets or Sahabah, and never add external portrait photos, audio, or video files.
+- **Protected data.** `data/prophets-and-sahabah/` is strictly manual-only. Import scripts such as `scripts/ingest-wikidata.ts` must only write to `data/stubs/`.
+- **Browser verification.** Use `ego-browser` exclusively (`ego-browser skill` / `ego-browser nodejs`) for any browser inspection, testing, or visual QA. On Windows PowerShell 5.1, write UTF-8 `.mjs` round scripts and pass their `file:///` URL to `ego-browser nodejs -e`.
+- **Cloudflare deployment.** Use `wrangler` targeting account `shafi.origin@gmail.com` only: set `CLOUDFLARE_ACCOUNT_ID=004edbba5c2bcea9f103ae2111889af7` before every `wrangler` command. Never deploy to any other account visible under the token.
+- **Pure Bun toolchain.** Pin Bun `1.5.0` in `package.json` `engines` and `.bun-version`. Always run `scripts/build.ts` (`bun run build`), which runs `lint-data.ts` and `bun test` before compiling split hashed JSON and bundling `src/index.html`.
+- **Verification commands.**
+  - `bun run lint:data`
+  - `bun run typecheck`
+  - `bun test`
+  - `bun run build`
 
 ## Documentation and API verification
 
 Do not rely on model memory or guesswork for external APIs, libraries, frameworks, SDKs, or CLI tools. Training data drifts behind installed versions.
 
-### Verification scope
-
-- Mandatory for all third-party libraries, frameworks, SDKs, external APIs, and CLI tools.
-- Core language standard library features do not require lookups unless checking version-specific behavior.
-
 ### Verification hierarchy
 
-1. Check installed versions first. Inspect the project's dependency manifest or lockfile to confirm exact installed major and minor versions before looking up docs.
+1. Check installed versions first in `package.json` and lockfiles.
 2. Query official documentation in this priority order:
-   - Priority 1. Project or package CLI tools (for example `<tool> --help` or `<tool> docs`).
-   - Priority 2. A documentation MCP server (such as Context7) or local documentation index, if configured. If none is available and recurring lookups are needed, recommend adding one.
-   - Priority 3. Direct web fetch of official documentation or a targeted web search.
-3. Halt when documentation is unavailable. If you cannot verify an external API through the methods above, stop and notify the user instead of writing code on unverified assumptions.
+   - Priority 1. Project or package CLI tools (`<tool> --help`).
+   - Priority 2. Context7 MCP (`resolve-library-id` then `query-docs`).
+   - Priority 3. Direct web fetch of official documentation or targeted web search.
+3. Halt when documentation is unavailable instead of writing code on unverified assumptions.
 
-### Additional verification standards
+### Additional standards
 
-- Treat local type definitions, headers, schemas, or generated stubs as ground truth when documentation diverges from installed code. Run the language type checker or compiler to confirm.
-- Never guess CLI flags. Run `<command> --help` or inspect official docs before executing unfamiliar flags.
-- Inspect the official migration guide before touching features tied to a recent major-version upgrade of any dependency.
-- Record the doc URL, CLI command, or query in `context/progress-tracker.md` whenever you introduce a new external API pattern or dependency configuration.
+- Treat local type definitions and compiler errors as ground truth when docs diverge from installed code.
+- Never guess CLI flags. Inspect `<command> --help` first.
+- Record doc URLs, CLI commands, or queries in `context/progress-tracker.md` when introducing new external API patterns.

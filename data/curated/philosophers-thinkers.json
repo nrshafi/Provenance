@@ -1,0 +1,313 @@
+[
+  {
+    "slug": "confucius",
+    "name": "Confucius",
+    "arabicName": "كونفوشيوس",
+    "transliterations": ["Kong Fuzi", "Kong Qiu", "Master Kong"],
+    "domain": "philosophers_thinkers",
+    "eraId": "classical-antiquity",
+    "region": "East Asia (State of Lu)",
+    "civilization": "Zhou Dynasty China",
+    "dateKind": "dated",
+    "birthYear": -551,
+    "deathYear": -479,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Analects (Lunyu, compiled by disciples)"],
+    "brief": {
+      "whoTheyWere": "Teacher, editor, and ethical philosopher from the State of Lu during China's Spring and Autumn period.",
+      "whatTheyContributed": "Articulated civic ethics anchored in filial duty (xiao), reciprocity, moral cultivation (ren), and merit-based public office rather than hereditary privilege.",
+      "whyStillKnown": "The Analects became a cornerstone text of East Asian education and civil service exams for over two millennia.",
+      "shapedLaterLife": "Influenced administrative governance, schooling systems, and civic etiquette across China, Korea, Japan, and Vietnam."
+    },
+    "citations": [
+      { "title": "Lunyu (The Analects)", "author": "Disciples of Confucius (trans. D. C. Lau)", "sourceType": "academic_edition", "location": "Books I-XX, Penguin Classics" }
+    ],
+    "influencedBy": [],
+    "influenced": ["tang-taizong"],
+    "coordinates": { "lat": 35.5967, "lng": 116.9912 }
+  },
+  {
+    "slug": "socrates",
+    "name": "Socrates",
+    "arabicName": "سقراط",
+    "transliterations": ["Sokrates"],
+    "domain": "philosophers_thinkers",
+    "eraId": "classical-antiquity",
+    "region": "Mediterranean (Athens)",
+    "civilization": "Classical Athens",
+    "dateKind": "dated",
+    "birthYear": -470,
+    "deathYear": -399,
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["No surviving written works (documented in Plato's and Xenophon's dialogues)"],
+    "brief": {
+      "whoTheyWere": "Athenian moral philosopher who practiced public inquiry in the agora and accepted execution rather than abandoning reasoned examination.",
+      "whatTheyContributed": "Developed the elenchus (question-and-answer method) to expose hidden contradictions and insist on clear definitions of justice, courage, and knowledge.",
+      "whyStillKnown": "Known through the independent accounts of his contemporaries Plato and Xenophon as a turning point in ethical philosophy.",
+      "shapedLaterLife": "Socratic questioning remains standard pedagogy in law schools, seminar inquiry, and critical thinking."
+    },
+    "citations": [
+      { "title": "Apology and Crito", "author": "Plato", "sourceType": "primary_treatise", "location": "Stephanus 17a-42a, 43a-54e" },
+      { "title": "Memorabilia", "author": "Xenophon", "sourceType": "primary_chronicle", "location": "Book I, Chapter 1" }
+    ],
+    "influencedBy": [],
+    "influenced": ["aristotle"],
+    "coordinates": { "lat": 37.9838, "lng": 23.7275 }
+  },
+  {
+    "slug": "aristotle",
+    "name": "Aristotle",
+    "arabicName": "أرسطو",
+    "transliterations": ["Aristoteles", "Aristu"],
+    "domain": "philosophers_thinkers",
+    "eraId": "classical-antiquity",
+    "region": "Mediterranean (Macedon & Athens)",
+    "civilization": "Classical Greece",
+    "dateKind": "dated",
+    "birthYear": -384,
+    "deathYear": -322,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Organon", "Nicomachean Ethics", "Politics", "Metaphysics", "Historia Animalium"],
+    "brief": {
+      "whoTheyWere": "Greek philosopher, biologist, and founder of the Lyceum in Athens.",
+      "whatTheyContributed": "Formalized categorical syllogistic logic, cataloged hundreds of animal species empirically, and wrote systematic analyses of ethics, rhetoric, politics, and metaphysics.",
+      "whyStillKnown": "Studied and commented upon extensively across Syriac, Arabic, Hebrew, and Latin scholarly circles as 'the First Teacher'.",
+      "shapedLaterLife": "Framed formal logic, biological taxonomy, and constitutional comparisons across medieval and early modern curricula."
+    },
+    "citations": [
+      { "title": "Prior Analytics and Nicomachean Ethics", "author": "Aristotle (ed. I. Bekker)", "sourceType": "academic_edition", "location": "Bekker 24a-26b; 1094a-1103a" }
+    ],
+    "influencedBy": ["socrates"],
+    "influenced": ["euclid", "al-kindi", "al-farabi", "ibn-sina", "ibn-rushd"],
+    "coordinates": { "lat": 37.9838, "lng": 23.7275 }
+  },
+  {
+    "slug": "al-kindi",
+    "name": "Abu Yusuf al-Kindi",
+    "arabicName": "أبو يوسف يعقوب الكندي",
+    "transliterations": ["Alkindus", "al-Kindi"],
+    "domain": "philosophers_thinkers",
+    "eraId": "golden-age",
+    "region": "Iraq (Baghdad)",
+    "civilization": "Abbasid Caliphate",
+    "dateKind": "dated",
+    "birthYear": 801,
+    "deathYear": 873,
+    "birthApprox": true,
+    "deathApprox": true,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Fi al-Falsafah al-Ula", "Risalah fi Istikhraj al-Mu'amma (On Deciphering Cryptographic Messages)"],
+    "brief": {
+      "whoTheyWere": "Baghdad philosopher, mathematician, physician, and cryptanalyst linked with the translation circles of Bayt al-Hikmah.",
+      "whatTheyContributed": "Championed Arabic philosophical terminology, wrote treatises on geometric optics and acoustics, and recorded the first surviving explanation of statistical frequency analysis for breaking substitution ciphers.",
+      "whyStillKnown": "Celebrated for explicitly stating that truth must be welcomed regardless of which nation or era first discovered it.",
+      "shapedLaterLife": "Frequency analysis established the discipline of cryptanalysis used in secure communications and computing."
+    },
+    "citations": [
+      { "title": "Fi al-Falsafah al-Ula (On First Philosophy)", "author": "Abu Yusuf al-Kindi", "sourceType": "primary_treatise", "location": "Opening address to Caliph al-Mu'tasim" },
+      { "title": "Risalah fi Istikhraj al-Mu'amma", "author": "Abu Yusuf al-Kindi", "sourceType": "primary_treatise", "location": "Suleymaniye Library MS Ayasofya 4832" }
+    ],
+    "influencedBy": ["aristotle"],
+    "influenced": ["al-farabi", "turing"],
+    "coordinates": { "lat": 33.3152, "lng": 44.3661 }
+  },
+  {
+    "slug": "al-farabi",
+    "name": "Abu Nasr al-Farabi",
+    "arabicName": "أبو نصر الفارابي",
+    "transliterations": ["Alpharabius", "al-Farabi", "al-Mu'allim al-Thani"],
+    "domain": "philosophers_thinkers",
+    "eraId": "golden-age",
+    "region": "Central Asia, Iraq & Levant",
+    "civilization": "Abbasid & Hamdanid Era",
+    "dateKind": "dated",
+    "birthYear": 872,
+    "deathYear": 950,
+    "birthApprox": true,
+    "deathApprox": false,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Ara Ahl al-Madinah al-Fadilah", "Ihsa al-Ulum", "Kitab al-Musiqa al-Kabir"],
+    "brief": {
+      "whoTheyWere": "Logician, political philosopher, and music theorist titled 'the Second Teacher' after Aristotle.",
+      "whatTheyContributed": "Classified the rational and linguistic sciences in Ihsa al-Ulum, connected civic ethics to rational governance in The Virtuous City, and produced mathematical analyses of acoustic intervals.",
+      "whyStillKnown": "His clarity in Aristotelian logic guided Ibn Sina and Maimonides directly.",
+      "shapedLaterLife": "Provided an early model of university curriculum classification and comparative political philosophy."
+    },
+    "citations": [
+      { "title": "Ara Ahl al-Madinah al-Fadilah (On the Perfect State)", "author": "Abu Nasr al-Farabi (ed. R. Walzer)", "sourceType": "academic_edition", "location": "Oxford University Press, 1985" }
+    ],
+    "influencedBy": ["aristotle", "al-kindi"],
+    "influenced": ["ibn-sina", "ibn-rushd"],
+    "coordinates": { "lat": 33.5138, "lng": 36.2765 }
+  },
+  {
+    "slug": "ibn-rushd",
+    "name": "Ibn Rushd",
+    "arabicName": "ابن رشد",
+    "transliterations": ["Averroes", "Abu al-Walid Muhammad ibn Rushd"],
+    "domain": "philosophers_thinkers",
+    "eraId": "golden-age",
+    "region": "Iberia (Cordoba) & North Africa",
+    "civilization": "Almohad Caliphate",
+    "dateKind": "dated",
+    "birthYear": 1126,
+    "deathYear": 1198,
+    "birthHijri": "520 AH",
+    "deathHijri": "595 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Fasl al-Maqal", "Tahafut al-Tahafut", "Bidayat al-Mujtahid", "Commentaries on Aristotle"],
+    "brief": {
+      "whoTheyWere": "Maliki jurist, chief judge of Cordoba, royal physician, and philosopher.",
+      "whatTheyContributed": "Wrote three tiers of line-by-line commentaries on Aristotle, authored the comparative fiqh manual Bidayat al-Mujtahid, and argued in Fasl al-Maqal that sound reason and authentic revelation cannot contradict each other.",
+      "whyStillKnown": "Latin translations of his Aristotelian commentaries reshaped European university debates across Paris, Oxford, and Padua.",
+      "shapedLaterLife": "Demonstrated rigorous comparative legal reasoning alongside close philosophical reading of ancient texts."
+    },
+    "citations": [
+      { "title": "Fasl al-Maqal (Decisive Treatise)", "author": "Abu al-Walid ibn Rushd", "sourceType": "primary_treatise", "location": "Opening legal ruling on rational reflection" },
+      { "title": "Bidayat al-Mujtahid", "author": "Abu al-Walid ibn Rushd", "sourceType": "primary_treatise", "location": "Comparative legal chapters" }
+    ],
+    "influencedBy": ["aristotle", "al-farabi", "al-ghazali", "ibn-sina"],
+    "influenced": ["descartes", "kant"],
+    "coordinates": { "lat": 37.8882, "lng": -4.7794 }
+  },
+  {
+    "slug": "rumi",
+    "name": "Jalal al-Din Rumi",
+    "arabicName": "جلال الدين الرومي",
+    "transliterations": ["Rumi", "Mawlana", "Mevlana"],
+    "domain": "philosophers_thinkers",
+    "eraId": "golden-age",
+    "region": "Central Asia (Balkh) & Anatolia (Konya)",
+    "civilization": "Sultanate of Rum",
+    "dateKind": "dated",
+    "birthYear": 1207,
+    "deathYear": 1273,
+    "birthHijri": "604 AH",
+    "deathHijri": "672 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Masnavi-ye Ma'navi", "Divan-e Shams-e Tabrizi", "Fihi Ma Fihi"],
+    "brief": {
+      "whoTheyWere": "Persian jurist, teacher, and poet born in Balkh who settled and taught in Konya, Anatolia.",
+      "whatTheyContributed": "Composed the six-volume Masnavi, roughly 25,000 couplets interweaving Quranic reflection, ethical parables, and spiritual psychology.",
+      "whyStillKnown": "Studied continuously across Persian, Ottoman, South Asian, and global literary traditions for clarity on ego, grief, and devotion.",
+      "shapedLaterLife": "Shaped classical Persian and Ottoman poetic idiom and later writers including Muhammad Iqbal."
+    },
+    "citations": [
+      { "title": "The Mathnawi of Jalalu'ddin Rumi", "author": "Jalal al-Din Rumi (ed. R. A. Nicholson)", "sourceType": "academic_edition", "location": "E. J. W. Gibb Memorial Trust, Books I-VI" }
+    ],
+    "influencedBy": ["al-ghazali"],
+    "influenced": ["muhammad-iqbal"],
+    "coordinates": { "lat": 37.8746, "lng": 32.4932 }
+  },
+  {
+    "slug": "shakespeare",
+    "name": "William Shakespeare",
+    "transliterations": ["Shakespeare"],
+    "domain": "philosophers_thinkers",
+    "eraId": "late-medieval-early-modern",
+    "region": "Western Europe (England)",
+    "civilization": "Elizabethan & Jacobean Britain",
+    "dateKind": "dated",
+    "birthYear": 1564,
+    "deathYear": 1616,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["First Folio (1623)", "Hamlet", "King Lear", "Macbeth", "Sonnets"],
+    "brief": {
+      "whoTheyWere": "English playwright, actor, and poet born in Stratford-upon-Avon who worked primarily in London's Globe Theatre.",
+      "whatTheyContributed": "Authored roughly thirty-eight plays and 154 sonnets examining political ambition, conscience, grief, language, and human vulnerability.",
+      "whyStillKnown": "Coined or popularized hundreds of idioms still current in English and produced psychological dramas performed worldwide.",
+      "shapedLaterLife": "Set lasting templates for narrative conflict, dramatic characterization, and modern English idiom."
+    },
+    "citations": [
+      { "title": "Mr. William Shakespeares Comedies, Histories, & Tragedies (First Folio)", "author": "John Heminges & Henry Condell (eds.)", "sourceType": "archive", "location": "London, 1623" }
+    ],
+    "influencedBy": ["gutenberg"],
+    "influenced": [],
+    "coordinates": { "lat": 52.1917, "lng": -1.7073 }
+  },
+  {
+    "slug": "descartes",
+    "name": "René Descartes",
+    "transliterations": ["Rene Descartes", "Cartesius"],
+    "domain": "philosophers_thinkers",
+    "eraId": "late-medieval-early-modern",
+    "region": "Western Europe (France & Netherlands)",
+    "civilization": "Early Modern Europe",
+    "dateKind": "dated",
+    "birthYear": 1596,
+    "deathYear": 1650,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Discourse on the Method (1637)", "La Geometrie (1637)", "Meditations on First Philosophy (1641)"],
+    "brief": {
+      "whoTheyWere": "French mathematician and philosopher who worked for two decades in the Dutch Republic.",
+      "whatTheyContributed": "Linked geometry and algebra via Cartesian coordinates in La Geometrie and anchored modern epistemology in methodological doubt.",
+      "whyStillKnown": "Uniting algebraic equations with coordinate curves opened the road directly to calculus and modern graphing.",
+      "shapedLaterLife": "Every digital display pixel grid, CAD model, map projection, and scientific chart uses Cartesian coordinate geometry."
+    },
+    "citations": [
+      { "title": "Discours de la methode (with La Geometrie)", "author": "Rene Descartes", "sourceType": "primary_treatise", "location": "Leiden, 1637" },
+      { "title": "Meditationes de prima philosophia", "author": "Rene Descartes", "sourceType": "primary_treatise", "location": "Paris, 1641, Second Meditation" }
+    ],
+    "influencedBy": ["al-khwarizmi", "al-ghazali", "ibn-rushd"],
+    "influenced": ["newton", "kant"],
+    "coordinates": { "lat": 52.3676, "lng": 4.9041 }
+  },
+  {
+    "slug": "kant",
+    "name": "Immanuel Kant",
+    "transliterations": ["Kant"],
+    "domain": "philosophers_thinkers",
+    "eraId": "modern-era",
+    "region": "Central Europe (Konigsberg)",
+    "civilization": "Enlightenment Prussia",
+    "dateKind": "dated",
+    "birthYear": 1724,
+    "deathYear": 1804,
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Critique of Pure Reason (1781)", "Groundwork of the Metaphysics of Morals (1785)", "Perpetual Peace (1795)"],
+    "brief": {
+      "whoTheyWere": "Philosopher and university lecturer in Konigsberg who synthesized and bounded rationalist and empiricist traditions.",
+      "whatTheyContributed": "Analyzed how human perception and reason structure experience, formulated universalizability in moral duty, and proposed legal frameworks for international peace.",
+      "whyStillKnown": "Reoriented modern epistemology, philosophy of science, and rights-based legal theory.",
+      "shapedLaterLife": "Concepts of human dignity, autonomy, and multilateral law draw heavily on Kantian moral reasoning."
+    },
+    "citations": [
+      { "title": "Kritik der reinen Vernunft", "author": "Immanuel Kant", "sourceType": "primary_treatise", "location": "Riga, 1781 / 1787 (B edition preface)" },
+      { "title": "Grundlegung zur Metaphysik der Sitten", "author": "Immanuel Kant", "sourceType": "primary_treatise", "location": "Riga, 1785" }
+    ],
+    "influencedBy": ["descartes", "ibn-rushd"],
+    "influenced": ["muhammad-iqbal"],
+    "coordinates": { "lat": 54.7104, "lng": 20.4522 }
+  },
+  {
+    "slug": "muhammad-iqbal",
+    "name": "Muhammad Iqbal",
+    "arabicName": "محمد إقبال",
+    "transliterations": ["Allama Iqbal", "Muhammad Iqbal"],
+    "domain": "philosophers_thinkers",
+    "eraId": "modern-era",
+    "region": "South Asia (Sialkot & Lahore)",
+    "civilization": "Modern South Asia",
+    "dateKind": "dated",
+    "birthYear": 1877,
+    "deathYear": 1938,
+    "birthHijri": "1294 AH",
+    "deathHijri": "1357 AH",
+    "verificationStatus": "primary_verified",
+    "coreWorks": ["Asrar-e-Khudi (1915)", "Bang-e-Dara (1924)", "The Reconstruction of Religious Thought in Islam (1930)"],
+    "brief": {
+      "whoTheyWere": "Poet, barrister, and philosopher educated in Lahore, Cambridge, and Munich.",
+      "whatTheyContributed": "Wrote influential Urdu and Persian poetry centered on moral selfhood (khudi) and delivered lectures rethinking Islamic legal dynamism (ijtihad) in dialogue with modern physics and philosophy.",
+      "whyStillKnown": "Paired poetic urgency with sustained engagement with both Rumi and European philosophy.",
+      "shapedLaterLife": "Shaped twentieth-century South Asian literature, constitutional discourse, and Muslim intellectual renewal."
+    },
+    "citations": [
+      { "title": "The Reconstruction of Religious Thought in Islam", "author": "Muhammad Iqbal", "sourceType": "primary_treatise", "location": "Oxford University Press, 1934 (Lecture VI on Ijtihad)" }
+    ],
+    "influencedBy": ["rumi", "shah-waliullah", "kant"],
+    "influenced": [],
+    "coordinates": { "lat": 31.5497, "lng": 74.3436 }
+  }
+]
