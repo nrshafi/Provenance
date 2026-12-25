@@ -60,20 +60,25 @@ Color is always paired with a distinct SVG shape so domain encoding remains read
 
 ## Layout patterns
 
-- **TopBar**: persistent navigation bar with brand mark, `Timeline` / `Grid` switcher, fuzzy search input, domain chips with shape markers, region/era/grouping selectors, `Verified only`, `CE / AH`, `Bookmarked`, and theme toggles. Collapses filter controls behind a toggle button on `< 768px`.
-- **Desktop TimelineView (`>= 768px`)**: virtualized horizontal SVG/HTML timeline with context event strip, sticky era headers, Prophetic Sequence Boundary Gate separating sequence-only Zone 0 from dated Zone 1 (`650 BCE` to `2020 CE`), collision-packed swimlanes, synchronized meridian year cursor, zoom controls (`Macro`, `Meso`, `Micro`), and interactive bottom minimap.
-- **Mobile Timeline (`< 768px`)**: vertical chronological stream with sticky scrollable era jump pills, touch-friendly Prophetic medallion grid, and vertical era spine cards. Zero horizontal page overflow.
-- **GridView**: responsive 1/2/3/4 column filterable directory sharing all `TopBar` state, sort selector (`Chronological`, `A-Z`, `Most Cited`), active filter chips, and pagination (`24` per page with Load more).
-- **BiographyDrawer**: right slide-over drawer (`520px`) on desktop, rounded bottom sheet (`88dvh`) on mobile. Displays lazy-loaded 4-part brief or archival stub notice, core works, contemporaries strip, historical connections, primary citations, SVG study card export, print trigger, and pre-filled GitHub Issue links.
+- **TopBar**: persistent navigation bar with brand mark, `<nav aria-label="Atlas views">` switcher (`Timeline`, `Lineage`, `Map`, `Grid` with `aria-current="page"` and bottom border indicator), `Paths` toggle showing progress badge when active, fuzzy search input, domain chips with shape markers, region/era/grouping selectors (`Group by` shown on Timeline only), `Verified`, `CE / AH`, `Saved`, and theme toggles. Collapses filter controls behind a toggle button on `< 768px` and displays the 4-view switcher as a clean full-width row on mobile.
+- **Desktop TimelineView (`>= 768px`)**: virtualized horizontal SVG/HTML timeline with context event strip, pinned sticky era headers (`left-[200px]` beside the `188px` gutter), Prophetic Sequence Boundary Gate separating sequence-only Zone 0 from dated Zone 1 (`650 BCE` to `2020 CE`), collision-packed swimlanes, synchronized meridian year cursor, zoom controls (`Macro`, `Meso`, `Micro`), and interactive bottom minimap.
+- **Mobile Timeline (`< 768px`)**: vertical chronological stream with scrollable era jump pills, touch-friendly Prophetic medallion grid, and vertical era spine cards. Zero horizontal page overflow.
+- **LineageView**: interactive directed influence graph with `Focused Lineage` (ego network centered on focus node) and `Full Filtered Graph` (era sub-columns with barycenter ordering), hop depth selector, hub quick chips, shortest-path chain tracer, drag-to-pan SVG Bezier canvas, bottom focus inspector bar, and an accessible vertical mobile hierarchy with toggleable graph canvas.
+- **WorldMapView**: pure SVG cartographic map with projected vector coastlines, graticule grid, astrolabe compass rose, centroid-labeled city hubs, arched influence route arcs, regional zoom presets, optional `Time slice` year scrubber (`-650` to `2020`, skipping year 0), and an accessible Location Roster sidebar.
+- **GridView**: responsive 1/2/3/4 column filterable directory sharing all `TopBar` state, sort selector (`Chronological`, `A-Z`, `Most Cited`), active filter chips, and pagination (`24` per page with Show more).
+- **LearningPathsDock**: non-blocking collapsible bottom-right dock (desktop) or bottom sheet (mobile) opened via `Paths` or `?path=<id>`. Displays 5 curated primary-verified tracks with completion bars synced to `provenance:read`, step focus notes, recommended view switcher, and `Previous` / `Mark read & Next` footer.
+- **BiographyDrawer**: right slide-over drawer (`540px`) on desktop, rounded bottom sheet (`88dvh`) on mobile. Displays lazy-loaded 4-part brief or archival stub notice, `Trace lineage`, `Locate on map` (when geocoded), `Guided paths` chips, core works, contemporaries strip, historical connections, primary citations, SVG study card export, print trigger, and pre-filled GitHub Issue links.
 
 ## Accessibility and interaction
 
-- Keyboard shortcuts: `/` focuses search, `Esc` closes drawer or mobile filter sheet, `+`/`-` adjusts timeline zoom, arrow keys pan timeline when focused.
+- Keyboard shortcuts: `/` focuses search, `Esc` closes drawer then Learning Paths dock, `+`/`-` adjusts timeline zoom.
 - Visible focus rings using `--accent-primary`.
-- Touch targets on mobile are at least `44px` tall.
+- Explicit `id` and `name` attributes on form inputs and selects.
+- Active view uses `aria-current="page"` plus both background fill and bottom border indicator (WCAG 1.4.1).
+- Touch targets on mobile are at least `34px`-`44px` tall.
 - Every icon-only control includes `aria-label`; toggle chips use `aria-pressed`.
-- Minimum responsive width verified at `390px` (mobile) and `1440px` (desktop).
-- `@media print` hides navigation chrome and renders a clean ink-friendly study sheet for the open biography.
+- Minimum responsive width verified at `390px` (mobile) and `1440px` (desktop) across all four views, dock, and drawer.
+- `@media print` hides navigation chrome and the Learning Paths dock and renders a clean ink-friendly study sheet for the open biography.
 
 ## CLI or TUI output conventions
 

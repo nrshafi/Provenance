@@ -4,35 +4,34 @@ Update this file after every meaningful implementation change with the current d
 
 ## Project status
 
-- Status: Complete
-- Last updated: 2026-12-25 18:11 +06:00
+- Status: Complete (Phase 2 ready for Cloudflare Pages publish)
+- Last updated: 2026-12-26 04:59 +06:00
 
 ## Current phase
 
-- Phase 1 complete and deployed to Cloudflare Pages.
+- Phase 1 deployed live to Cloudflare Pages; Phase 2 (sticky era heading fix, Lineage Graph, pure-SVG World Map, Guided Learning Paths dock, stub coordinates, tests, and browser QA) complete and pushed to `origin/main`.
 
 ## Current goal
 
-- Awaiting post-implementation user review of the auto-approved items below and the live site.
+- Ready for one-command Cloudflare Pages deploy from a Wrangler-authenticated environment, plus scholarly review of citations and learning path notes.
 
 ## Completed
 
-- Filled all six files in `context/` and updated `AGENTS.md` for Provenance rules, Ego browser, and Wrangler account `004edbba5c2bcea9f103ae2111889af7`.
+### Phase 1
+- Filled all six files in `context/` and updated `AGENTS.md` for Provenance rules and Wrangler account `004edbba5c2bcea9f103ae2111889af7`.
 - Scaffolded `.gitignore`, `.bun-version` (`1.5.0`), `package.json`, `bunfig.toml`, `tsconfig.json`, `.github/ISSUE_TEMPLATE/source-dispute.yml`, and `.github/ISSUE_TEMPLATE/submit-biography.yml`.
 - Built `scripts/schema.ts`, `data/blocklist.json`, `data/eras.json`, `data/context-events.json`, and 112 records (`91` `primary_verified`, `21` `seeded_pending`, `33` `prophets_sahabah`, `24` `sequence_only`).
 - Built `scripts/lint-data.ts`, `scripts/ingest-wikidata.ts`, `scripts/compile-data.ts`, `scripts/build.ts`, and `scripts/dev.ts`. Confirmed `bun-plugin-tailwind` compiles Tailwind CSS v4 natively on Bun `1.5.0`.
-- Built `src/engine/` (`timeline-math.ts`, `search.ts`, `contemporaries.ts`, `url-state.ts`, `storage.ts`).
-- Built `src/svg/` (`domain-markers.tsx`, `prophets/index.tsx`, `emblem-generator.ts`, `study-card-svg.ts`).
-- Built responsive UI (`src/index.html`, `src/styles/app.css`, `TopBar.tsx`, `TimelineView.tsx`, `MobileTimeline.tsx`, `GridView.tsx`, `BiographyDrawer.tsx`, `App.tsx`, `main.tsx`).
-- Built `tests/` (`lint-data.test.ts`, `timeline-math.test.ts`, `search.test.ts`, `contemporaries.test.ts`): 21 passing tests, 88 assertions, 0 failures.
-- Completed local Ego browser QA (`1440x900` and `390x844`), fixed round CE ticks (`850/900/1000`), tightened swimlane density, added `--cursor-meridian-ink`, removed mobile era pill overlap, and left-aligned drawer Arabic subtitle.
-- Pushed Phase 1 implementation commit `e769b13` to `https://github.com/nrshafi/Provenance.git` (`main`).
-- Created Cloudflare Pages project `provenance` directly on Pages (`--force` to bypass Wrangler 4.177.0 Workers delegation) on account `shafi.origin@gmail.com` (`004edbba5c2bcea9f103ae2111889af7`).
-- Deployed `./dist` (118 files + `_headers` + `_redirects`) to `https://provenance-3uy.pages.dev` (preview snapshot `https://c4936347.provenance-3uy.pages.dev`).
-- Verified live production site in Ego browser (desktop `1440x900`, mobile `390x844` with `scrollWidth === 390`, deep link `/figure/ibn-sina?dual=1` returning HTTP 200 and opening Ibn Sina drawer with citations).
-- Verified live HTTP `Cache-Control` headers:
-  - `/`, `/index.html`, `/figure/ibn-sina?dual=1`, `/data/manifest.json`: `public, max-age=0, must-revalidate` (HTTP 200)
-  - `/data/index.e4a55d3c86.json`, `/data/figures/ibn-sina.88239eab74.json`, `/index-yyy5h1a9.js`, `/index-q5xn4m7t.css`, `/provenance-mark.56b297c939.svg`: `public, max-age=31536000, immutable` (HTTP 200)
+- Built Phase 1 `src/engine/`, `src/svg/`, `src/components/`, and 21 unit tests (`88` assertions).
+- Pushed Phase 1 (`e769b13`, `1249e8b`) and deployed `./dist` to Cloudflare Pages `https://provenance-3uy.pages.dev` (`004edbba5c2bcea9f103ae2111889af7`).
+
+### Phase 2
+- Installed Bun `1.5.0` locally in `$HOME/.bun/bin` on the remote Linux VM without modifying `bun.lock`.
+- `5cb26d2`: Fixed desktop sticky era heading flex stretch in `src/components/TimelineView.tsx` (`items-start`, `w-fit`, bounded `maxWidth`, `left-[200px]`). Confirmed `Classical Scholarship & Golden Age` pins cleanly at `rect.left = 200` when scrolled to `1000 CE` (`scrollLeft = 3020`).
+- `852250f`: Added `coordinates` to `CompactFigureIndexEntry` with finite `[-90, 90]` / `[-180, 180]` validation, added `LearningPath` types and `validateLearningPaths()` in `scripts/schema.ts`, added numeric coordinates metadata to all 21 stubs in `data/stubs/seeded-figures.json` (keeping `brief: null`, `citations: []`, zero prose), updated `scripts/ingest-wikidata.ts`, created `data/learning-paths.json` (5 curated `primary_verified` tracks), updated `scripts/lint-data.ts` and `scripts/compile-data.ts`, and expanded `tests/lint-data.test.ts` (88 dated geocoded records verified).
+- `ba06027`: Extended `src/engine/url-state.ts` (`view=lineage|map`, `path`, `focus`), created pure engines `src/engine/lineage-graph.ts`, `src/engine/world-map.ts`, and `src/engine/learning-paths.ts` (zero React imports), created self-contained SVG coastline rings in `src/svg/world-landmass.ts`, and added unit suites `tests/lineage-graph.test.ts`, `tests/world-map.test.ts`, and `tests/learning-paths.test.ts` (31 passing tests, 171 assertions).
+- `675ea36`: Built `src/components/LineageView.tsx`, `src/components/WorldMapView.tsx`, and `src/components/LearningPathsDock.tsx`; expanded `TopBar.tsx` to 4-view navigation (`aria-current="page"` + active bottom border) and `Paths` button with progress badge; added `Trace lineage`, `Locate on map`, and `Guided paths` chips in `BiographyDrawer.tsx`; wired routing, `Esc` precedence, and dynamic `document.title` in `src/App.tsx`.
+- `97bfba9`: Completed headless Chrome DevTools QA across desktop `1440x900` and mobile `390x844` on `./dist` (Timeline at `1000 CE`, Lineage ego/full/trace, World Map global/preset/time-slice, Learning Paths dock + `Mark read` `1/8` badge, Grid in Warm Parchment, `/figure/ibn-sina?dual=1` deep link). Fixed centroid-aware geographic hub labels, added `id`/`name` attributes across form controls, and left-aligned Arabic subtitles on mobile Lineage and World Map roster cards. Verified `0` console errors, `0` failed requests (`13/13` HTTP 200), `0` form-field issues, and `scrollWidth === 390` across all mobile views, dock, and drawer.
 
 ## In progress
 
@@ -40,24 +39,25 @@ Update this file after every meaningful implementation change with the current d
 
 ## Next up
 
-- User post-implementation review of deployed site and dataset citations.
-- Minor desktop polish follow-up noted during live screenshot check: keep the scrolled era heading visibly pinned beside the `188px` lane gutter inside long eras (e.g., `Classical Scholarship & Golden Age` at `1000 CE`).
-- Phase 2 planning (Lineage Graph, World Map, Guided Learning Paths dock).
+- Deploy the Phase 2 `./dist` bundle to Cloudflare Pages from a Wrangler-authenticated shell:
+  ```bash
+  CLOUDFLARE_ACCOUNT_ID=004edbba5c2bcea9f103ae2111889af7 bunx wrangler pages deploy dist --project-name provenance --branch main
+  ```
+  (Note: Cloudflare Wrangler credentials were not present in the remote Linux VM environment, so Phase 2 is built and verified locally and pushed to `origin/main`.)
+- Scholarly review of primary citations and learning path notes, plus optional custom domain attachment on Cloudflare Pages.
 
 ## Auto-approved items for post-implementation review
 
-The user requested autonomous end-to-end execution without waiting for approvals. These items were approved safely on the user's behalf and should be reviewed when the user returns:
-
-- Context initialization approval gate in `AGENTS.md` (marked `In progress` to proceed directly to implementation).
-- Visual palette and typography tokens (Dark Slate default + Warm Parchment toggle, `Newsreader` + `Plus Jakarta Sans` + `JetBrains Mono` + `Amiri`).
-- Initial curated dataset composition (25 Quranic Prophets + 8 Sahabah + 58 curated `primary_verified` biographies + 21 `seeded_pending` stubs). Please review all Quran, Sahihayn, and primary treatise citations for scholarly sign-off.
-- Cloudflare Pages project name `provenance` on account `shafi.origin@gmail.com` (`004edbba5c2bcea9f103ae2111889af7`), created with `--force` so it runs strictly on Cloudflare Pages rather than delegating to Workers. Live URL assigned by Cloudflare: `https://provenance-3uy.pages.dev`.
-- GitHub commits and pushes to `https://github.com/nrshafi/Provenance.git` (`main`).
+- Desktop sticky era heading alignment fix (`left-[200px]`).
+- Numeric geographic metadata coordinates added to the 21 `seeded_pending` stubs (keeping `brief: null`, `citations: []`, zero prose).
+- Five curated `primary_verified` Guided Learning Paths in `data/learning-paths.json` (please review focus notes for scholarly sign-off).
+- Self-contained simplified SVG world coastline rings in `src/svg/world-landmass.ts` and centroid-aware hub labels in `src/engine/world-map.ts`.
+- Phase 2 commits pushed to `https://github.com/nrshafi/Provenance.git` (`main`).
 
 ## Open questions
 
 - Confirm whether a custom domain (for example under `moongazer.tech` or a dedicated domain) should be attached to the `provenance` Pages project.
-- Confirm whether `data/curated/` biographies should expand further before Phase 2 views begin.
+- Confirm whether `data/curated/` biographies should expand further in a future content release.
 
 ## Architecture decisions
 
@@ -68,17 +68,22 @@ The user requested autonomous end-to-end execution without waiting for approvals
 - 2026-12-25: Rename Bun's hashed HTML entry back to `dist/index.html` and rewrite `./` links to root-absolute `/` paths so SPA deep links work on hard refresh.
 - 2026-12-25: Step era tick marks directly in historical years skipping year 0 so ticks stay on round CE values (`850 CE`, `900 CE`, `1000 CE`).
 - 2026-12-25: Pass `--force` once on `wrangler pages project create provenance` to keep the deployment purely on Cloudflare Pages instead of Workers delegation.
+- 2026-12-26: Project simplified Natural-Earth-style `[lng, lat]` rings directly in `src/svg/world-landmass.ts` using `projectLatLng` so every plotted city marker sits on accurate coastlines with zero external map tiles.
+- 2026-12-26: Derive Guided Learning Paths progress strictly from `provenance:read` so `localStorage` remains limited to the original three keys (`theme`, `bookmarks`, `read`); sync active track with `?path=<id>`.
+- 2026-12-26: Use `items-start` and `w-fit` with bounded `maxWidth` on Timeline era headers so `position: sticky; left: 200px` travels cleanly across long eras without flex-stretching to `seg.width`.
+- 2026-12-26: Add centroid-aware cluster labeling in `src/engine/world-map.ts` so multi-city hubs (for example Hijaz, Iraq, Egypt, US East Coast) and multi-region single figures (for example Ibn al-Haytham in Cairo) display accurate geographic labels.
 
 ## Verified documentation references
 
 - Context7 `/oven-sh/bun`: `Bun.build` API options, `bun-plugin-tailwind`, `bunfig.toml` `[serve.static]`, and `Bun.serve` HTML routes.
 - Context7 `/tailwindlabs/tailwindcss.com`: Tailwind CSS v4 `@theme` and `@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));`.
 - Context7 `/cloudflare/cloudflare-docs`: Cloudflare Pages Direct Upload (`wrangler pages project create`, `wrangler pages deploy`), `_headers`, `_redirects`, and `BUN_VERSION` env var.
-- CLI help verified: `bunx wrangler pages deploy --help`, `bunx wrangler pages project create --help`, `ego-browser skill` (v2.3.1).
+- Modern Web Guidance (`tabs`, `content-first-noise-reduction`, `accessibility`): accessible view navigation (`aria-current="page"` + non-color-only active border indicator), non-blocking collapsible dock, and explicit form control labels/names. (`2d-panning` guide was gated behind volatile-features opt-in; standard pointer drag-to-pan and scrollable viewport were used with zero `scroll-axis-lock`.)
+- CLI help verified: `bunx wrangler pages deploy --help`, `bunx wrangler pages project create --help`.
 
 ## Session notes
 
-- Windows PowerShell 5.1 shell: use `;` instead of `&&`/`||`.
-- Always export `$env:CLOUDFLARE_ACCOUNT_ID="004edbba5c2bcea9f103ae2111889af7"` before running Wrangler.
-- Always run Ego browser via UTF-8 `.mjs` files under the artifact scratch directory.
+- Remote Linux VM uses bash (`PATH="$HOME/.bun/bin:$PATH"` for pinned Bun `1.5.0`); Windows PowerShell 5.1 uses `;` instead of `&&`/`||`.
+- Always set `CLOUDFLARE_ACCOUNT_ID=004edbba5c2bcea9f103ae2111889af7` before running Wrangler.
 - Do NOT pass `--force` on subsequent `wrangler pages deploy` commands; the `provenance` project already exists directly on Cloudflare Pages.
+- Protected paths (`data/prophets-and-sahabah/`, `data/blocklist.json`, `bun.lock`) were verified untouched across all Phase 2 commits.

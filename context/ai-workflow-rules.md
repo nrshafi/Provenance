@@ -2,13 +2,13 @@
 
 ## Approach
 
-Follow the specs in `context/`. Keep changes cohesive, verifiable, and strictly inside Phase 1 scope defined in `context/project-overview.md`.
+Follow the specs in `context/`. Keep changes cohesive, verifiable, and aligned with the scope defined in `context/project-overview.md`.
 
 ## Scoping rules
 
 - Work one cohesive unit at a time (schema and data, scripts, pure engine, SVG system, UI views, tests, build QA, deployment).
-- Do not mix Phase 2 features (Lineage Graph, World Map, Guided Learning Paths) into Phase 1 builds.
-- Keep data fields (`influencedBy`, `influenced`, `coordinates`) clean and optional so Phase 2 can build on them later.
+- Keep Phase 2 views (Lineage Graph, World Map, Guided Learning Paths dock) pure static/SVG with zero backend routes or external map tiles.
+- Keep `data/learning-paths.json` restricted to existing `primary_verified` records.
 
 ## When to split work
 
