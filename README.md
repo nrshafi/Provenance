@@ -99,4 +99,4 @@ Omit `--fixture` to query the live Wikidata SPARQL endpoint.
 - 112 total records: 91 `primary_verified` biographies and 21 `seeded_pending` metadata stubs.
 - 25 Quranic Prophets + 8 Companions (`data/prophets-and-sahabah/`, manually maintained).
 - 14 Islamic Scholars, 19 Scientists & Inventors, 11 Philosophers & Thinkers, and 14 Rulers & Builders (`data/curated/`).
-- Deployed URL: pending initial deployment update.
+- Deployed URL: [https://provenance-3uy.pages.dev](https://provenance-3uy.pages.dev) (Cloudflare Pages project `provenance`, account `shafi.origin@gmail.com`).
