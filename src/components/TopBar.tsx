@@ -12,11 +12,21 @@ interface TopBarProps {
   matchCount: number;
   totalCount: number;
   bookmarkCount: number;
+  activePathBadge: string | null;
+  pathsOpen: boolean;
+  onTogglePaths: () => void;
   theme: ThemeMode;
   onToggleTheme: () => void;
   onResetFilters: () => void;
   searchInputRef: RefObject<HTMLInputElement | null>;
 }
+
+const VIEW_ITEMS: { id: ViewMode; label: string }[] = [
+  { id: "timeline", label: "Timeline" },
+  { id: "lineage", label: "Lineage" },
+  { id: "map", label: "Map" },
+  { id: "grid", label: "Grid" },
+];
 
 export function TopBar({
   urlState,
@@ -26,6 +36,9 @@ export function TopBar({
   matchCount,
   totalCount,
   bookmarkCount,
+  activePathBadge,
+  pathsOpen,
+  onTogglePaths,
   theme,
   onToggleTheme,
   onResetFilters,
@@ -60,17 +73,17 @@ export function TopBar({
       }}
     >
       {/* Primary row */}
-      <div className="flex flex-wrap items-center gap-2 px-3 py-2 md:flex-nowrap md:gap-3 md:px-4">
+      <div className="flex flex-wrap items-center gap-2 px-3 py-2 md:flex-nowrap md:gap-2.5 md:px-4">
         {/* Brand mark */}
         <button
           type="button"
           onClick={onResetFilters}
-          className="flex shrink-0 items-center gap-2.5 rounded px-1 py-1 text-left transition-opacity hover:opacity-85"
+          className="flex shrink-0 items-center gap-2 rounded px-1 py-1 text-left transition-opacity hover:opacity-85"
           title="Reset filters and return to start"
         >
           <svg
-            width="28"
-            height="28"
+            width="26"
+            height="26"
             viewBox="0 0 40 40"
             fill="none"
             aria-hidden="true"
@@ -112,49 +125,26 @@ export function TopBar({
           </div>
         </button>
 
-        {/* View switcher */}
-        <div
-          className="ml-auto flex shrink-0 items-center rounded border p-0.5 md:ml-2"
-          style={{
-            backgroundColor: "var(--bg-canvas)",
-            borderColor: "var(--border-subtle)",
-          }}
-          role="group"
-          aria-label="View mode"
-        >
+        {/* Mobile filter, paths & theme triggers */}
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 md:hidden">
           <button
             type="button"
-            onClick={() => setView("timeline")}
-            aria-pressed={urlState.view === "timeline"}
-            className="min-h-[36px] rounded px-3 text-xs font-medium transition-colors md:min-h-[30px]"
+            onClick={onTogglePaths}
+            aria-pressed={pathsOpen}
+            className="flex min-h-[36px] items-center rounded border px-2.5 text-[11px] font-medium"
             style={{
-              backgroundColor: urlState.view === "timeline" ? "var(--bg-elevated)" : "transparent",
-              color: urlState.view === "timeline" ? "var(--accent-primary)" : "var(--text-secondary)",
+              backgroundColor: pathsOpen || activePathBadge ? "var(--accent-soft)" : "var(--bg-canvas)",
+              borderColor: pathsOpen || activePathBadge ? "var(--accent-primary)" : "var(--border-subtle)",
+              color: pathsOpen || activePathBadge ? "var(--accent-primary)" : "var(--text-secondary)",
             }}
           >
-            Timeline
+            {activePathBadge ?? "Paths"}
           </button>
-          <button
-            type="button"
-            onClick={() => setView("grid")}
-            aria-pressed={urlState.view === "grid"}
-            className="min-h-[36px] rounded px-3 text-xs font-medium transition-colors md:min-h-[30px]"
-            style={{
-              backgroundColor: urlState.view === "grid" ? "var(--bg-elevated)" : "transparent",
-              color: urlState.view === "grid" ? "var(--accent-primary)" : "var(--text-secondary)",
-            }}
-          >
-            Grid
-          </button>
-        </div>
-
-        {/* Mobile filter & theme triggers */}
-        <div className="flex shrink-0 items-center gap-1.5 md:hidden">
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((v) => !v)}
             aria-expanded={mobileFiltersOpen}
-            className="flex min-h-[38px] items-center gap-1.5 rounded border px-2.5 text-xs font-medium"
+            className="flex min-h-[36px] items-center gap-1 rounded border px-2.5 text-[11px] font-medium"
             style={{
               backgroundColor: mobileFiltersOpen ? "var(--accent-soft)" : "var(--bg-canvas)",
               borderColor: mobileFiltersOpen ? "var(--accent-primary)" : "var(--border-subtle)",
@@ -164,7 +154,7 @@ export function TopBar({
             <span>Filters</span>
             {activeFilterCount > 0 && (
               <span
-                className="font-mono-tabular rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                className="font-mono-tabular rounded px-1 py-0.5 text-[9.5px] font-semibold"
                 style={{
                   backgroundColor: "var(--accent-primary)",
                   color: "var(--bg-canvas)",
@@ -178,7 +168,7 @@ export function TopBar({
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "Switch to Warm Parchment theme" : "Switch to Dark Slate theme"}
-            className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded border text-xs"
+            className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded border text-xs"
             style={{
               backgroundColor: "var(--bg-canvas)",
               borderColor: "var(--border-subtle)",
@@ -186,20 +176,50 @@ export function TopBar({
             }}
           >
             {theme === "dark" ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
               </svg>
             ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             )}
           </button>
         </div>
 
+        {/* View switcher (full-width row on mobile, inline on md+) */}
+        <nav
+          aria-label="Atlas views"
+          className="order-2 flex w-full shrink-0 items-center rounded border p-0.5 md:order-none md:ml-1 md:w-auto"
+          style={{
+            backgroundColor: "var(--bg-canvas)",
+            borderColor: "var(--border-subtle)",
+          }}
+        >
+          {VIEW_ITEMS.map((item) => {
+            const active = urlState.view === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setView(item.id)}
+                aria-current={active ? "page" : undefined}
+                className="relative min-h-[34px] flex-1 rounded px-2 text-xs font-medium transition-colors md:min-h-[30px] md:flex-none md:px-2.5"
+                style={{
+                  backgroundColor: active ? "var(--bg-elevated)" : "transparent",
+                  color: active ? "var(--accent-primary)" : "var(--text-secondary)",
+                  borderBottom: active ? "2px solid var(--accent-primary)" : "2px solid transparent",
+                }}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+
         {/* Search input */}
-        <div className="relative order-3 flex w-full min-w-0 items-center md:order-none md:max-w-sm md:flex-1">
+        <div className="relative order-3 flex w-full min-w-0 items-center md:order-none md:max-w-[300px] md:flex-1 lg:max-w-sm">
           <svg
             width="15"
             height="15"
@@ -254,7 +274,7 @@ export function TopBar({
         </div>
 
         {/* Count & desktop quick toggles */}
-        <div className="hidden shrink-0 items-center gap-2 md:ml-auto md:flex">
+        <div className="hidden shrink-0 items-center gap-1.5 md:ml-auto md:flex">
           <span
             className="font-mono-tabular text-[11px]"
             style={{ color: "var(--text-muted)" }}
@@ -264,22 +284,35 @@ export function TopBar({
           </span>
           <button
             type="button"
+            onClick={onTogglePaths}
+            aria-pressed={pathsOpen}
+            className="rounded border px-2 py-1 text-[11px] font-medium transition-colors"
+            style={{
+              backgroundColor: pathsOpen || activePathBadge ? "var(--accent-soft)" : "var(--bg-canvas)",
+              borderColor: pathsOpen || activePathBadge ? "var(--accent-primary)" : "var(--border-subtle)",
+              color: pathsOpen || activePathBadge ? "var(--accent-primary)" : "var(--text-secondary)",
+            }}
+          >
+            {activePathBadge ?? "Paths"}
+          </button>
+          <button
+            type="button"
             onClick={() => updateState({ verifiedOnly: !urlState.verifiedOnly }, "push")}
             aria-pressed={urlState.verifiedOnly}
-            className="rounded border px-2.5 py-1 text-[11px] font-medium transition-colors"
+            className="rounded border px-2 py-1 text-[11px] font-medium transition-colors"
             style={{
               backgroundColor: urlState.verifiedOnly ? "var(--accent-soft)" : "var(--bg-canvas)",
               borderColor: urlState.verifiedOnly ? "var(--accent-primary)" : "var(--border-subtle)",
               color: urlState.verifiedOnly ? "var(--accent-primary)" : "var(--text-secondary)",
             }}
           >
-            Verified only
+            Verified
           </button>
           <button
             type="button"
             onClick={() => updateState({ dualDate: !urlState.dualDate }, "push")}
             aria-pressed={urlState.dualDate}
-            className="font-mono-tabular rounded border px-2.5 py-1 text-[11px] font-medium transition-colors"
+            className="font-mono-tabular rounded border px-2 py-1 text-[11px] font-medium transition-colors"
             style={{
               backgroundColor: urlState.dualDate ? "var(--accent-soft)" : "var(--bg-canvas)",
               borderColor: urlState.dualDate ? "var(--accent-primary)" : "var(--border-subtle)",
@@ -292,7 +325,7 @@ export function TopBar({
             type="button"
             onClick={() => updateState({ bookmarkedOnly: !urlState.bookmarkedOnly }, "push")}
             aria-pressed={urlState.bookmarkedOnly}
-            className="rounded border px-2.5 py-1 text-[11px] font-medium transition-colors"
+            className="rounded border px-2 py-1 text-[11px] font-medium transition-colors"
             style={{
               backgroundColor: urlState.bookmarkedOnly ? "var(--accent-soft)" : "var(--bg-canvas)",
               borderColor: urlState.bookmarkedOnly ? "var(--accent-primary)" : "var(--border-subtle)",
@@ -305,7 +338,7 @@ export function TopBar({
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "Switch to Warm Parchment theme" : "Switch to Dark Slate theme"}
-            className="flex items-center gap-1.5 rounded border px-2.5 py-1 text-[11px] font-medium transition-colors"
+            className="flex items-center gap-1.5 rounded border px-2 py-1 text-[11px] font-medium transition-colors"
             style={{
               backgroundColor: "var(--bg-canvas)",
               borderColor: "var(--border-subtle)",

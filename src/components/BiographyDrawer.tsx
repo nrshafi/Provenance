@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import type { CompactFigureIndexEntry, FigureRecord } from "../../scripts/schema.ts";
+import type { CompactFigureIndexEntry, FigureRecord, LearningPath } from "../../scripts/schema.ts";
 import { findContemporaries } from "../engine/contemporaries.ts";
+import { findPathsContainingFigure } from "../engine/learning-paths.ts";
 import type { ThemeMode } from "../engine/storage.ts";
 import { formatFigureLifespan } from "../engine/timeline-math.ts";
 import { DOMAIN_META, DomainMarker } from "../svg/domain-markers.tsx";
@@ -15,6 +16,7 @@ interface BiographyDrawerProps {
   compact: CompactFigureIndexEntry | undefined;
   figurePath: string | undefined;
   allFigures: CompactFigureIndexEntry[];
+  learningPaths: LearningPath[];
   figureCache: Map<string, FigureRecord>;
   dualDate: boolean;
   theme: ThemeMode;
@@ -23,6 +25,9 @@ interface BiographyDrawerProps {
   onToggleBookmark: (slug: string) => void;
   onToggleRead: (slug: string) => void;
   onSelectFigure: (slug: string) => void;
+  onTraceLineage: (slug: string) => void;
+  onLocateOnMap: (slug: string) => void;
+  onOpenPath: (pathId: string) => void;
   onClose: () => void;
 }
 
@@ -31,6 +36,7 @@ export function BiographyDrawer({
   compact,
   figurePath,
   allFigures,
+  learningPaths,
   figureCache,
   dualDate,
   theme,
@@ -39,6 +45,9 @@ export function BiographyDrawer({
   onToggleBookmark,
   onToggleRead,
   onSelectFigure,
+  onTraceLineage,
+  onLocateOnMap,
+  onOpenPath,
   onClose,
 }: BiographyDrawerProps) {
   const [record, setRecord] = useState<FigureRecord | null>(() => figureCache.get(slug) ?? null);
@@ -95,6 +104,10 @@ export function BiographyDrawer({
   const display = record ?? compact;
   const domainMeta = display ? DOMAIN_META[display.domain] : null;
   const isStub = display?.verificationStatus === "seeded_pending";
+  const memberPaths = useMemo(
+    () => findPathsContainingFigure(slug, learningPaths),
+    [slug, learningPaths]
+  );
 
   const copyLink = async () => {
     try {
@@ -301,7 +314,56 @@ export function BiographyDrawer({
             >
               {copied ? "Copied link" : "Copy link"}
             </button>
+            <button
+              type="button"
+              onClick={() => onTraceLineage(slug)}
+              className="min-h-[34px] rounded border px-2.5 text-[11px] font-medium"
+              style={{
+                backgroundColor: "var(--bg-canvas)",
+                borderColor: "var(--border-strong)",
+                color: "var(--accent-primary)",
+              }}
+            >
+              Trace lineage
+            </button>
+            {display?.coordinates && (
+              <button
+                type="button"
+                onClick={() => onLocateOnMap(slug)}
+                className="min-h-[34px] rounded border px-2.5 text-[11px] font-medium"
+                style={{
+                  backgroundColor: "var(--bg-canvas)",
+                  borderColor: "var(--border-strong)",
+                  color: "var(--accent-primary)",
+                }}
+              >
+                Locate on map
+              </button>
+            )}
           </div>
+
+          {memberPaths.length > 0 && (
+            <div className="no-print mt-2.5 flex flex-wrap items-center gap-1.5">
+              <span className="font-mono-tabular text-[10px] uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+                Guided paths
+              </span>
+              {memberPaths.map((lp) => (
+                <button
+                  key={lp.id}
+                  type="button"
+                  onClick={() => onOpenPath(lp.id)}
+                  className="rounded border px-2 py-0.5 text-[10.5px] font-medium"
+                  style={{
+                    backgroundColor: "var(--accent-soft)",
+                    borderColor: "var(--accent-primary)",
+                    color: "var(--accent-primary)",
+                  }}
+                >
+                  {lp.title} →
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Scrollable body */}

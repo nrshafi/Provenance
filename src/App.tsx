@@ -1,14 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {
+  CompactFigureIndexEntry,
   DataIndexPayload,
   DataManifest,
   FigureRecord,
 } from "../scripts/schema.ts";
 import { BiographyDrawer } from "./components/BiographyDrawer.tsx";
 import { GridView } from "./components/GridView.tsx";
+import { LearningPathsDock } from "./components/LearningPathsDock.tsx";
+import { LineageView } from "./components/LineageView.tsx";
 import { MobileTimeline } from "./components/MobileTimeline.tsx";
 import { TimelineView } from "./components/TimelineView.tsx";
 import { TopBar } from "./components/TopBar.tsx";
+import { WorldMapView } from "./components/WorldMapView.tsx";
+import { computePathProgress } from "./engine/learning-paths.ts";
 import { searchFigures } from "./engine/search.ts";
 import {
   loadBookmarks,
@@ -25,6 +30,7 @@ import {
   parseUrlState,
   syncUrlState,
   type UrlState,
+  type ViewMode,
 } from "./engine/url-state.ts";
 
 function useIsDesktop(): boolean {
@@ -40,6 +46,13 @@ function useIsDesktop(): boolean {
   return isDesktop;
 }
 
+const VIEW_TITLES: Record<ViewMode, string> = {
+  timeline: "Timeline",
+  lineage: "Lineage Graph",
+  map: "World Map",
+  grid: "Historical Directory",
+};
+
 export function App() {
   const isDesktop = useIsDesktop();
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -52,6 +65,7 @@ export function App() {
   const [urlState, setUrlState] = useState<UrlState>(() =>
     parseUrlState(window.location.search, window.location.pathname)
   );
+  const [pathsOpen, setPathsOpen] = useState<boolean>(() => Boolean(parseUrlState(window.location.search, window.location.pathname).path));
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [bookmarks, setBookmarks] = useState<Set<string>>(() => loadBookmarks());
   const [readSlugs, setReadSlugs] = useState<Set<string>>(() => loadReadSlugs());
@@ -92,7 +106,9 @@ export function App() {
   // Browser back/forward synchronization
   useEffect(() => {
     const onPopState = () => {
-      setUrlState(parseUrlState(window.location.search, window.location.pathname));
+      const next = parseUrlState(window.location.search, window.location.pathname);
+      setUrlState(next);
+      if (next.path) setPathsOpen(true);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -109,7 +125,7 @@ export function App() {
     []
   );
 
-  // Global keyboard shortcuts: / (search), Esc (close drawer), +/- (zoom timeline)
+  // Global keyboard shortcuts: / (search), Esc (close drawer then dock), +/- (zoom timeline)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -120,9 +136,15 @@ export function App() {
           target.tagName === "SELECT" ||
           target.isContentEditable);
 
-      if (e.key === "Escape" && urlState.figure) {
-        updateState({ figure: null }, "push");
-        return;
+      if (e.key === "Escape") {
+        if (urlState.figure) {
+          updateState({ figure: null }, "push");
+          return;
+        }
+        if (pathsOpen) {
+          setPathsOpen(false);
+          return;
+        }
       }
       if (inInput) return;
 
@@ -141,11 +163,27 @@ export function App() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [urlState.figure, urlState.view, urlState.zoom, updateState]);
+  }, [urlState.figure, urlState.view, urlState.zoom, pathsOpen, updateState]);
 
   const allFigures = indexData?.figures ?? [];
   const eras = indexData?.eras ?? [];
   const contextEvents = indexData?.contextEvents ?? [];
+  const learningPaths = indexData?.learningPaths ?? [];
+
+  const selectedCompact = useMemo(
+    () => (urlState.figure ? allFigures.find((f) => f.slug === urlState.figure) : undefined),
+    [allFigures, urlState.figure]
+  );
+
+  // Update document title dynamically per open figure and view
+  useEffect(() => {
+    const viewLabel = VIEW_TITLES[urlState.view];
+    if (selectedCompact) {
+      document.title = `${selectedCompact.name} | Provenance`;
+    } else {
+      document.title = `${viewLabel} | Provenance`;
+    }
+  }, [selectedCompact, urlState.view]);
 
   const regions = useMemo(() => {
     const set = new Set<string>();
@@ -175,6 +213,14 @@ export function App() {
     return list;
   }, [allFigures, urlState, bookmarks]);
 
+  const activePathBadge = useMemo(() => {
+    if (!urlState.path) return null;
+    const lp = learningPaths.find((p) => p.id === urlState.path);
+    if (!lp) return null;
+    const prog = computePathProgress(lp, readSlugs);
+    return `Paths · ${prog.completedCount}/${prog.totalCount}`;
+  }, [urlState.path, learningPaths, readSlugs]);
+
   const toggleBookmark = useCallback((slug: string) => {
     setBookmarks((prev) => {
       const next = new Set(prev);
@@ -201,14 +247,47 @@ export function App() {
         ...DEFAULT_URL_STATE,
         view: urlState.view,
         dualDate: urlState.dualDate,
+        path: urlState.path,
       },
       "push"
     );
-  }, [updateState, urlState.view, urlState.dualDate]);
+  }, [updateState, urlState.view, urlState.dualDate, urlState.path]);
 
-  const selectedCompact = useMemo(
-    () => (urlState.figure ? allFigures.find((f) => f.slug === urlState.figure) : undefined),
-    [allFigures, urlState.figure]
+  const handleTraceLineage = useCallback(
+    (slug: string) => {
+      updateState({ view: "lineage", focus: slug, figure: null }, "push");
+    },
+    [updateState]
+  );
+
+  const handleLocateOnMap = useCallback(
+    (slug: string) => {
+      updateState({ view: "map", focus: slug, figure: null }, "push");
+    },
+    [updateState]
+  );
+
+  const handleOpenPath = useCallback(
+    (pathId: string) => {
+      updateState({ path: pathId, figure: null }, "push");
+      setPathsOpen(true);
+    },
+    [updateState]
+  );
+
+  const handleOpenPathStep = useCallback(
+    (slug: string, figure: CompactFigureIndexEntry | undefined, recommendedView: ViewMode) => {
+      const nextPatch: Partial<UrlState> = { figure: slug, focus: slug };
+      if (recommendedView === "timeline" && figure?.dateKind === "dated" && figure.deathYear !== null) {
+        const mid =
+          figure.birthYear !== null
+            ? Math.round((figure.birthYear + figure.deathYear) / 2)
+            : figure.deathYear;
+        nextPatch.year = mid === 0 ? 1 : mid;
+      }
+      updateState(nextPatch, "push");
+    },
+    [updateState]
   );
 
   if (loadError) {
@@ -253,6 +332,9 @@ export function App() {
         matchCount={filteredFigures.length}
         totalCount={allFigures.length}
         bookmarkCount={bookmarks.size}
+        activePathBadge={activePathBadge}
+        pathsOpen={pathsOpen}
+        onTogglePaths={() => setPathsOpen((v) => !v)}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === "dark" ? "parchment" : "dark"))}
         onResetFilters={resetFilters}
@@ -278,6 +360,34 @@ export function App() {
           readSlugs={readSlugs}
           selectedSlug={urlState.figure}
           onSelectFigure={(slug) => updateState({ figure: slug }, "push")}
+          onResetFilters={resetFilters}
+        />
+      ) : urlState.view === "lineage" ? (
+        <LineageView
+          eras={eras}
+          figures={filteredFigures}
+          allFigures={allFigures}
+          focusSlug={urlState.focus}
+          dualDate={urlState.dualDate}
+          bookmarks={bookmarks}
+          readSlugs={readSlugs}
+          selectedSlug={urlState.figure}
+          onChangeFocus={(slug) => updateState({ focus: slug }, "replace")}
+          onSelectFigure={(slug) => updateState({ figure: slug }, "push")}
+          onLocateOnMap={handleLocateOnMap}
+          onResetFilters={resetFilters}
+        />
+      ) : urlState.view === "map" ? (
+        <WorldMapView
+          figures={filteredFigures}
+          allFigures={allFigures}
+          focusSlug={urlState.focus}
+          dualDate={urlState.dualDate}
+          bookmarks={bookmarks}
+          readSlugs={readSlugs}
+          onSelectFigure={(slug) => updateState({ figure: slug }, "push")}
+          onTraceLineage={handleTraceLineage}
+          onChangeFocus={(slug) => updateState({ focus: slug }, "replace")}
           onResetFilters={resetFilters}
         />
       ) : isDesktop ? (
@@ -311,12 +421,31 @@ export function App() {
         />
       )}
 
+      {indexData && learningPaths.length > 0 && (
+        <LearningPathsDock
+          paths={learningPaths}
+          activePathId={urlState.path}
+          allFigures={allFigures}
+          readSlugs={readSlugs}
+          dualDate={urlState.dualDate}
+          isOpen={pathsOpen}
+          onSelectPath={(pathId) => updateState({ path: pathId }, "push")}
+          onOpenStep={handleOpenPathStep}
+          onOpenRecommendedView={(view, focusSlug) =>
+            updateState({ view, ...(focusSlug ? { focus: focusSlug } : {}) }, "push")
+          }
+          onToggleRead={toggleRead}
+          onClose={() => setPathsOpen(false)}
+        />
+      )}
+
       {urlState.figure && (
         <BiographyDrawer
           slug={urlState.figure}
           compact={selectedCompact}
           figurePath={manifest?.figures[urlState.figure]}
           allFigures={allFigures}
+          learningPaths={learningPaths}
           figureCache={figureCacheRef.current}
           dualDate={urlState.dualDate}
           theme={theme}
@@ -325,6 +454,9 @@ export function App() {
           onToggleBookmark={toggleBookmark}
           onToggleRead={toggleRead}
           onSelectFigure={(slug) => updateState({ figure: slug }, "push")}
+          onTraceLineage={handleTraceLineage}
+          onLocateOnMap={handleLocateOnMap}
+          onOpenPath={handleOpenPath}
           onClose={() => updateState({ figure: null }, "push")}
         />
       )}
