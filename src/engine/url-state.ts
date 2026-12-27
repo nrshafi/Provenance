@@ -6,6 +6,7 @@ export type LaneGroupBy = "domain" | "region" | "civilization";
 
 export interface UrlState {
   view: ViewMode;
+  compare: boolean;
   zoom: ZoomTier;
   year: number | null;
   groupBy: LaneGroupBy;
@@ -23,6 +24,7 @@ export interface UrlState {
 
 export const DEFAULT_URL_STATE: UrlState = {
   view: "timeline",
+  compare: false,
   zoom: "meso",
   year: null,
   groupBy: "domain",
@@ -107,6 +109,7 @@ export function parseUrlState(search: string, pathname = "/"): UrlState {
     view: isViewMode(viewRaw) ? viewRaw : DEFAULT_URL_STATE.view,
     zoom: isZoomTier(zoomRaw) ? zoomRaw : DEFAULT_URL_STATE.zoom,
     year,
+    compare: params.get("compare") === "1" || year !== null || isZoomTier(zoomRaw) || isGroupBy(groupRaw),
     groupBy: isGroupBy(groupRaw) ? groupRaw : DEFAULT_URL_STATE.groupBy,
     domains,
     regions,
@@ -124,6 +127,7 @@ export function parseUrlState(search: string, pathname = "/"): UrlState {
 export function serializeUrlState(state: UrlState): string {
   const params = new URLSearchParams();
   if (state.view !== DEFAULT_URL_STATE.view) params.set("view", state.view);
+  if (state.compare) params.set("compare", "1");
   if (state.zoom !== DEFAULT_URL_STATE.zoom) params.set("zoom", state.zoom);
   if (state.year !== null && state.year !== 0) params.set("year", String(state.year));
   if (state.groupBy !== DEFAULT_URL_STATE.groupBy) params.set("group", state.groupBy);

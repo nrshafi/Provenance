@@ -18,7 +18,7 @@
 - `scripts/` owns shared schema validation (`schema.ts`), build-blocking data linting (`lint-data.ts`), Wikidata stub ingestion (`ingest-wikidata.ts`), dataset compilation (`compile-data.ts`), production bundling (`build.ts`), and local dev serving (`dev.ts`).
 - `src/engine/` owns pure framework-agnostic logic: non-linear timeline math (`timeline-math.ts`), Arabic/Latin fuzzy search (`search.ts`), lifespan overlap calculation (`contemporaries.ts`), influence lineage graph layout and BFS (`lineage-graph.ts`), world map projection/clustering/arcs/year-slice (`world-map.ts`), learning paths progress (`learning-paths.ts`), typed URL state serialization (`url-state.ts`), and guarded `localStorage` helpers (`storage.ts`).
 - `src/svg/` owns the text-and-SVG visual system: color-blind-safe domain palettes and 5 shape markers (`domain-markers.tsx`), 25 minimalist Arabic calligraphic Prophet medallions (`prophets/index.tsx`), deterministic geometric emblem generation (`emblem-generator.ts`), projected SVG world coastline rings (`world-landmass.ts`), and standalone SVG study card export (`study-card-svg.ts`).
-- `src/components/` owns React presentation components (`TopBar.tsx`, `TimelineView.tsx`, `MobileTimeline.tsx`, `LineageView.tsx`, `WorldMapView.tsx`, `GridView.tsx`, `LearningPathsDock.tsx`, `BiographyDrawer.tsx`).
+- `src/components/` owns React presentation components (`TopBar.tsx`, `TimelineView.tsx`, `Chronology.tsx`, `AtlasArt.tsx`, `LineageView.tsx`, `WorldMapView.tsx`, `GridView.tsx`, `LearningPathsDock.tsx`, `BiographyDrawer.tsx`).
 - `src/styles/` owns Tailwind v4 theme configuration, dark/parchment CSS custom properties, cartographic textures, and `@media print` CSS.
 - `tests/` owns automated unit and negative/positive linter tests across all engines and data rules.
 - `.github/ISSUE_TEMPLATE/` owns community contribution forms (`source-dispute.yml`, `submit-biography.yml`).
@@ -32,7 +32,7 @@
 5. `scripts/build.ts` bundles `src/index.html` with `Bun.build` (`target: "browser"`, `minify: true`, `publicPath: "/"`) and `bun-plugin-tailwind` (falling back to `@tailwindcss/cli` if Tailwind utilities are not compiled).
 6. `scripts/build.ts` emits a hashed SVG favicon, `dist/_redirects`, and `dist/_headers`.
 7. In the browser, `src/App.tsx` fetches `/data/manifest.json`, then `/data/index.<hash>.json`, and lazy-loads `/data/figures/<slug>.<hash>.json` on demand when a figure drawer opens.
-8. View (`timeline`, `lineage`, `map`, `grid`), zoom, focal year, `focus` slug, active learning `path`, lane grouping, filters, search query, `verifiedOnly`, `dualDate`, and open `figure` slug synchronize with `URLSearchParams` through the History API.
+8. View (`timeline`, `lineage`, `map`, `grid`), timeline comparison mode (`compare=1` or a valid year, zoom or group), zoom, focal year, `focus` slug, active learning `path`, lane grouping, filters, search query, `verifiedOnly`, `dualDate`, and open `figure` slug synchronize with `URLSearchParams` through the History API.
 
 ## Storage and persistence
 

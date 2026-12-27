@@ -38,7 +38,7 @@ src/
   styles/app.css          # Tailwind v4 tokens, Dark Slate & Warm Parchment themes, @media print CSS.
   engine/                 # Pure timeline math, search, contemporaries, lineage graph, world map, learning paths, URL state, storage.
   svg/                    # 5 domain shape markers, 25 Prophet medallions, emblems, SVG world landmasses, SVG card export.
-  components/             # TopBar, TimelineView, MobileTimeline, LineageView, WorldMapView, GridView, LearningPathsDock, BiographyDrawer.
+  components/             # TopBar, TimelineView, Chronology, AtlasArt, LineageView, WorldMapView, GridView, LearningPathsDock, BiographyDrawer.
 tests/
   lint-data.test.ts
   timeline-math.test.ts
@@ -68,7 +68,7 @@ bun install             # Install dependencies
 bun run dev             # Start Bun.serve dev server on http://localhost:3000
 bun run lint:data       # Run data citation, chronology, blocklist, path, and protection linter
 bun run typecheck       # Run tsc --noEmit (strict mode)
-bun test                # Run all automated test suites (31 tests across 7 files)
+bun test                # Run all automated test suites (34 tests across 8 files)
 bun run build           # Lint -> test -> split hashed JSON -> bundle -> _headers/_redirects
 ```
 

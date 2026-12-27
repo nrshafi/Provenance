@@ -7,7 +7,7 @@ Provenance is a static, text-and-SVG historical atlas hosted on Cloudflare Pages
 ## Project type and target platforms
 
 - Type. Static single-page web application (no backend, no Cloudflare Workers, no accounts).
-- Target platforms. Modern desktop and mobile browsers (`>= 768px` horizontal timeline, `< 768px` vertical era list), built on Bun `1.5.0`.
+- Target platforms. Modern desktop and mobile browsers (shared chronology, horizontal chart at `>= 768px` and year slider below that in Compare), built on Bun `1.5.0`.
 - Distribution. Public static site on Cloudflare Pages (`shafi.origin@gmail.com` account).
 
 ## Goals
@@ -19,9 +19,9 @@ Provenance is a static, text-and-SVG historical atlas hosted on Cloudflare Pages
 
 ## Core user flow
 
-1. Reader opens the deployed Cloudflare Pages URL and sees either the horizontal virtualized timeline (`>= 768px`) or the vertical era stream (`< 768px`).
-2. Reader pans across eras, moves or pins the meridian year cursor (desktop) or taps era jump pills (mobile), and filters by domain, region, era, verification status, bookmarks, or fuzzy English/Arabic search.
-3. Reader switches across `Timeline`, `Lineage`, `Map`, and `Grid` views, toggles `CE / AH` dual dates, switches lane grouping (`domain`, `region`, `civilization`), opens the collapsible `Paths` dock, or switches between `Dark Slate` and `Warm Parchment` themes.
+1. Reader opens the deployed Cloudflare Pages URL and starts in Browse, a continuous timeline organized into six eras.
+2. Reader jumps between eras or selects Compare to pan the horizontal chart and pin the meridian (desktop) or scrub through years (mobile), and filters by domain, region, era, verification status, bookmarks, or fuzzy English/Arabic search.
+3. Reader switches across `Timeline`, `Lineage`, `Map`, and `Grid` views, toggles `CE / AH` dual dates, switches lane grouping (`domain`, `region`, `civilization`), opens the collapsible `Paths` dock, or switches between `Midnight` and `Warm Parchment` themes.
 4. Reader selects a figure to open the slide-over biography drawer (desktop) or bottom sheet (mobile), which lazy-loads the figure's hashed JSON payload and displays either the 4-part primary-cited brief or the archival stub notice.
 5. Reader jumps to contemporaries, linked figures, `Trace lineage`, `Locate on map`, or `Guided paths`, exports a standalone SVG study card, prints an archival sheet, copies a deep link, or opens a pre-filled GitHub Issue to report a source dispute or submit a primary-cited biography.
 
@@ -62,7 +62,7 @@ Provenance is a static, text-and-SVG historical atlas hosted on Cloudflare Pages
 - Curated primary-verified dataset covering all 25 Quranic Prophets, 8 key Sahabah, and 58 figures across the remaining four domains, plus 21 metadata-only `seeded_pending` stubs (88 dated records geocoded for World Map).
 - 5 primary-verified Guided Learning Paths validated in `data/learning-paths.json`.
 - Repeatable Wikidata metadata importer (`scripts/ingest-wikidata.ts`) restricted strictly to `data/stubs/`.
-- Desktop horizontal timeline, mobile vertical timeline, Lineage Graph, pure-SVG World Map, filterable Grid view, Guided Learning Paths dock, biography drawer/bottom sheet, SVG study card export, and Cloudflare Pages deployment.
+- Shared era browser, desktop comparison chart, mobile year comparison, Lineage Graph, pure-SVG World Map, filterable Grid view, Guided Learning Paths dock, biography drawer/bottom sheet, SVG study card export, and Cloudflare Pages deployment.
 
 ### Out of scope
 

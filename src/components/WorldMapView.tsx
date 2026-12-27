@@ -77,7 +77,7 @@ export function WorldMapView({
   const allEdges = useMemo(() => buildDirectedEdges(allFigures), [allFigures]);
 
   const arcs = useMemo(() => {
-    if (!showArcs && !focusSlug) return [];
+    if (!showArcs) return [];
     return buildMapInfluenceArcs(mapFigures, allEdges, focusSlug, MAP_WIDTH, MAP_HEIGHT, 34);
   }, [showArcs, focusSlug, mapFigures, allEdges]);
 
@@ -142,7 +142,7 @@ export function WorldMapView({
   const markerScale = Math.max(0.28, 1 / Math.pow(zoomScale, 0.72));
 
   return (
-    <main className="flex w-full flex-col overflow-x-hidden lg:h-[calc(100dvh-100px)] lg:min-h-[520px] lg:overflow-hidden">
+    <main className="workspace flex w-full flex-col overflow-x-hidden lg:h-[calc(100dvh-var(--bar)-var(--controls))] lg:min-h-[520px] lg:overflow-hidden">
       {/* Sub-toolbar */}
       <div
         className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-2 md:px-4"
@@ -450,12 +450,12 @@ export function WorldMapView({
           <div className="flex items-center justify-between border-b px-3.5 py-2.5" style={{ borderColor: "var(--border-subtle)" }}>
             <div className="min-w-0">
               <h1 className="font-display truncate text-base font-semibold" style={{ color: "var(--text-primary)" }}>
-                {activeCluster ? activeCluster.label : "Geographic Hubs"}
+                {activeCluster ? activeCluster.label : "Geographic hubs"}
               </h1>
               <p className="font-mono-tabular text-[10px]" style={{ color: "var(--text-muted)" }}>
                 {activeCluster
                   ? `${activeCluster.figures.length} figure${activeCluster.figures.length === 1 ? "" : "s"} · ${activeCluster.lat.toFixed(1)}°, ${activeCluster.lng.toFixed(1)}°`
-                  : "Select any pin or hub to inspect figures"}
+                  : "Choose a location to explore its figures"}
               </p>
             </div>
             {(activeCluster || focusSlug) && (
@@ -473,8 +473,8 @@ export function WorldMapView({
             )}
           </div>
 
-          <div className="flex-1 overflow-y-auto p-3">
-            {mapFigures.length === 0 ? (
+          <div key={activeCluster?.id ?? "hubs"} className="roster flex-1 overflow-y-auto p-3">
+            {plottedCount === 0 ? (
               <div className="py-8 text-center">
                 <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
                   No geocoded figures match the active filters or year slice.

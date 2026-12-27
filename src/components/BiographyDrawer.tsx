@@ -6,7 +6,7 @@ import type { ThemeMode } from "../engine/storage.ts";
 import { formatFigureLifespan } from "../engine/timeline-math.ts";
 import { DOMAIN_META, DomainMarker } from "../svg/domain-markers.tsx";
 import { FigureEmblem } from "../svg/emblem-generator.ts";
-import { ProphetMedallion } from "../svg/prophets/index.tsx";
+import { Icon, Seal } from "./AtlasArt.tsx";
 import { downloadStudyCardSvg } from "../svg/study-card-svg.ts";
 
 const GITHUB_REPO = "https://github.com/nrshafi/Provenance";
@@ -138,7 +138,7 @@ export function BiographyDrawer({
       }}
     >
       <aside
-        className="print-drawer-panel animate-sheet-in md:animate-drawer-in z-[60] flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-2xl border-t md:h-full md:max-h-none md:max-w-[540px] md:rounded-none md:border-l md:border-t-0"
+        className="print-drawer-panel animate-sheet-in md:animate-drawer-in z-[60] flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-2xl border-t md:h-full md:max-h-none md:max-w-[630px] md:rounded-none md:border-l md:border-t-0"
         style={{
           backgroundColor: "var(--bg-canvas)",
           borderColor: "var(--border-strong)",
@@ -151,7 +151,7 @@ export function BiographyDrawer({
 
         {/* Drawer Header */}
         <div
-          className="shrink-0 border-b px-4 py-3.5 md:px-6 md:py-4"
+          className="reader-head shrink-0 border-b px-4 py-3.5 md:px-6 md:py-4"
           style={{
             backgroundColor: "var(--bg-surface)",
             borderColor: "var(--border-subtle)",
@@ -161,7 +161,7 @@ export function BiographyDrawer({
             <div className="flex min-w-0 items-start gap-3">
               {display &&
                 (display.medallionId ? (
-                  <ProphetMedallion medallionId={display.medallionId} size={62} />
+                  <Seal id={display.medallionId} />
                 ) : (
                   <FigureEmblem
                     slug={display.slug}
@@ -216,14 +216,15 @@ export function BiographyDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close biography drawer"
-              className="no-print flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded border text-sm"
+              autoFocus
+              className="close no-print flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded border text-sm"
               style={{
                 backgroundColor: "var(--bg-canvas)",
                 borderColor: "var(--border-subtle)",
                 color: "var(--text-secondary)",
               }}
             >
-              ✕
+              <Icon name="close"/>
             </button>
           </div>
 
@@ -261,7 +262,7 @@ export function BiographyDrawer({
                 color: isBookmarked ? "var(--accent-primary)" : "var(--text-secondary)",
               }}
             >
-              {isBookmarked ? "★ Saved" : "☆ Save"}
+              <Icon name="save" filled={isBookmarked} size={15}/>{isBookmarked ? "Saved" : "Save"}
             </button>
             <button
               type="button"
@@ -367,7 +368,7 @@ export function BiographyDrawer({
         </div>
 
         {/* Scrollable body */}
-        <div className="flex-1 space-y-5 overflow-y-auto px-4 py-4 md:px-6 md:py-5">
+        <div className="reader-body space-y-5">
           {error && (
             <div
               className="rounded border p-4 text-xs"
@@ -397,20 +398,8 @@ export function BiographyDrawer({
                 { label: "Why they are still known", text: record.brief.whyStillKnown },
                 { label: "How they shaped later life", text: record.brief.shapedLaterLife },
               ].map((block) => (
-                <div
-                  key={block.label}
-                  className="rounded-md border p-3.5"
-                  style={{
-                    backgroundColor: "var(--bg-surface)",
-                    borderColor: "var(--border-subtle)",
-                    borderLeftWidth: "3px",
-                    borderLeftColor: domainMeta?.cssVar ?? "var(--accent-primary)",
-                  }}
-                >
-                  <h3
-                    className="font-mono-tabular text-[10.5px] font-semibold uppercase tracking-wider"
-                    style={{ color: domainMeta?.cssVar ?? "var(--accent-primary)" }}
-                  >
+                <div key={block.label} className="brief">
+                  <h3>
                     {block.label}
                   </h3>
                   <p className="mt-1.5 text-[13.5px] leading-relaxed" style={{ color: "var(--text-primary)" }}>

@@ -4,10 +4,16 @@ Update this file after every meaningful implementation change with the current d
 
 ## Project status
 
-- Status: Complete (Phase 2 ready for Cloudflare Pages publish)
-- Last updated: 2026-12-26 04:59 +06:00
+- Status: Atlas redesign built; browser QA pending
+- Last updated: 2026-12-27 17:29 UTC
 
 ## Current phase
+
+- 2026-12-27 17:29 UTC: Midnight atlas redesign. Replaced the default timeline with a shared six-chapter browser, reactive era index, custom SVG horizon, direct bookmarks, and calligraphic seals. Added a persistent phone navigation bar, unified filtering and a shared directory card layout. Compare retains the desktop lifespan chart and provides mobile year slicing. Chart URLs remain supported. Updated graph focus, map roster, track presentation, biography typography and print isolation.
+- `bun run lint:data`, `bun run typecheck`, `bun test` (34 passing, 191 assertions), and `bun run build` passed on Bun 1.5.0. All 120 output files generated. Checked HTML asset paths, index and 112 payloads. New React static markup tests cover undated rendering, year boundaries and URL mode round trips. References: installed `@types/react-dom/server.d.ts` (`renderToStaticMarkup`), `bunx --help`, `bunx --ignore-scripts prettier@3.10.3 --help`.
+- Pending: verify the new build at desktop and phone sizes, including layout overflow, network and console, with `ego-browser`. The executable is not installed in this workspace. Earlier browser results below apply only to the previous interface. No publication performed.
+
+## Previous phase
 
 - Phase 1 deployed live to Cloudflare Pages; Phase 2 (sticky era heading fix, Lineage Graph, pure-SVG World Map, Guided Learning Paths dock, stub coordinates, tests, and browser QA) complete and pushed to `origin/main`.
 
@@ -35,7 +41,7 @@ Update this file after every meaningful implementation change with the current d
 
 ## In progress
 
-- None.
+- Desktop and mobile browser acceptance checks for the redesign.
 
 ## Next up
 

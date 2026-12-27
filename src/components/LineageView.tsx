@@ -1,5 +1,6 @@
 import {
   useMemo,
+  useEffect,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
@@ -91,6 +92,18 @@ export function LineageView({
     [layout.nodes]
   );
 
+  // Keep the subject in frame when following a chain or changing scale.
+  useEffect(() => {
+    const stage = scrollerRef.current;
+    const node = effectiveFocusSlug && nodeMap.get(effectiveFocusSlug);
+    if (!stage || !node || scope !== "ego") return;
+    stage.scrollTo({
+      left: (node.x + layout.nodeWidth / 2) * zoomScale - stage.clientWidth / 2,
+      top: (node.y + layout.nodeHeight / 2) * zoomScale - stage.clientHeight / 2,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }, [scope, effectiveFocusSlug, nodeMap, layout, zoomScale, mobileGraphOpen]);
+
   const tracedPath = useMemo(() => {
     if (!traceOpen || !traceFrom || !traceTo) return null;
     return findShortestLineagePath(traceFrom, traceTo, allEdges);
@@ -170,7 +183,7 @@ export function LineageView({
   };
 
   return (
-    <main className="flex w-full flex-col overflow-x-hidden md:h-[calc(100dvh-100px)] md:min-h-[520px] md:overflow-hidden">
+    <main className="workspace flex w-full flex-col overflow-x-hidden md:h-[calc(100dvh-var(--bar)-var(--controls))] md:min-h-[520px] md:overflow-hidden">
       {/* Sub-toolbar */}
       <div
         className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-2 md:px-4"
@@ -570,7 +583,7 @@ export function LineageView({
             }}
           >
             <div
-              className="relative origin-top-left select-none"
+              className="relative origin-top-left select-none transition-transform duration-300"
               style={{
                 width: `${layout.width}px`,
                 height: `${layout.height}px`,
