@@ -66,7 +66,10 @@ export function TopBar({
     };
   }, [open]);
   const change = (patch: Partial<UrlState>) => {
-    updateState(patch, "push");
+    updateState(
+      s.view === "lineage" && !patch.view && patch.dualDate === undefined ? { ...patch, focus: null } : patch,
+      "push",
+    );
     window.scrollTo(0, 0);
   };
   const reset = () => {
@@ -127,7 +130,10 @@ export function TopBar({
               placeholder="Search figures…"
               value={s.q}
               onChange={(e) => {
-                updateState({ q: e.target.value });
+                updateState({
+                  q: e.target.value,
+                  ...(s.view === "lineage" || s.view === "map" ? { focus: null } : {}),
+                });
                 window.scrollTo(0, 0);
               }}
             />

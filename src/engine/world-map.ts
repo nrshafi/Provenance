@@ -56,7 +56,7 @@ export function projectLatLng(
   lat: number,
   lng: number,
   width = MAP_WIDTH,
-  height = MAP_HEIGHT
+  height = MAP_HEIGHT,
 ): { x: number; y: number } {
   const clampedLng = Math.max(MIN_LNG, Math.min(MAX_LNG, lng));
   const clampedLat = Math.max(MIN_LAT, Math.min(MAX_LAT, lat));
@@ -65,11 +65,7 @@ export function projectLatLng(
   return { x, y };
 }
 
-function resolveClusterLabel(
-  lat: number,
-  lng: number,
-  figures: CompactFigureIndexEntry[]
-): string {
+function resolveClusterLabel(lat: number, lng: number, figures: CompactFigureIndexEntry[]): string {
   const count = figures.length;
   if (count === 1) {
     const slug = figures[0]?.slug;
@@ -87,8 +83,25 @@ function resolveClusterLabel(
     if (!first) return "Location";
     const parenMatches = [...first.region.matchAll(/\(([^)]+)\)/g)].map((m) => m[1]).filter(Boolean);
     if (parenMatches.length === 1 && parenMatches[0]) return parenMatches[0];
-    const parts = first.region.split("&").map((s) => s.trim()).filter(Boolean);
+    const parts = first.region
+      .split("&")
+      .map((s) => s.trim())
+      .filter(Boolean);
     return parts[parts.length - 1] ?? first.region;
+  }
+
+  // A zoomed-out pin can span many regions. Name the span, not a single city at its centroid.
+  const extent = (axis: "lat" | "lng") => {
+    const values = figures.map((f) => f.coordinates![axis]);
+    return Math.max(...values) - Math.min(...values);
+  };
+  if (extent("lng") > 13 || extent("lat") > 10) {
+    const axis = extent("lng") > extent("lat") ? "lng" : "lat";
+    const sorted = [...figures].sort((a, b) => a.coordinates![axis] - b.coordinates![axis]);
+    const ends = [sorted[0]!, sorted.at(-1)!].map((f) =>
+      resolveClusterLabel(f.coordinates!.lat, f.coordinates!.lng, [f]),
+    );
+    return [...new Set(ends)].join(" to ");
   }
 
   // Disambiguate multi-figure geographic clusters using centroid coordinates
@@ -119,7 +132,8 @@ export function clusterMapFigures(
   figures: CompactFigureIndexEntry[],
   zoomScale = 1,
   width = MAP_WIDTH,
-  height = MAP_HEIGHT
+  height = MAP_HEIGHT,
+  clusterRadius = 22 / Math.max(1, zoomScale),
 ): {
   clusters: MapCluster[];
   plottedCount: number;
@@ -127,7 +141,7 @@ export function clusterMapFigures(
 } {
   const geocoded = figures.filter((f) => f.coordinates !== undefined);
   const unplottedCount = figures.length - geocoded.length;
-  const threshold = 22 / Math.max(1, zoomScale);
+  const threshold = clusterRadius;
 
   const sorted = [...geocoded].sort((a, b) => a.slug.localeCompare(b.slug));
   const buckets: {
@@ -163,6 +177,29 @@ export function clusterMapFigures(
     }
   }
 
+  // Moving centroids can bring adjacent buckets back into collision on a small map.
+  for (let i = 0; i < buckets.length; i++) {
+    const a = buckets[i]!;
+    for (let j = i + 1; j < buckets.length; j++) {
+      const b = buckets[j]!;
+      if (
+        Math.hypot(
+          a.sumX / a.figures.length - b.sumX / b.figures.length,
+          a.sumY / a.figures.length - b.sumY / b.figures.length,
+        ) >= threshold
+      )
+        continue;
+      a.figures.push(...b.figures);
+      a.sumX += b.sumX;
+      a.sumY += b.sumY;
+      a.sumLat += b.sumLat;
+      a.sumLng += b.sumLng;
+      buckets.splice(j, 1);
+      i = -1;
+      break;
+    }
+  }
+
   const clusters: MapCluster[] = buckets.map((b) => {
     const count = b.figures.length;
     const domainCounts: Partial<Record<DomainId, number>> = {};
@@ -170,13 +207,17 @@ export function clusterMapFigures(
       domainCounts[fig.domain] = (domainCounts[fig.domain] ?? 0) + 1;
     }
     const primaryDomain = (Object.entries(domainCounts).sort(
-      (a, bEntry) => (bEntry[1] ?? 0) - (a[1] ?? 0) || a[0].localeCompare(bEntry[0])
+      (a, bEntry) => (bEntry[1] ?? 0) - (a[1] ?? 0) || a[0].localeCompare(bEntry[0]),
     )[0]?.[0] ?? "scientists_inventors") as DomainId;
 
     const lat = b.sumLat / count;
     const lng = b.sumLng / count;
     return {
-      id: b.figures.map((f) => f.slug).slice(0, 3).join("-") + (count > 3 ? `-${count}` : ""),
+      id:
+        b.figures
+          .map((f) => f.slug)
+          .slice(0, 3)
+          .join("-") + (count > 3 ? `-${count}` : ""),
       x: b.sumX / count,
       y: b.sumY / count,
       lat,
@@ -203,23 +244,34 @@ export function buildMapInfluenceArcs(
   focusSlug: string | null,
   width = MAP_WIDTH,
   height = MAP_HEIGHT,
-  maxGlobalArcs = 38
+  maxGlobalArcs = 38,
+  clusters: MapCluster[] = [],
 ): MapInfluenceArc[] {
   const bySlug = new Map<string, CompactFigureIndexEntry>();
   for (const fig of figures) {
     if (fig.coordinates) bySlug.set(fig.slug, fig);
   }
 
+  const markers = new Map<string, MapCluster>();
+  for (const cluster of clusters) for (const f of cluster.figures) markers.set(f.slug, cluster);
+  const drawn = new Set<string>();
   const arcs: MapInfluenceArc[] = [];
   for (const edge of edges) {
     if (focusSlug && edge.source !== focusSlug && edge.target !== focusSlug) continue;
     const src = bySlug.get(edge.source);
     const dst = bySlug.get(edge.target);
     if (!src?.coordinates || !dst?.coordinates) continue;
-    const p1 = projectLatLng(src.coordinates.lat, src.coordinates.lng, width, height);
-    const p2 = projectLatLng(dst.coordinates.lat, dst.coordinates.lng, width, height);
+    const p1 =
+      markers.get(src.slug) ?? projectLatLng(src.coordinates.lat, src.coordinates.lng, width, height);
+    const p2 =
+      markers.get(dst.slug) ?? projectLatLng(dst.coordinates.lat, dst.coordinates.lng, width, height);
     const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-    if (dist < 10) continue;
+    if (dist < (clusters.length ? 0.01 : 10)) continue;
+    if (clusters.length) {
+      const key = [`${p1.x},${p1.y}`, `${p2.x},${p2.y}`].sort().join(":");
+      if (drawn.has(key)) continue;
+      drawn.add(key);
+    }
 
     const midX = (p1.x + p2.x) / 2;
     const midY = (p1.y + p2.y) / 2;
@@ -246,7 +298,7 @@ export function buildMapInfluenceArcs(
 export function filterFiguresByMapYear(
   figures: CompactFigureIndexEntry[],
   year: number | null,
-  windowYears = 0
+  windowYears = 0,
 ): CompactFigureIndexEntry[] {
   if (year === null) return figures;
   if (year === 0) return [];

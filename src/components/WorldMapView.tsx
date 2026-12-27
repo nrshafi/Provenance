@@ -1,9 +1,4 @@
-import {
-  useMemo,
-  useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent,
-} from "react";
+import { useMemo, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import type { CompactFigureIndexEntry } from "../../scripts/schema.ts";
 import { buildDirectedEdges } from "../engine/lineage-graph.ts";
 import { formatDualYear, formatFigureLifespan } from "../engine/timeline-math.ts";
@@ -19,6 +14,7 @@ import {
   type MapCluster,
 } from "../engine/world-map.ts";
 import { DOMAIN_META, DomainMarker } from "../svg/domain-markers.tsx";
+import { Icon } from "./AtlasArt.tsx";
 import { WORLD_LANDMASSES } from "../svg/world-landmass.ts";
 
 interface WorldMapViewProps {
@@ -49,556 +45,448 @@ export function WorldMapView({
   onChangeFocus,
   onResetFilters,
 }: WorldMapViewProps) {
-  const svgRef = useRef<SVGSVGElement | null>(null);
-  const dragRef = useRef<{ startX: number; startY: number; vbX: number; vbY: number } | null>(null);
-
-  const [presetId, setPresetId] = useState<string>("global");
-  const [viewBox, setViewBox] = useState({ x: 0, y: 0, width: MAP_WIDTH, height: MAP_HEIGHT });
-  const [showArcs, setShowArcs] = useState<boolean>(true);
-  const [timeSliceEnabled, setTimeSliceEnabled] = useState<boolean>(false);
-  const [sliceYear, setSliceYear] = useState<number>(1000);
-  const [selectedClusterId, setSelectedClusterId] = useState<string | null>(null);
-
-  const zoomScale = Math.max(1, MAP_WIDTH / viewBox.width);
-
-  const mapFigures = useMemo(
-    () =>
-      timeSliceEnabled
-        ? filterFiguresByMapYear(figures, sliceYear, 35)
-        : figures,
-    [figures, timeSliceEnabled, sliceYear]
-  );
-
-  const { clusters, plottedCount, unplottedCount } = useMemo(
-    () => clusterMapFigures(mapFigures, zoomScale, MAP_WIDTH, MAP_HEIGHT),
-    [mapFigures, zoomScale]
-  );
-
-  const allEdges = useMemo(() => buildDirectedEdges(allFigures), [allFigures]);
-
-  const arcs = useMemo(() => {
-    if (!showArcs) return [];
-    return buildMapInfluenceArcs(mapFigures, allEdges, focusSlug, MAP_WIDTH, MAP_HEIGHT, 34);
-  }, [showArcs, focusSlug, mapFigures, allEdges]);
-
-  const activeCluster: MapCluster | undefined = useMemo(() => {
-    if (selectedClusterId) {
-      const exact = clusters.find((c) => c.id === selectedClusterId);
-      if (exact) return exact;
-    }
-    if (focusSlug) {
-      return clusters.find((c) => c.figures.some((f) => f.slug === focusSlug));
-    }
-    return undefined;
-  }, [selectedClusterId, focusSlug, clusters]);
-
-  const applyPreset = (id: string) => {
-    const preset = MAP_REGION_PRESETS.find((p) => p.id === id) ?? MAP_REGION_PRESETS[0]!;
-    setPresetId(preset.id);
-    setViewBox({ x: preset.x, y: preset.y, width: preset.width, height: preset.height });
-  };
-
-  const zoomMapBy = (factor: number) => {
-    setViewBox((prev) => {
-      const nextW = Math.max(110, Math.min(MAP_WIDTH, prev.width * factor));
-      const nextH = Math.max(55, Math.min(MAP_HEIGHT, (nextW * MAP_HEIGHT) / MAP_WIDTH));
-      const cx = prev.x + prev.width / 2;
-      const cy = prev.y + prev.height / 2;
-      const nextX = Math.max(0, Math.min(MAP_WIDTH - nextW, cx - nextW / 2));
-      const nextY = Math.max(0, Math.min(MAP_HEIGHT - nextH, cy - nextH / 2));
-      return { x: nextX, y: nextY, width: nextW, height: nextH };
-    });
-  };
-
-  const onMapPointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
-    if (e.button !== 0 || zoomScale <= 1.05) return;
-    if ((e.target as HTMLElement).closest("[data-map-marker='true']")) return;
-    dragRef.current = {
-      startX: e.clientX,
-      startY: e.clientY,
-      vbX: viewBox.x,
-      vbY: viewBox.y,
+  const svgRef = useRef<SVGSVGElement>(null);
+  const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
+  const [size, setSize] = useState({ w: 960, h: 500 });
+  const world = MAP_REGION_PRESETS[0]!;
+  const [view, setView] = useState(world);
+  const [routes, setRoutes] = useState(true);
+  const [year, setYear] = useState<number | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
+  const [group, setGroup] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  useLayoutEffect(() => {
+    const svg = svgRef.current!;
+    const measure = () => {
+      if (svg.clientWidth && svg.clientHeight) setSize({ w: svg.clientWidth, h: svg.clientHeight });
     };
-  };
-
-  const onMapPointerMove = (e: ReactPointerEvent<SVGSVGElement>) => {
-    const drag = dragRef.current;
-    const svg = svgRef.current;
-    if (!drag || !svg) return;
-    const rect = svg.getBoundingClientRect();
-    const dx = ((e.clientX - drag.startX) / Math.max(1, rect.width)) * viewBox.width;
-    const dy = ((e.clientY - drag.startY) / Math.max(1, rect.height)) * viewBox.height;
-    setViewBox((prev) => ({
-      ...prev,
-      x: Math.max(0, Math.min(MAP_WIDTH - prev.width, drag.vbX - dx)),
-      y: Math.max(0, Math.min(MAP_HEIGHT - prev.height, drag.vbY - dy)),
-    }));
-  };
-
-  const onMapPointerUp = () => {
-    dragRef.current = null;
-  };
-
-  const markerScale = Math.max(0.28, 1 / Math.pow(zoomScale, 0.72));
-
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
+  const scale = Math.min(size.w / view.width, size.h / view.height);
+  const left = view.x + (view.width - size.w / scale) / 2;
+  const top = view.y + (view.height - size.h / scale) / 2;
+  const mapFigures = useMemo(
+    () => (year === null ? figures : filterFiguresByMapYear(figures, year, 35)),
+    [figures, year],
+  );
+  const { clusters, plottedCount, unplottedCount } = useMemo(
+    () => clusterMapFigures(mapFigures, MAP_WIDTH / view.width, MAP_WIDTH, MAP_HEIGHT, 34 / scale),
+    [mapFigures, view.width, scale],
+  );
+  const active = clusters.find((c) => c.figures.some((f) => f.slug === (focusSlug ?? group)));
+  const focused = active ? focusSlug : null;
+  const edges = useMemo(() => buildDirectedEdges(allFigures), [allFigures]);
+  const arcs = useMemo(
+    () =>
+      routes ? buildMapInfluenceArcs(mapFigures, edges, focused, MAP_WIDTH, MAP_HEIGHT, 38, clusters) : [],
+    [routes, mapFigures, edges, focused, clusters],
+  );
+  const visible = clusters.filter(
+    (c) => c.x >= left && c.x <= left + size.w / scale && c.y >= top && c.y <= top + size.h / scale,
+  );
+  const matches = visible.filter((c) =>
+    [c.label, ...c.figures.flatMap((f) => [f.name, f.region, f.arabicName])]
+      .join(" ")
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
+  );
+  const highlight = visible.find((c) => c.id === hover) ?? visible.find((c) => c.id === active?.id);
+  // Place captions only in free space; every other label remains available on hover or tap.
+  const captions: { x: number; y: number; half: number; label: string; id: string }[] = [];
+  if (size.w > 640)
+    for (const c of visible) {
+      if (c.label.length > 24) continue;
+      const x = (c.x - left) * scale,
+        half = c.label.length * 3.6 + 6;
+      for (const offset of [29, -29]) {
+        const y = (c.y - top) * scale + offset;
+        if (x < half || x > size.w - half || y < 16 || y > size.h - 45) continue;
+        if (
+          visible.some(
+            (other) =>
+              Math.abs((other.x - left) * scale - x) < half + 16 &&
+              Math.abs((other.y - top) * scale - y) < 25,
+          )
+        )
+          continue;
+        if (captions.some((other) => Math.abs(other.x - x) < other.half + half && Math.abs(other.y - y) < 20))
+          continue;
+        captions.push({ x, y, half, label: c.label, id: c.id });
+        break;
+      }
+    }
+  const clamp = (v: number, max: number) => (max <= 0 ? max / 2 : Math.min(max, Math.max(0, v)));
+  function center(x: number, y: number, width: number, height: number) {
+    setView({
+      id: "custom",
+      label: "Custom view",
+      width,
+      height,
+      x: clamp(x - width / 2, MAP_WIDTH - width),
+      y: clamp(y - height / 2, MAP_HEIGHT - height),
+    });
+  }
+  function zoom(factor: number) {
+    const next = Math.max(Math.min(size.w / MAP_WIDTH, size.h / MAP_HEIGHT), Math.min(14, scale * factor));
+    center(
+      highlight?.x ?? view.x + view.width / 2,
+      highlight?.y ?? view.y + view.height / 2,
+      size.w / next,
+      size.h / next,
+    );
+  }
+  function preset(id: string) {
+    setView(MAP_REGION_PRESETS.find((p) => p.id === id) ?? world);
+    setQuery("");
+    setGroup(null);
+    setHover(null);
+    onChangeFocus(null);
+  }
+  function choose(c: MapCluster) {
+    const hit =
+      query.trim() &&
+      c.figures.find((f) =>
+        [f.name, f.arabicName, f.region].join(" ").toLowerCase().includes(query.trim().toLowerCase()),
+      );
+    setGroup(c.figures[0]!.slug);
+    onChangeFocus(hit ? hit.slug : c.figures.length === 1 ? c.figures[0]!.slug : null);
+    if (window.matchMedia("(max-width:1023px)").matches) svgRef.current?.scrollIntoView({ block: "center" });
+    setHover(null);
+  }
+  function pan(e: ReactPointerEvent<SVGSVGElement>) {
+    if (!drag.current) return;
+    const { left, top, x, y } = drag.current;
+    center(left + (x - e.clientX) / scale, top + (y - e.clientY) / scale, size.w / scale, size.h / scale);
+  }
+  const zoomed = scale > Math.min(size.w / MAP_WIDTH, size.h / MAP_HEIGHT) + 0.001;
   return (
-    <main className="workspace flex w-full flex-col overflow-x-hidden lg:h-[calc(100dvh-var(--bar)-var(--controls))] lg:min-h-[520px] lg:overflow-hidden">
-      {/* Sub-toolbar */}
-      <div
-        className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3 py-2 md:px-4"
-        style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}
-      >
-        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto" role="group" aria-label="Map region presets">
-          {MAP_REGION_PRESETS.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => applyPreset(preset.id)}
-              aria-pressed={presetId === preset.id}
-              className="min-h-[32px] shrink-0 rounded border px-2.5 text-[11px] font-medium md:min-h-[26px]"
-              style={{
-                backgroundColor: presetId === preset.id ? "var(--accent-soft)" : "var(--bg-surface)",
-                borderColor: presetId === preset.id ? "var(--accent-primary)" : "var(--border-subtle)",
-                color: presetId === preset.id ? "var(--accent-primary)" : "var(--text-secondary)",
-              }}
-            >
-              {preset.label}
-            </button>
+    <main className="atlas-map">
+      <div className="explorer-bar">
+        <h1>World map</h1>
+        <select value={view.id} aria-label="Map region" onChange={(e) => preset(e.target.value)}>
+          {view.id === "custom" && (
+            <option disabled value="custom">
+              Custom view
+            </option>
+          )}
+          {MAP_REGION_PRESETS.map((p) => (
+            <option value={p.id} key={p.id}>
+              {p.label}
+            </option>
           ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowArcs((v) => !v)}
-            aria-pressed={showArcs}
-            className="min-h-[32px] rounded border px-2.5 text-[11px] font-medium md:min-h-[26px]"
-            style={{
-              backgroundColor: showArcs ? "var(--accent-soft)" : "var(--bg-surface)",
-              borderColor: showArcs ? "var(--accent-primary)" : "var(--border-subtle)",
-              color: showArcs ? "var(--accent-primary)" : "var(--text-secondary)",
-            }}
-          >
+        </select>
+        <div className="switches">
+          <button aria-pressed={routes} onClick={() => setRoutes(!routes)}>
+            <Icon name="lineage" />
             Influence routes
           </button>
-
-          <button
-            type="button"
-            onClick={() => setTimeSliceEnabled((v) => !v)}
-            aria-pressed={timeSliceEnabled}
-            className="min-h-[32px] rounded border px-2.5 text-[11px] font-medium md:min-h-[26px]"
-            style={{
-              backgroundColor: timeSliceEnabled ? "var(--accent-soft)" : "var(--bg-surface)",
-              borderColor: timeSliceEnabled ? "var(--cursor-meridian)" : "var(--border-subtle)",
-              color: timeSliceEnabled ? "var(--cursor-meridian)" : "var(--text-secondary)",
-            }}
-          >
-            Time slice
+          <button aria-pressed={year !== null} onClick={() => setYear(year === null ? 1000 : null)}>
+            <Icon name="timeline" />
+            By year
           </button>
-
-          <div
-            className="flex items-center rounded border"
-            style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
-            role="group"
-            aria-label="Map zoom"
-          >
-            <button
-              type="button"
-              onClick={() => zoomMapBy(1.35)}
-              aria-label="Zoom out map"
-              className="min-h-[32px] px-2.5 text-xs md:min-h-[26px]"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              -
-            </button>
-            <button
-              type="button"
-              onClick={() => applyPreset("global")}
-              className="font-mono-tabular min-h-[32px] border-x px-2 text-[10.5px] md:min-h-[26px]"
-              style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
-            >
-              Reset
-            </button>
-            <button
-              type="button"
-              onClick={() => zoomMapBy(0.74)}
-              aria-label="Zoom in map"
-              className="min-h-[32px] px-2.5 text-xs md:min-h-[26px]"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              +
-            </button>
-          </div>
         </div>
       </div>
-
-      {/* Optional time-slice bar */}
-      {timeSliceEnabled && (
-        <div
-          className="flex shrink-0 flex-wrap items-center gap-3 border-b px-3 py-2 md:px-4"
-          style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
-        >
-          <label htmlFor="map-year-slider" className="font-mono-tabular text-[11px] font-semibold" style={{ color: "var(--cursor-meridian)" }}>
-            {formatDualYear(sliceYear, dualDate)} (±35y)
-          </label>
+      {year !== null && (
+        <label className="year-strip">
+          {formatDualYear(year, dualDate)}{" "}
           <input
-            id="map-year-slider"
-            name="sliceYear"
             type="range"
+            aria-label="Map year"
             min={-650}
             max={2020}
             step={5}
-            value={sliceYear}
-            onChange={(e) => setSliceYear(mapSliderValueToYear(Number(e.target.value)))}
-            className="min-w-[180px] flex-1 accent-[var(--cursor-meridian)]"
+            value={year}
+            onChange={(e) => setYear(mapSliderValueToYear(Number(e.target.value)))}
           />
-          <span className="font-mono-tabular text-[10.5px]" style={{ color: "var(--text-muted)" }}>
-            {plottedCount} active
-          </span>
-        </div>
+          Within 35 years
+        </label>
       )}
-
-      {/* Map canvas + accessible Location Roster */}
-      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        <div
-          className="relative flex min-h-[260px] flex-1 flex-col justify-between overflow-hidden lg:min-h-0"
-          style={{ backgroundColor: "var(--bg-canvas)" }}
-        >
+      <div className="map-layout">
+        <div className="map-sheet">
           <svg
             ref={svgRef}
-            viewBox={`${viewBox.x} ${viewBox.y} ${viewBox.width} ${viewBox.height}`}
-            preserveAspectRatio="xMidYMid meet"
-            role="img"
-            aria-label={`Historical world map showing ${plottedCount} geocoded figures`}
-            onPointerDown={onMapPointerDown}
-            onPointerMove={onMapPointerMove}
-            onPointerUp={onMapPointerUp}
-            onPointerLeave={onMapPointerUp}
-            className={`h-full w-full flex-1 select-none ${zoomScale > 1.05 ? "cursor-grab active:cursor-grabbing" : ""}`}
+            className="globe"
+            role="group"
+            aria-label="World locations"
+            viewBox={`${left} ${top} ${size.w / scale} ${size.h / scale}`}
+            style={{ touchAction: zoomed ? "none" : "pan-y", cursor: zoomed ? "grab" : "default" }}
+            onPointerDown={(e) => {
+              if (!zoomed || e.button !== 0 || (e.target as Element).closest("[data-marker]")) return;
+              drag.current = {
+                x: e.clientX,
+                y: e.clientY,
+                left: view.x + view.width / 2,
+                top: view.y + view.height / 2,
+              };
+            }}
+            onPointerMove={pan}
+            onPointerUp={() => (drag.current = null)}
+            onPointerLeave={() => (drag.current = null)}
+            onPointerCancel={() => (drag.current = null)}
           >
-            {/* Ocean backdrop */}
-            <rect x={0} y={0} width={MAP_WIDTH} height={MAP_HEIGHT} fill="var(--bg-canvas)" />
-
-            {/* Subtle astrolabe graticule */}
-            <g aria-hidden="true">
-              {GRATICULE_LNGS.map((lng) => {
-                const { x } = projectLatLng(0, lng);
-                return (
-                  <line
-                    key={`lng-${lng}`}
-                    x1={x}
-                    y1={0}
-                    x2={x}
-                    y2={MAP_HEIGHT}
-                    stroke={lng === 0 ? "var(--border-strong)" : "var(--grid-line)"}
-                    strokeWidth={lng === 0 ? 0.9 * markerScale : 0.7 * markerScale}
-                    strokeDasharray={lng === 0 ? "4 4" : undefined}
-                  />
-                );
+            <g
+              stroke="var(--border-strong)"
+              strokeWidth={0.65 / scale}
+              opacity=".45"
+              strokeDasharray={`${3 / scale} ${5 / scale}`}
+            >
+              {GRATICULE_LNGS.map((l) => {
+                const { x } = projectLatLng(0, l);
+                return <line key={l} x1={x} x2={x} y1={-500} y2={1000} />;
               })}
-              {GRATICULE_LATS.map((lat) => {
-                const { y } = projectLatLng(lat, 0);
-                return (
-                  <line
-                    key={`lat-${lat}`}
-                    x1={0}
-                    y1={y}
-                    x2={MAP_WIDTH}
-                    y2={y}
-                    stroke={lat === 0 ? "var(--border-strong)" : "var(--grid-line)"}
-                    strokeWidth={lat === 0 ? 1 * markerScale : 0.7 * markerScale}
-                    strokeDasharray={lat === 0 ? "5 5" : undefined}
-                  />
-                );
+              {GRATICULE_LATS.map((l) => {
+                const { y } = projectLatLng(l, 0);
+                return <line key={l} x1={-500} x2={1700} y1={y} y2={y} />;
               })}
             </g>
-
-            {/* Pure SVG vector landmasses */}
-            <g aria-hidden="true">
-              {WORLD_LANDMASSES.map((land) => (
-                <path
-                  key={land.id}
-                  d={land.d}
-                  fill="var(--bg-surface)"
-                  stroke="var(--border-strong)"
-                  strokeWidth={0.85 * markerScale}
-                  strokeLinejoin="round"
-                />
+            <g className="terrain" strokeWidth={1 / scale} strokeLinejoin="round">
+              {WORLD_LANDMASSES.map((l) => (
+                <path key={l.id} d={l.d} />
               ))}
             </g>
-
-            {/* Astrolabe compass rose */}
-            <g aria-hidden="true" transform="translate(86, 470)" opacity="0.65">
-              <circle cx={0} cy={0} r={24} fill="none" stroke="var(--border-strong)" strokeWidth="0.9" />
-              <circle cx={0} cy={0} r={18} fill="none" stroke="var(--border-subtle)" strokeWidth="0.7" />
-              <path d="M 0 -22 L 4 0 L 0 22 L -4 0 Z" fill="var(--accent-primary)" fillOpacity="0.45" />
-              <path d="M -22 0 L 0 -4 L 22 0 L 0 4 Z" fill="var(--text-muted)" fillOpacity="0.4" />
-              <text x={0} y={-27} textAnchor="middle" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">N</text>
-            </g>
-
-            {/* Arched influence routes */}
-            {arcs.length > 0 && (
-              <g aria-hidden="true">
-                {arcs.map((arc) => {
-                  const isFocused =
-                    focusSlug !== null &&
-                    (arc.sourceSlug === focusSlug || arc.targetSlug === focusSlug);
-                  return (
-                    <path
-                      key={arc.id}
-                      d={arc.d}
-                      fill="none"
-                      stroke={isFocused ? "var(--accent-primary)" : "var(--border-strong)"}
-                      strokeWidth={(isFocused ? 1.8 : 0.85) * markerScale}
-                      strokeOpacity={isFocused ? 0.9 : 0.4}
-                      strokeDasharray={isFocused ? undefined : `${3 * markerScale} ${3 * markerScale}`}
-                    />
-                  );
-                })}
+            {size.w > 600 && !zoomed && (
+              <g className="oceans" textAnchor="middle" fontSize={12 / scale}>
+                <text x="424" y="315">
+                  Atlantic
+                </text>
+                <text x="844" y="432">
+                  Indian Ocean
+                </text>
+                <text x="127" y="356">
+                  Pacific
+                </text>
               </g>
             )}
-
-            {/* City / figure cluster markers */}
-            <g>
-              {clusters.map((cluster) => {
-                const isActive = activeCluster?.id === cluster.id;
-                const count = cluster.figures.length;
-                const domainMeta = DOMAIN_META[cluster.primaryDomain];
-                const radius = (count > 1 ? Math.min(18, 9 + Math.log2(count) * 3.1) : 6.5) * markerScale;
-
-                return (
-                  <g
-                    key={cluster.id}
-                    data-map-marker="true"
-                    transform={`translate(${cluster.x.toFixed(1)}, ${cluster.y.toFixed(1)})`}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`${cluster.label}: ${count} figure${count === 1 ? "" : "s"}`}
-                    className="cursor-pointer focus:outline-none"
-                    onClick={() => {
-                      setSelectedClusterId(cluster.id);
-                      if (count === 1 && cluster.figures[0]) {
-                        onChangeFocus(cluster.figures[0].slug);
-                      } else {
-                        onChangeFocus(null);
-                      }
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setSelectedClusterId(cluster.id);
-                      }
-                    }}
-                  >
-                    <circle
-                      cx={0}
-                      cy={0}
-                      r={radius + 4 * markerScale}
-                      fill={domainMeta.cssVar}
-                      fillOpacity={isActive ? 0.28 : 0.08}
-                    />
-                    <circle
-                      cx={0}
-                      cy={0}
-                      r={radius}
-                      fill={isActive ? "var(--bg-elevated)" : "var(--bg-canvas)"}
-                      stroke={isActive ? "var(--accent-primary)" : domainMeta.cssVar}
-                      strokeWidth={(isActive ? 2.4 : 1.7) * markerScale}
-                    />
-                    {count > 1 ? (
-                      <text
-                        x={0}
-                        y={3.2 * markerScale}
-                        textAnchor="middle"
-                        fill="var(--text-primary)"
-                        fontSize={Math.max(8, 9.5) * markerScale}
-                        fontWeight="700"
-                        fontFamily="monospace"
-                      >
-                        {count}
-                      </text>
-                    ) : (
-                      <circle cx={0} cy={0} r={2.8 * markerScale} fill={domainMeta.cssVar} />
-                    )}
-                  </g>
-                );
-              })}
+            <g
+              fill="none"
+              stroke="var(--accent-primary)"
+              strokeWidth={(focused ? 1.65 : 1) / scale}
+              opacity={focused ? 0.92 : 0.48}
+            >
+              {arcs.map((arc) => (
+                <path key={arc.id} d={arc.d} className="route-line" pathLength="1" />
+              ))}
             </g>
+            {visible.map((c) => {
+              const count = c.figures.length;
+              const hot = highlight === c;
+              const r = count > 1 ? Math.min(15, 10 + Math.log2(count) * 1.6) : 6;
+              return (
+                <g
+                  key={c.id}
+                  data-marker="true"
+                  role="button"
+                  aria-label={`${c.label}, ${count} figures`}
+                  aria-pressed={active === c}
+                  tabIndex={0}
+                  transform={`translate(${c.x} ${c.y}) scale(${1 / scale})`}
+                  style={{ color: hot ? "var(--accent-primary)" : DOMAIN_META[c.primaryDomain].cssVar }}
+                  onMouseEnter={() => setHover(c.id)}
+                  onMouseLeave={() => setHover(null)}
+                  onFocus={() => setHover(c.id)}
+                  onBlur={() => setHover(null)}
+                  onClick={() => choose(c)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      choose(c);
+                    }
+                  }}
+                >
+                  <circle r={Math.max(r + 3, 17)} fill="transparent" />
+                  <circle className="pin-halo" r={r + 4} fill="currentColor" opacity={hot ? 0.4 : 0.16} />
+                  <circle
+                    r={r}
+                    fill={count > 1 && !hot ? "var(--bg-canvas)" : "currentColor"}
+                    stroke={count > 1 ? "currentColor" : "var(--bg-canvas)"}
+                    strokeWidth="1.8"
+                  />
+                  {count > 1 && (
+                    <text
+                      y="4"
+                      fontSize="12"
+                      fontWeight="700"
+                      textAnchor="middle"
+                      fill={hot ? "var(--bg-canvas)" : "var(--text-primary)"}
+                    >
+                      {count}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
           </svg>
-
-          {/* Subtle status bar under map */}
-          <div
-            className="flex flex-wrap items-center justify-between gap-2 border-t px-3 py-1.5 text-[10.5px]"
-            style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
-          >
-            <span className="font-mono-tabular">
-              {plottedCount} plotted across {clusters.length} hub{clusters.length === 1 ? "" : "s"}
-              {focusSlug ? ` · Focused: ${allFigures.find((f) => f.slug === focusSlug)?.name ?? focusSlug}` : ""}
-            </span>
-            <span>
-              {unplottedCount > 0 && `${unplottedCount} undated Prophetic records (view in Timeline or Grid)`}
-            </span>
+          {captions.map(
+            (c) =>
+              highlight?.id !== c.id && (
+                <span className="map-caption" key={c.id} style={{ left: c.x, top: c.y }}>
+                  {c.label}
+                </span>
+              ),
+          )}
+          {highlight && (
+            <div
+              className="map-callout"
+              style={{
+                left: Math.max(97, Math.min(size.w - 97, (highlight.x - left) * scale)),
+                top: (highlight.y - top) * scale,
+                transform:
+                  (highlight.y - top) * scale < 65
+                    ? "translate(-50%,24px)"
+                    : "translate(-50%,calc(-100% - 24px))",
+              }}
+            >
+              {highlight.label}
+            </div>
+          )}
+          <div className="map-zoom">
+            <button aria-label="Zoom in" onClick={() => zoom(1.6)}>
+              +
+            </button>
+            <button aria-label="Zoom out" disabled={!zoomed} onClick={() => zoom(1 / 1.6)}>
+              −
+            </button>
+            <button aria-label="Reset world map" title="Reset world map" onClick={() => preset("global")}>
+              <Icon name="map" />
+            </button>
+          </div>
+          <div className="map-note">
+            {plottedCount} mapped{unplottedCount > 0 ? ` · ${unplottedCount} without locations` : ""}
           </div>
         </div>
-
-        {/* Accessible Location Roster sidebar */}
-        <aside
-          aria-label="Location roster"
-          className="flex w-full shrink-0 flex-col border-t lg:w-[340px] lg:border-l lg:border-t-0"
-          style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
-        >
-          <div className="flex items-center justify-between border-b px-3.5 py-2.5" style={{ borderColor: "var(--border-subtle)" }}>
-            <div className="min-w-0">
-              <h1 className="font-display truncate text-base font-semibold" style={{ color: "var(--text-primary)" }}>
-                {activeCluster ? activeCluster.label : "Geographic hubs"}
-              </h1>
-              <p className="font-mono-tabular text-[10px]" style={{ color: "var(--text-muted)" }}>
-                {activeCluster
-                  ? `${activeCluster.figures.length} figure${activeCluster.figures.length === 1 ? "" : "s"} · ${activeCluster.lat.toFixed(1)}°, ${activeCluster.lng.toFixed(1)}°`
-                  : "Choose a location to explore its figures"}
-              </p>
-            </div>
-            {(activeCluster || focusSlug) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedClusterId(null);
-                  onChangeFocus(null);
-                }}
-                className="shrink-0 rounded border px-2 py-1 text-[10.5px] font-medium"
-                style={{ borderColor: "var(--border-strong)", color: "var(--text-secondary)" }}
-              >
-                All hubs
-              </button>
-            )}
-          </div>
-
-          <div key={activeCluster?.id ?? "hubs"} className="roster flex-1 overflow-y-auto p-3">
-            {plottedCount === 0 ? (
-              <div className="py-8 text-center">
-                <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
-                  No geocoded figures match the active filters or year slice.
-                </p>
+        <aside className="places" aria-label="Location roster">
+          {active ? (
+            <>
+              <div className="place-head">
                 <button
-                  type="button"
                   onClick={() => {
-                    setTimeSliceEnabled(false);
-                    onResetFilters();
+                    onChangeFocus(null);
+                    setGroup(null);
+                    setHover(null);
                   }}
-                  className="mt-3 rounded border px-3 py-1.5 text-xs font-medium"
-                  style={{ borderColor: "var(--accent-primary)", color: "var(--accent-primary)" }}
                 >
-                  Reset filters
+                  ← All locations
                 </button>
+                <h2>{active.label}</h2>
+                <p>
+                  {active.figures.length} {active.figures.length === 1 ? "figure" : "figures"} ·{" "}
+                  {active.lat.toFixed(1)}°, {active.lng.toFixed(1)}°
+                </p>
+                {focused && routes && (
+                  <p>
+                    {arcs.length ? `${arcs.length} routes from or to` : "No visible routes for"}{" "}
+                    {active.figures.find((f) => f.slug === focused)?.name}
+                  </p>
+                )}
+                {active.figures.length > 1 && scale < 14 && (
+                  <button onClick={() => zoom(2)}>Zoom into this area</button>
+                )}
               </div>
-            ) : activeCluster ? (
-              <ul className="space-y-2">
-                {activeCluster.figures.map((fig) => {
-                  const meta = DOMAIN_META[fig.domain];
-                  const isStub = fig.verificationStatus === "seeded_pending";
-                  return (
-                    <li
-                      key={fig.slug}
-                      className="rounded-md border p-2.5"
-                      style={{
-                        backgroundColor: "var(--bg-canvas)",
-                        borderColor: focusSlug === fig.slug ? meta.cssVar : "var(--border-subtle)",
-                        borderStyle: isStub ? "dashed" : "solid",
-                      }}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-wide" style={{ color: meta.cssVar }}>
-                            <DomainMarker domain={fig.domain} size={10} />
-                            <span className="truncate">{meta.shortLabel}</span>
-                          </div>
-                          <div className="font-display mt-0.5 text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-                            {fig.name}
-                          </div>
-                          {fig.arabicName && (
-                            <div className="text-left">
-                              <span dir="rtl" lang="ar" className="font-arabic inline-block text-xs" style={{ color: "var(--text-secondary)" }}>
-                                {fig.arabicName}
-                              </span>
-                            </div>
+              <div className="place-list" key={active.id}>
+                {[...active.figures]
+                  .sort((a, b) => Number(b.slug === focused) - Number(a.slug === focused))
+                  .map((f) => (
+                    <article key={f.slug} className={focused === f.slug ? "current-place" : ""}>
+                      <button className="person-link" onClick={() => onSelectFigure(f.slug)}>
+                        <DomainMarker domain={f.domain} size={13} />
+                        <span>
+                          {f.name}
+                          {f.arabicName && (
+                            <span className="font-arabic" dir="rtl" lang="ar">
+                              {f.arabicName}
+                            </span>
                           )}
-                        </div>
-                        <span className="flex shrink-0 items-center gap-1 text-[10px]">
-                          {bookmarks.has(fig.slug) && <span style={{ color: "var(--accent-primary)" }}>★</span>}
-                          {readSlugs.has(fig.slug) && <span style={{ color: "var(--domain-scholars)" }}>✓</span>}
+                          <small>
+                            {f.region}
+                            <br />
+                            {formatFigureLifespan(f, dualDate)} {bookmarks.has(f.slug) && " · Saved"}
+                            {readSlugs.has(f.slug) && " · Read"}
+                          </small>
                         </span>
+                      </button>
+                      <div>
+                        <button onClick={() => onSelectFigure(f.slug)}>Biography</button>
+                        <button onClick={() => onTraceLineage(f.slug)}>Lineage</button>
+                        {active.figures.length > 1 && (
+                          <button
+                            aria-pressed={routes && focused === f.slug}
+                            onClick={() => {
+                              onChangeFocus(f.slug === focused && routes ? null : f.slug);
+                              setRoutes(true);
+                            }}
+                          >
+                            Routes
+                          </button>
+                        )}
                       </div>
-                      <div className="font-mono-tabular mt-1 text-[10.5px]" style={{ color: "var(--text-muted)" }}>
-                        {formatFigureLifespan(fig, dualDate)}
-                      </div>
-                      <div className="mt-2 flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => onSelectFigure(fig.slug)}
-                          className="min-h-[32px] flex-1 rounded border px-2 text-[11px] font-medium"
-                          style={{
-                            borderColor: "var(--accent-primary)",
-                            backgroundColor: "var(--accent-soft)",
-                            color: "var(--accent-primary)",
-                          }}
-                        >
-                          Read biography
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onTraceLineage(fig.slug)}
-                          className="min-h-[32px] rounded border px-2 text-[11px] font-medium"
-                          style={{
-                            borderColor: "var(--border-subtle)",
-                            color: "var(--text-secondary)",
-                          }}
-                        >
-                          Lineage
-                        </button>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <ul className="space-y-1.5">
-                {clusters.map((cluster) => (
-                  <li key={cluster.id}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedClusterId(cluster.id);
-                        if (cluster.figures.length === 1 && cluster.figures[0]) {
-                          onChangeFocus(cluster.figures[0].slug);
-                        }
-                      }}
-                      className="flex min-h-[42px] w-full items-center justify-between gap-2 rounded border px-3 py-1.5 text-left transition-colors hover:border-[var(--accent-primary)]"
-                      style={{ backgroundColor: "var(--bg-canvas)", borderColor: "var(--border-subtle)" }}
-                    >
-                      <div className="flex min-w-0 items-center gap-2">
-                        <DomainMarker domain={cluster.primaryDomain} size={11} />
-                        <div className="min-w-0">
-                          <div className="truncate text-xs font-semibold" style={{ color: "var(--text-primary)" }}>
-                            {cluster.label}
-                          </div>
-                          <div className="font-mono-tabular truncate text-[10px]" style={{ color: "var(--text-muted)" }}>
-                            {cluster.figures.slice(0, 2).map((f) => f.name).join(", ")}
-                            {cluster.figures.length > 2 ? ` +${cluster.figures.length - 2}` : ""}
-                          </div>
-                        </div>
-                      </div>
-                      <span
-                        className="font-mono-tabular shrink-0 rounded px-1.5 py-0.5 text-[10.5px] font-semibold"
-                        style={{ backgroundColor: "var(--bg-elevated)", color: "var(--accent-primary)" }}
-                      >
-                        {cluster.figures.length}
-                      </span>
-                    </button>
-                  </li>
+                    </article>
+                  ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="place-head">
+                <h2>
+                  Locations <small>{visible.length}</small>
+                </h2>
+                <label>
+                  <Icon name="search" size={16} />
+                  <input
+                    type="search"
+                    aria-label="Find a visible location"
+                    placeholder="Find a place or person"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                  />
+                </label>
+              </div>
+              <div className="place-list">
+                {matches.map((c) => (
+                  <button
+                    key={c.id}
+                    className="place-row"
+                    data-hot={highlight === c}
+                    onMouseEnter={() => setHover(c.id)}
+                    onMouseLeave={() => setHover(null)}
+                    onFocus={() => setHover(c.id)}
+                    onBlur={() => setHover(null)}
+                    onClick={() => choose(c)}
+                  >
+                    <DomainMarker domain={c.primaryDomain} size={13} />
+                    <span>
+                      {c.label}
+                      <small>
+                        {c.figures
+                          .slice(0, 2)
+                          .map((f) => f.name)
+                          .join(", ")}
+                        {c.figures.length > 2 ? ` +${c.figures.length - 2}` : ""}
+                      </small>
+                    </span>
+                    <b>{c.figures.length}</b>
+                  </button>
                 ))}
-              </ul>
-            )}
-          </div>
+                {!matches.length && (
+                  <div className="place-head">
+                    <p>No matching locations in view.</p>
+                    <button
+                      onClick={() => {
+                        setQuery("");
+                        preset("global");
+                        setYear(null);
+                        onResetFilters();
+                      }}
+                    >
+                      Clear filters and reset map
+                    </button>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
         </aside>
       </div>
     </main>

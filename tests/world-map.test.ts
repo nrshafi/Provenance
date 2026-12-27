@@ -12,10 +12,7 @@ import {
   stepHistoricalYear,
 } from "../src/engine/world-map.ts";
 
-function makeFig(
-  slug: string,
-  opts: Partial<CompactFigureIndexEntry>
-): CompactFigureIndexEntry {
+function makeFig(slug: string, opts: Partial<CompactFigureIndexEntry>): CompactFigureIndexEntry {
   return {
     slug,
     name: slug,
@@ -59,8 +56,17 @@ describe("world map engine", () => {
     const figs = [
       makeFig("a", { coordinates: { lat: 24.4672, lng: 39.6111 }, domain: "prophets_sahabah" }),
       makeFig("b", { coordinates: { lat: 21.4225, lng: 39.8262 }, domain: "prophets_sahabah" }),
-      makeFig("c", { coordinates: { lat: 33.3152, lng: 44.3661 }, domain: "scientists_inventors", region: "Iraq (Baghdad)" }),
-      makeFig("adam", { dateKind: "sequence_only", birthYear: null, deathYear: null, coordinates: undefined }),
+      makeFig("c", {
+        coordinates: { lat: 33.3152, lng: 44.3661 },
+        domain: "scientists_inventors",
+        region: "Iraq (Baghdad)",
+      }),
+      makeFig("adam", {
+        dateKind: "sequence_only",
+        birthYear: null,
+        deathYear: null,
+        coordinates: undefined,
+      }),
     ];
 
     const globalView = clusterMapFigures(figs, 1);
@@ -103,4 +109,25 @@ describe("world map engine", () => {
     expect(stepHistoricalYear(-1, 1)).toBe(1);
     expect(stepHistoricalYear(1, -1)).toBe(-1);
   });
+});
+
+test("grouped routes join displayed pin centers and never duplicate the same route", () => {
+  const points = [
+    makeFig("source", { coordinates: { lat: 30, lng: 30 }, influenced: ["east", "near"] }),
+    makeFig("near", { coordinates: { lat: 30, lng: 32 }, influenced: ["east"] }),
+    makeFig("east", { coordinates: { lat: 30, lng: 90 } }),
+  ];
+  const { clusters } = clusterMapFigures(points);
+  const arcs = buildMapInfluenceArcs(
+    points,
+    buildDirectedEdges(points),
+    null,
+    MAP_WIDTH,
+    MAP_HEIGHT,
+    38,
+    clusters,
+  );
+  expect(arcs).toHaveLength(1);
+  expect(arcs[0]!.d).toStartWith(`M ${clusters[0]!.x.toFixed(1)} ${clusters[0]!.y.toFixed(1)} `);
+  expect(arcs[0]!.d).toEndWith(`${clusters[1]!.x.toFixed(1)} ${clusters[1]!.y.toFixed(1)}`);
 });
