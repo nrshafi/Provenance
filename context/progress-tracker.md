@@ -5,7 +5,7 @@ Update this file after every meaningful implementation change with the current d
 ## Project status
 
 - Status: Atlas redesign built; browser QA pending
-- Last updated: 2026-12-27 18:36 UTC
+- Last updated: 2026-12-27 18:42 UTC
 
 ## Current phase
 
@@ -96,6 +96,8 @@ Update this file after every meaningful implementation change with the current d
 - CLI help verified: `bunx wrangler pages deploy --help`, `bunx wrangler pages project create --help`.
 
 ## Session notes
+
+- 2026-12-27 18:42 UTC — Default Influence network with named hubs, domain pins, animated direction and focused links. Explore retains local rosters. Journey uses cycle-safe downstream layers in `src/engine/map-network.ts`. Data lint, typecheck, 47 tests (693 assertions) and production build passed. Visual and interaction checks pending: ego-browser unavailable.
 
 - 2026-12-27 18:36 UTC — Added cursor-anchored map wheel zoom and named, directional Connections with pair fitting, shared-location handling and a count legend. Verified non-passive wheel event handling via https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event and TypeScript 5.9.3 lib.dom.d.ts. Data lint, typecheck, 45 tests (686 assertions) and build passed. Wheel and visual browser QA pending (ego-browser unavailable).
 

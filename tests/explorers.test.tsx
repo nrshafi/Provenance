@@ -1,4 +1,5 @@
-import { MapConnection, mappedPerson } from "../src/components/MapConnection.tsx";
+import { MapConnection } from "../src/components/MapConnection.tsx";
+import { mappedPerson, mapNetwork, journeyLayers } from "../src/engine/map-network.ts";
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { compileDataset } from "../scripts/compile-data.ts";
@@ -49,7 +50,7 @@ test("direct lineage separates sources from later influences and represents unli
 
 test("map focus opens the roster and an empty result offers recovery", () => {
   const html = renderToStaticMarkup(<WorldMapView {...shared} />);
-  expect(html).toContain("current-place");
+  expect(html).toContain("All figures");
   expect(html).toContain("Ibn Sina");
   const empty = renderToStaticMarkup(<WorldMapView {...shared} figures={[]} />);
   expect(empty).toContain("Clear filters and reset map");
@@ -74,4 +75,38 @@ test("a connection names the source and target and avoids arrows at a shared poi
       </svg>,
     ),
   ).not.toContain("<path");
+});
+
+test("influence is the default with named hubs, visible links and no count bubbles", () => {
+  const html = renderToStaticMarkup(<WorldMapView {...shared} focusSlug={null} />);
+  expect(html).toContain("Influence network");
+  expect(html).toContain("Baghdad");
+  expect(html).toContain("network-pulse");
+  expect(html).toContain("Journey");
+  expect(html).not.toContain("Numbers show");
+});
+
+test("journeys use directed links, excluding cycles, hidden nodes and unreachable figures", () => {
+  const mapped = figures.filter((f) => f.coordinates).slice(0, 4);
+  const [a, b, c, d] = mapped.map((f) => f.slug) as [string, string, string, string];
+  const edges = [
+    { source: a, target: b },
+    { source: b, target: c },
+    { source: c, target: a },
+    { source: d, target: b },
+  ];
+  const network = mapNetwork(mapped, edges);
+  expect(journeyLayers(a, network.links).map((layer) => layer.map((l) => l.target.figure.slug))).toEqual([
+    [b],
+    [c],
+  ]);
+  expect(
+    journeyLayers(
+      a,
+      mapNetwork(
+        mapped.filter((f) => f.slug !== b),
+        edges,
+      ).links,
+    ),
+  ).toEqual([]);
 });

@@ -69,7 +69,7 @@ bun install             # Install dependencies
 bun run dev             # Start Bun.serve dev server on http://localhost:3000
 bun run lint:data       # Run data citation, chronology, blocklist, path, and protection linter
 bun run typecheck       # Run tsc --noEmit (strict mode)
-bun test                # Run all automated test suites (45 tests across 9 files)
+bun test                # Run all automated test suites (47 tests across 9 files)
 bun run build           # Lint -> test -> split hashed JSON -> bundle -> _headers/_redirects
 ```
 
@@ -95,7 +95,7 @@ Omit `--fixture` to query the live Wikidata SPARQL endpoint.
 - **Prophetic sequence zone.** The first 24 Quranic Prophets (`adam` through `isa`) use `dateKind: "sequence_only"` with `birthYear: null` and `deathYear: null`, separated from the dated historical continuum (`650 BCE` to `2020 CE`) by a vertical boundary gate. Prophet Muhammad (peace be upon him) is dated `570-632 CE` (`53 BH-11 AH`) in the Early Islam era.
 - **Death-year anchoring.** Dated figures with unknown birth years (such as `fatima-al-fihri` and `euclid`) anchor their right bar edge strictly to `yearToX(deathYear)` with a dashed left tail and approximate contemporary overlap flags.
 - **Lineage.** Opens with direct influences and a back trail. The optional graph deduplicates directed edges across `influenced` and `influencedBy`, renders focused ego networks and full era-layered graphs with barycenter ordering, and runs cycle-safe BFS shortest-path tracing.
-- **World Map.** Projects locally bundled Natural Earth 1:110m `[lng, lat]` vector coastlines in `src/svg/world-landmass.ts` with zero external map tiles, clusters 88 geocoded dated records into searchable groups, supports cursor-centered scroll zoom and traces named influence pairs, and supports a year-window scrubber skipping year 0.
+- **World Map.** Projects locally bundled Natural Earth 1:110m `[lng, lat]` vector coastlines in `src/svg/world-landmass.ts` with zero external map tiles, clusters 88 geocoded dated records into searchable groups, offers Influence, Explore and Journey with cursor-centered zoom, and supports a year-window scrubber skipping year 0.
 - **Guided Learning Paths.** Stores 5 curated tracks in `data/learning-paths.json` restricted strictly to `primary_verified` records; progress derives from `provenance:read` with zero extra `localStorage` keys.
 - **HTML asset normalization.** `scripts/build.ts` renames Bun's hashed HTML entry back to `dist/index.html` and normalizes asset links to root-absolute `/...` paths so deep links like `/figure/ibn-sina` load cleanly on hard refresh via `dist/_redirects`.
 - **Cache headers.** `dist/_headers` marks `/index.html` and `/data/manifest.json` as `public, max-age=0, must-revalidate`, and marks hashed JS, CSS, SVG, woff2, `/data/index.*`, and `/data/figures/*` as `public, max-age=31536000, immutable`.

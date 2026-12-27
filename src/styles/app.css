@@ -1718,8 +1718,7 @@ kbd {
 .pin-halo {
   transition: opacity 0.2s;
 }
-.connection-summary,
-.connection-pin {
+.connection-summary {
   position: absolute;
   text-align: center;
   border: 1px solid var(--border-strong);
@@ -1745,15 +1744,52 @@ kbd {
   display: block;
   color: var(--text-secondary);
 }
-.connection-pin {
-  padding: 6px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  width: max-content;
-  max-width: 154px;
+@media (prefers-reduced-motion: no-preference) {
+  .network-pulse {
+    stroke: var(--text-primary);
+    stroke-linecap: round;
+    stroke-dasharray: .035 .965;
+    animation: follow-link 4.5s linear infinite;
+    pointer-events: none;
+  }
 }
-.connection-pin:hover {
-  border-color: var(--accent-primary);
+@media (prefers-reduced-motion: reduce) {
+  .network-pulse { display: none; }
+}
+.network-head select {
+  width: 100%;
+  padding: 10px;
+  margin: 12px 0;
+  border: var(--rule);
+  border-radius: 6px;
+  background: var(--bg-canvas);
+  font-size: 14px;
+}
+.network-head h2 { margin-bottom: 6px; }
+.network-actions, .journey-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 8px 0;
+}
+.network-head .network-actions button,
+.network-head .journey-step button { margin: 0; }
+.network-actions button:hover, .return-network:hover { text-decoration: underline; }
+.journey-step {
+  justify-content: space-between;
+  border-block: var(--rule);
+  padding: 6px 0;
+  font-size: 12px;
+}
+.journey-step button:disabled { opacity: .4; }
+.map-note b { color: var(--domain-scholars); }
+.map-note strong, .return-network { color: var(--accent-primary); }
+.return-network { margin-top: 14px; font-size: 13px; }
+.current-place > small { display: block; color: var(--text-muted); margin: 6px 0; }
+.place-row > svg:last-child { transform: rotate(-90deg); color: var(--text-muted); }
+@media (max-width: 520px) {
+  .atlas-map .switches button svg { display: none; }
+  .atlas-map .map-sheet { height: 390px; }
 }
 .connection-row {
   display: block;
@@ -1781,7 +1817,7 @@ kbd {
 }
 @media (max-width: 640px) {
   .connection-summary { top: 6px; padding: 6px 10px; font-size: 12px; }
-  .connection-pin { padding: 4px 6px; font-size: 11px; }
+
 }
 .map-callout {
   position: absolute;
