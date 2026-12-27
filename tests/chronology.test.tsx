@@ -89,8 +89,8 @@ test("tree connectors meet measured labels, including wrapped names and forks", 
     const forks = paths.filter((p) => p.source === "adam");
     expect(new Set(forks.map((p) => p.d.split(" ")[0])).size).toBe(2);
     expect(forks[0]!.d).toStartWith(`M${adam!.x - 7.5} ${adam!.y + 66} `);
-    expect(forks[0]!.d).toEndWith(`${idris!.x} ${idris!.y - 82}`);
-    expect(forks[1]!.d).toEndWith(`${nuh!.x} ${nuh!.y - 98}`);
+    expect(forks[0]!.d).toEndWith(`${idris!.x} ${idris!.y - 98} V${idris!.y - 82}`);
+    expect(forks[1]!.d).toEndWith(`${nuh!.x} ${nuh!.y - 114} V${nuh!.y - 98}`);
     expect(paths[2]!.d).toBe(`M${idris!.x + 54} ${idris!.y} H${nuh!.x - 54}`);
   }
 });
@@ -108,6 +108,10 @@ test("no horizontal connection passes through another label and overlapping long
         const a = nodes.find((n) => n.figure.slug === p.source)!;
         const b = nodes.find((n) => n.figure.slug === p.target)!;
         if (a.row === b.row) expect(Math.abs(nodes.indexOf(a) - nodes.indexOf(b))).toBe(1);
+        else {
+          const [landing, tip] = p.d.split(" ").slice(-2);
+          expect((Number(tip!.slice(1)) - Number(landing)) * Math.sign(b.row - a.row)).toBeGreaterThanOrEqual(16);
+        }
         return {
           first: Math.min(a.row, b.row),
           last: Math.max(a.row, b.row),

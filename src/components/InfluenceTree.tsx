@@ -144,7 +144,7 @@ export function InfluenceTree({
                   viewBox="0 0 10 10"
                   preserveAspectRatio="none"
                 >
-                  <path d="M1 1L9 5L1 9" fill="none" stroke="var(--thread)" strokeWidth="1.4" />
+                  <path d="M1 1L9 5L1 9" fill="none" stroke="var(--thread)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                 </marker>
               </defs>
               {paths.map(({ source, target, d, long }) => {

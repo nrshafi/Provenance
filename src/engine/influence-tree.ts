@@ -125,17 +125,19 @@ export function layoutBranches(
         x2 = port(route, b, -dir);
       const start = a.y + dir * (a.height / 2 + 6),
         end = b.y - dir * (b.height / 2 + 6);
-      const middle = (start + end) / 2;
+      // Give the 8px chevron a straight shaft so a wide curve cannot cross its wings.
+      const landing = end - dir * 16;
       if (lane === -1) {
-        d = `M${x1} ${start} C${x1} ${middle} ${x2} ${middle} ${x2} ${end}`;
+        const middle = (start + landing) / 2;
+        d = `M${x1} ${start} C${x1} ${middle} ${x2} ${middle} ${x2} ${landing} V${end}`;
       } else {
         const spacing = Math.min(10, (width * (compact ? 0.06 : 0.045)) / (tracks[side].length + 1));
         const gutter = (side === -1 ? 0 : width) - side * (lane + 1) * spacing;
         // Turn only inside the whitespace between rows, even if siblings differ in height.
         const exit = a.y + dir * rowRadii[a.row]!;
         const entry = b.y - dir * rowRadii[b.row]!;
-        const bend = dir * (22 + (lane % 4) * 6);
-        d = `M${x1} ${start} V${exit + dir * 7} C${x1} ${exit + bend} ${gutter} ${exit + bend} ${gutter} ${exit + dir * rowGap} L${gutter} ${entry - dir * rowGap} C${gutter} ${entry - bend} ${x2} ${entry - bend} ${x2} ${entry - dir * 7} V${end}`;
+        const bend = dir * (36 + (lane % 4) * 6);
+        d = `M${x1} ${start} V${exit + dir * 7} C${x1} ${exit + bend} ${gutter} ${exit + bend} ${gutter} ${exit + dir * rowGap} L${gutter} ${entry - dir * rowGap} C${gutter} ${entry - bend} ${x2} ${entry - bend} ${x2} ${entry - dir * 22} V${end}`;
       }
     }
     return { source, target, d, long: lane !== -1 };

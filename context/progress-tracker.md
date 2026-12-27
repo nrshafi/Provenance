@@ -5,9 +5,11 @@ Update this file after every meaningful implementation change with the current d
 ## Project status
 
 - Status: Atlas redesign built; browser QA pending
-- Last updated: 2026-12-27 17:51 UTC
+- Last updated: 2026-12-27 17:52 UTC
 
 ## Current phase
+
+- 2026-12-27 17:52 UTC: Added 16px minimum straight approaches for curved arrows to prevent chevron overlap. Lint, typecheck, 38 tests (659 assertions) and build passed. Browser visual check pending (ego-browser unavailable).
 
 - 2026-12-27 17:51 UTC: Repaired influence routing using measured label bounds and a shared pixel coordinate system. Spread out arrowheads and assigned nonoverlapping tracks for long links. Verified ResizeObserver against installed TypeScript lib.dom.d.ts and the timeline's existing usage. Data lint, typecheck, 38 tests (486 assertions) and production build passed. Layout tests exercise desktop and compact widths; visual QA remains pending without ego-browser.
 
