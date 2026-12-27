@@ -81,6 +81,8 @@ CLOUDFLARE_ACCOUNT_ID=004edbba5c2bcea9f103ae2111889af7 bunx wrangler pages deplo
 
 ## Wikidata metadata seeding
 
+For large additions, start with the [500-figure expansion runbook](context/adding-500-figures.md). It explains how to check for duplicates across files and test dense layouts before accepting each batch.
+
 `scripts/ingest-wikidata.ts` imports metadata-only records into `data/stubs/`. It refuses any output path outside `data/stubs/`, drops living or post-2020 figures, rejects `prophets_sahabah`, skips slugs already curated, and always sets `brief: null` and `citations: []`.
 
 ```bash

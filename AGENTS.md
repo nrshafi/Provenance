@@ -13,6 +13,8 @@ Read these files in order before writing code or making architectural decisions:
 5. `context/ai-workflow-rules.md` (scoping, protected paths, git hygiene, and completion gates)
 6. `context/progress-tracker.md` (current status, completed units, decisions, and review items)
 
+For bulk figure additions, follow the [500-figure expansion runbook](context/adding-500-figures.md) after the required reading. It covers staged intake, UI and motion checks, and handoffs between agents.
+
 Update `context/progress-tracker.md` after each meaningful implementation change. If implementation changes scope, architecture, or standards, update the relevant context file before continuing.
 
 ## Project-specific rules (Provenance)
