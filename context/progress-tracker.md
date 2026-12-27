@@ -87,3 +87,4 @@ Update this file after every meaningful implementation change with the current d
 - Always set `CLOUDFLARE_ACCOUNT_ID=004edbba5c2bcea9f103ae2111889af7` before running Wrangler.
 - Do NOT pass `--force` on subsequent `wrangler pages deploy` commands; the `provenance` project already exists directly on Cloudflare Pages.
 - Protected paths (`data/prophets-and-sahabah/`, `data/blocklist.json`, `bun.lock`) were verified untouched across all Phase 2 commits.
+- 2026-12-27 17:22 UTC: Added Figma Make setup for Bun dev and isolated static builds. Verified `figma make verify-bootstrap`, `figma make verify-deploy-preview`, `figma make verify-deploy` (CLI help checked), lint, types, 31 tests and live HTTP assets including 112 figures. No publish. Visual QA pending: ego-browser unavailable.
