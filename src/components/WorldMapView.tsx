@@ -344,13 +344,13 @@ export function WorldMapView({
           )}
           <div className="map-zoom">
             <button aria-label="Zoom in" onClick={() => zoom(1.6)}>
-              +
+              <Icon name="plus" />
             </button>
             <button aria-label="Zoom out" disabled={!zoomed} onClick={() => zoom(1 / 1.6)}>
-              −
+              <Icon name="minus" />
             </button>
             <button aria-label="Reset world map" title="Reset world map" onClick={() => preset("global")}>
-              <Icon name="map" />
+              <Icon name="reset" />
             </button>
           </div>
           <div className="map-note">

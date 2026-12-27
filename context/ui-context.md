@@ -28,7 +28,7 @@ Tokens are defined as CSS custom properties in `src/styles/app.css` under `[data
 
 ### Domain palettes and shape markers
 
-Color is always paired with a distinct SVG shape so domain encoding remains readable for color-blind users.
+Color is always paired with a distinct SVG shape so domain encoding remains readable for color-blind users. Use compact outlined silhouettes below 18px and on study cards. Filter rows use detailed 22px markers on soft, domain-tinted backgrounds with trailing checkboxes. Navigation and zoom icons share rounded strokes on a 24-unit grid.
 
 | Domain ID | Label | SVG shape | Parchment value | Dark value |
 | --- | --- | --- | --- | --- |

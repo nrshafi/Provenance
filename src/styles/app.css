@@ -442,13 +442,58 @@ kbd {
   color: var(--text-primary);
 }
 .filter-sheet label {
-  gap: 9px;
-  min-height: 34px;
+  gap: 11px;
+  min-height: 44px;
+  border-radius: 7px;
+  padding: 4px 7px;
   cursor: pointer;
 }
+.filter-sheet label:hover,
+.filter-sheet label:focus-within {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.filter-sheet label:has(:checked) {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+.filter-sheet label > svg {
+  box-sizing: content-box;
+  padding: 7px;
+}
+.filter-sheet label > .filter-marker {
+  padding: 5px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 8px;
+}
 .filter-sheet input {
-  width: 16px;
-  height: 16px;
+  order: 1;
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  cursor: pointer;
+}
+@media (forced-colors: none) {
+  .filter-sheet input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--text-muted);
+    border-radius: 5px;
+  }
+  .filter-sheet input:checked {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary);
+  }
+  .filter-sheet input:checked::after {
+    content: "";
+    width: 6px;
+    height: 10px;
+    border: solid var(--bg-canvas);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
 }
 .filter-sheet select {
   display: block;

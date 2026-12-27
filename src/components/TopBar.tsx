@@ -168,7 +168,7 @@ export function TopBar({
                         })
                       }
                     />
-                    <DomainMarker domain={id} size={15} />
+                    <DomainMarker domain={id} size={22} className="filter-marker" />
                     {DOMAIN_META[id].label}
                   </label>
                 ))}
@@ -209,6 +209,7 @@ export function TopBar({
                     checked={s.verifiedOnly}
                     onChange={() => change({ verifiedOnly: !s.verifiedOnly })}
                   />
+                  <Icon name="check" />
                   Primary verified only
                 </label>
                 <label>
@@ -217,6 +218,7 @@ export function TopBar({
                     checked={s.bookmarkedOnly}
                     onChange={() => change({ bookmarkedOnly: !s.bookmarkedOnly })}
                   />
+                  <Icon name="save" />
                   Saved only
                 </label>
                 <button className="apply" onClick={() => setOpen(false)}>

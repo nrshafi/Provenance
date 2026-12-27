@@ -271,13 +271,13 @@ export function LineageView({
               aria-label="Zoom out graph"
               onClick={() => setZoomScale(Math.max(0.55, zoomScale - 0.15))}
             >
-              −
+              <Icon name="minus" />
             </button>
             <button aria-label="Reset graph zoom" onClick={() => setZoomScale(1)}>
               {Math.round(zoomScale * 100)}%
             </button>
             <button aria-label="Zoom in graph" onClick={() => setZoomScale(Math.min(1.5, zoomScale + 0.15))}>
-              +
+              <Icon name="plus" />
             </button>
           </div>
         </div>

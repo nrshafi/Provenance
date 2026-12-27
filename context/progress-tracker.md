@@ -5,7 +5,7 @@ Update this file after every meaningful implementation change with the current d
 ## Project status
 
 - Status: Atlas redesign built; browser QA pending
-- Last updated: 2026-12-27 18:18 UTC
+- Last updated: 2026-12-27 18:25 UTC
 
 ## Current phase
 
@@ -96,6 +96,8 @@ Update this file after every meaningful implementation change with the current d
 - CLI help verified: `bunx wrangler pages deploy --help`, `bunx wrangler pages project create --help`.
 
 ## Session notes
+
+- 2026-12-27 18:25 UTC — Refined domain SVGs for compact and detailed sizes, aligned study card shapes, moved filter checkboxes to the right and updated navigation and zoom icons. Data lint, typecheck, 42 tests (675 assertions) and production build passed. Desktop/mobile visual QA pending because ego-browser is unavailable.
 
 - 2026-12-27 18:18 UTC — Map and lineage explorers: added searchable location groups, screen-aware clustering and pin-aligned routes, plus direct influence lists with back navigation and optional graph/path controls. Added regression coverage for marker spacing, grouped routes, focused and empty rosters, direction and isolated figures. `bun run lint:data`, `bun run typecheck`, `bun test` (42 tests, 675 assertions) and `bun run build` passed. Visual and interaction QA remains pending: ego-browser unavailable.
 
