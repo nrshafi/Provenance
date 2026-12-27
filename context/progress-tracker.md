@@ -5,7 +5,7 @@ Update this file after every meaningful implementation change with the current d
 ## Project status
 
 - Status: Atlas redesign built; browser QA pending
-- Last updated: 2026-12-27 18:42 UTC
+- Last updated: 2026-12-27 18:54 UTC
 
 ## Current phase
 
@@ -96,6 +96,8 @@ Update this file after every meaningful implementation change with the current d
 - CLI help verified: `bunx wrangler pages deploy --help`, `bunx wrangler pages project create --help`.
 
 ## Session notes
+
+- 2026-12-27 18:54 UTC: Added `context/adding-500-figures.md` and linked it from AGENTS and README. Verified referenced paths, batch arithmetic, data lint, typecheck, 47 tests (693 assertions) and production build on 112 records. Documentation only. No import, 612-record stress test or browser QA performed.
 
 - 2026-12-27 18:42 UTC — Default Influence network with named hubs, domain pins, animated direction and focused links. Explore retains local rosters. Journey uses cycle-safe downstream layers in `src/engine/map-network.ts`. Data lint, typecheck, 47 tests (693 assertions) and production build passed. Visual and interaction checks pending: ego-browser unavailable.
 
