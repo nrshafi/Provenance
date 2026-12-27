@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Tailwind's build fallback creates temporary files under src. Isolate those from Bun HMR.
+mkdir -p dist
+stage=$(mktemp -d dist/.build.XXXXXXXX)
+trap 'rm -rf "$stage"' EXIT
+cp -a package.json bunfig.toml tsconfig.json scripts tests data src "$stage/"
+(cd "$stage" && bun run build)
+[[ -f "$stage/dist/index.html" ]] || { echo 'Missing built index.html' >&2; exit 1; }
+rm -rf dist/deploy
+mv "$stage/dist" dist/deploy
+figma make deploy --build-dir dist/deploy

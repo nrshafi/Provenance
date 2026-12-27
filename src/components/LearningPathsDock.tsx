@@ -63,7 +63,7 @@ export function LearningPathsDock({
 
   return (
     <div
-      className="no-print pointer-events-none fixed inset-0 z-40 flex items-end justify-center md:justify-end md:p-4"
+      className="paths no-print pointer-events-none fixed inset-0 z-40 flex items-end justify-center md:justify-end md:p-4"
       aria-live="polite"
     >
       {/* Mobile backdrop */}
@@ -77,7 +77,7 @@ export function LearningPathsDock({
       <section
         role="region"
         aria-label="Guided Learning Paths"
-        className="pointer-events-auto animate-sheet-in md:animate-drawer-in relative z-10 flex max-h-[72dvh] w-full flex-col overflow-hidden rounded-t-2xl border-t shadow-xl md:max-h-[68dvh] md:w-[400px] md:rounded-lg md:border"
+        className="pointer-events-auto animate-sheet-in md:animate-drawer-in relative z-10 flex max-h-[72dvh] w-full flex-col overflow-hidden rounded-t-2xl border-t shadow-xl md:max-h-[79dvh] md:w-[450px] md:rounded-lg md:border"
         style={{
           backgroundColor: "var(--bg-canvas)",
           borderColor: "var(--border-strong)",

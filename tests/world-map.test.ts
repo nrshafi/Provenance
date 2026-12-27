@@ -1,3 +1,4 @@
+import { WORLD_LANDMASSES } from "../src/svg/world-landmass.ts";
 import { describe, expect, test } from "bun:test";
 import type { CompactFigureIndexEntry } from "../scripts/schema.ts";
 import { buildDirectedEdges } from "../src/engine/lineage-graph.ts";
@@ -6,16 +7,16 @@ import {
   clusterMapFigures,
   filterFiguresByMapYear,
   MAP_HEIGHT,
+  MAX_LAT,
+  MAP_REGION_PRESETS,
+  zoomMapAt,
   MAP_WIDTH,
   mapSliderValueToYear,
   projectLatLng,
   stepHistoricalYear,
 } from "../src/engine/world-map.ts";
 
-function makeFig(
-  slug: string,
-  opts: Partial<CompactFigureIndexEntry>
-): CompactFigureIndexEntry {
+function makeFig(slug: string, opts: Partial<CompactFigureIndexEntry>): CompactFigureIndexEntry {
   return {
     slug,
     name: slug,
@@ -38,7 +39,7 @@ function makeFig(
 
 describe("world map engine", () => {
   test("projectLatLng is monotonic and bounded within SVG dimensions", () => {
-    const nw = projectLatLng(78, -180);
+    const nw = projectLatLng(MAX_LAT, -180);
     const se = projectLatLng(-56, 180);
     expect(nw.x).toBe(0);
     expect(nw.y).toBe(0);
@@ -59,8 +60,17 @@ describe("world map engine", () => {
     const figs = [
       makeFig("a", { coordinates: { lat: 24.4672, lng: 39.6111 }, domain: "prophets_sahabah" }),
       makeFig("b", { coordinates: { lat: 21.4225, lng: 39.8262 }, domain: "prophets_sahabah" }),
-      makeFig("c", { coordinates: { lat: 33.3152, lng: 44.3661 }, domain: "scientists_inventors", region: "Iraq (Baghdad)" }),
-      makeFig("adam", { dateKind: "sequence_only", birthYear: null, deathYear: null, coordinates: undefined }),
+      makeFig("c", {
+        coordinates: { lat: 33.3152, lng: 44.3661 },
+        domain: "scientists_inventors",
+        region: "Iraq (Baghdad)",
+      }),
+      makeFig("adam", {
+        dateKind: "sequence_only",
+        birthYear: null,
+        deathYear: null,
+        coordinates: undefined,
+      }),
     ];
 
     const globalView = clusterMapFigures(figs, 1);
@@ -103,4 +113,43 @@ describe("world map engine", () => {
     expect(stepHistoricalYear(-1, 1)).toBe(1);
     expect(stepHistoricalYear(1, -1)).toBe(-1);
   });
+});
+
+test("grouped routes join displayed pin centers and never duplicate the same route", () => {
+  const points = [
+    makeFig("source", { coordinates: { lat: 30, lng: 30 }, influenced: ["east", "near"] }),
+    makeFig("near", { coordinates: { lat: 30, lng: 32 }, influenced: ["east"] }),
+    makeFig("east", { coordinates: { lat: 30, lng: 90 } }),
+  ];
+  const { clusters } = clusterMapFigures(points);
+  const arcs = buildMapInfluenceArcs(
+    points,
+    buildDirectedEdges(points),
+    null,
+    MAP_WIDTH,
+    MAP_HEIGHT,
+    38,
+    clusters,
+  );
+  expect(arcs).toHaveLength(1);
+  expect(arcs[0]!.d).toStartWith(`M ${clusters[0]!.x.toFixed(1)} ${clusters[0]!.y.toFixed(1)} `);
+  expect(arcs[0]!.d).toEndWith(`${clusters[1]!.x.toFixed(1)} ${clusters[1]!.y.toFixed(1)}`);
+});
+
+test("coastlines include the Arctic without flattening Greenland and preserve inland water", () => {
+  expect(projectLatLng(83, -40).y).toBeGreaterThan(0);
+  expect(WORLD_LANDMASSES.some(({ d }) => d.includes("ZM"))).toBe(true);
+  expect(WORLD_LANDMASSES.every(({ d }) => /^M[0-9., MZ]+Z$/.test(d))).toBe(true);
+});
+
+test("wheel zoom keeps the pointer anchored and stops at the scale limits", () => {
+  const world = MAP_REGION_PRESETS[0]!;
+  const size = { w: 960, h: 600 };
+  const zoomed = zoomMapAt(world, size, 640, 260, 2);
+  expect(zoomed.x + 640 * zoomed.width / size.w).toBeCloseTo(800);
+  expect(zoomed.y + 260 * zoomed.height / size.h).toBeCloseTo(230);
+  expect(zoomMapAt(zoomed, size, 640, 260, 0.5)).toBe(world);
+  expect(zoomMapAt(world, size, 640, 260, 0.5)).toBe(world);
+  const max = zoomMapAt(zoomed, size, 640, 260, 100);
+  expect(zoomMapAt(max, size, 640, 260, 2)).toBe(max);
 });

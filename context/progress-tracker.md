@@ -4,10 +4,24 @@ Update this file after every meaningful implementation change with the current d
 
 ## Project status
 
-- Status: Complete (Phase 2 ready for Cloudflare Pages publish)
-- Last updated: 2026-12-26 04:59 +06:00
+- Status: Atlas redesign built; browser QA pending
+- Last updated: 2026-12-27 18:42 UTC
 
 ## Current phase
+
+- 2026-12-27 17:52 UTC: Added 16px minimum straight approaches for curved arrows to prevent chevron overlap. Lint, typecheck, 38 tests (659 assertions) and build passed. Browser visual check pending (ego-browser unavailable).
+
+- 2026-12-27 17:51 UTC: Repaired influence routing using measured label bounds and a shared pixel coordinate system. Spread out arrowheads and assigned nonoverlapping tracks for long links. Verified ResizeObserver against installed TypeScript lib.dom.d.ts and the timeline's existing usage. Data lint, typecheck, 38 tests (486 assertions) and production build passed. Layout tests exercise desktop and compact widths; visual QA remains pending without ego-browser.
+
+- 2026-12-27 17:49 UTC: Replaced the ornamental tree with per-era directed influence paths, bilingual text nodes and cross-era navigation via the connection count. Removed seals and emblems across the UI and study SVGs without changing protected data or historical metadata validation. Simplified navigation, palette and surfaces. Added reduced-motion-aware line drawing, tracing and name reveals. `bun run lint:data`, `bun run typecheck`, `bun test` (36 tests, 237 assertions) and `bun run build` (120 files) passed. Both tree layout widths tested against recorded edges. Visual browser QA still pending because ego-browser is unavailable.
+
+- 2026-12-27 17:36 UTC: Replaced Browse with Tree of Time. Adam (AS) is the only root. Chronological, not familial, branches unfold on entry with a single-sided phone layout and a return shortcut. Compare and Grid remain separate. Verified the observer interface via installed TypeScript `lib.dom.d.ts` (reference: https://developer.mozilla.org/docs/Web/API/IntersectionObserver/observe). Data lint, typecheck, 35 tests (198 assertions) and Bun production build passed. Desktop and mobile visual checks remain blocked by the missing `ego-browser` CLI.
+
+- 2026-12-27 17:29 UTC: Midnight atlas redesign. Replaced the default timeline with a shared six-chapter browser, reactive era index, custom SVG horizon, direct bookmarks, and calligraphic seals. Added a persistent phone navigation bar, unified filtering and a shared directory card layout. Compare retains the desktop lifespan chart and provides mobile year slicing. Chart URLs remain supported. Updated graph focus, map roster, track presentation, biography typography and print isolation.
+- `bun run lint:data`, `bun run typecheck`, `bun test` (34 passing, 191 assertions), and `bun run build` passed on Bun 1.5.0. All 120 output files generated. Checked HTML asset paths, index and 112 payloads. New React static markup tests cover undated rendering, year boundaries and URL mode round trips. References: installed `@types/react-dom/server.d.ts` (`renderToStaticMarkup`), `bunx --help`, `bunx --ignore-scripts prettier@3.10.3 --help`.
+- Pending: verify the new build at desktop and phone sizes, including layout overflow, network and console, with `ego-browser`. The executable is not installed in this workspace. Earlier browser results below apply only to the previous interface. No publication performed.
+
+## Previous phase
 
 - Phase 1 deployed live to Cloudflare Pages; Phase 2 (sticky era heading fix, Lineage Graph, pure-SVG World Map, Guided Learning Paths dock, stub coordinates, tests, and browser QA) complete and pushed to `origin/main`.
 
@@ -35,7 +49,7 @@ Update this file after every meaningful implementation change with the current d
 
 ## In progress
 
-- None.
+- Desktop and mobile browser acceptance checks for the redesign.
 
 ## Next up
 
@@ -83,7 +97,18 @@ Update this file after every meaningful implementation change with the current d
 
 ## Session notes
 
+- 2026-12-27 18:42 UTC — Default Influence network with named hubs, domain pins, animated direction and focused links. Explore retains local rosters. Journey uses cycle-safe downstream layers in `src/engine/map-network.ts`. Data lint, typecheck, 47 tests (693 assertions) and production build passed. Visual and interaction checks pending: ego-browser unavailable.
+
+- 2026-12-27 18:36 UTC — Added cursor-anchored map wheel zoom and named, directional Connections with pair fitting, shared-location handling and a count legend. Verified non-passive wheel event handling via https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event and TypeScript 5.9.3 lib.dom.d.ts. Data lint, typecheck, 45 tests (686 assertions) and build passed. Wheel and visual browser QA pending (ego-browser unavailable).
+
+- 2026-12-27 18:29 UTC — Replaced row-aligned lineage arrows with incoming/outgoing heading icons and SVG back controls. Replaced coarse land outlines with 119 locally bundled polygons from public-domain Natural Earth 1:110m land (https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson). Preserved interior rings, extended the projection north to 84°, adjusted Africa/Americas presets, spaced labels and made routes opt-in. Data lint, typecheck, 43 tests (678 assertions) and production build passed. Visual QA pending: ego-browser unavailable.
+
+- 2026-12-27 18:25 UTC — Refined domain SVGs for compact and detailed sizes, aligned study card shapes, moved filter checkboxes to the right and updated navigation and zoom icons. Data lint, typecheck, 42 tests (675 assertions) and production build passed. Desktop/mobile visual QA pending because ego-browser is unavailable.
+
+- 2026-12-27 18:18 UTC — Map and lineage explorers: added searchable location groups, screen-aware clustering and pin-aligned routes, plus direct influence lists with back navigation and optional graph/path controls. Added regression coverage for marker spacing, grouped routes, focused and empty rosters, direction and isolated figures. `bun run lint:data`, `bun run typecheck`, `bun test` (42 tests, 675 assertions) and `bun run build` passed. Visual and interaction QA remains pending: ego-browser unavailable.
+
 - Remote Linux VM uses bash (`PATH="$HOME/.bun/bin:$PATH"` for pinned Bun `1.5.0`); Windows PowerShell 5.1 uses `;` instead of `&&`/`||`.
 - Always set `CLOUDFLARE_ACCOUNT_ID=004edbba5c2bcea9f103ae2111889af7` before running Wrangler.
 - Do NOT pass `--force` on subsequent `wrangler pages deploy` commands; the `provenance` project already exists directly on Cloudflare Pages.
 - Protected paths (`data/prophets-and-sahabah/`, `data/blocklist.json`, `bun.lock`) were verified untouched across all Phase 2 commits.
+- 2026-12-27 17:22 UTC: Added Figma Make setup for Bun dev and isolated static builds. Verified `figma make verify-bootstrap`, `figma make verify-deploy-preview`, `figma make verify-deploy` (CLI help checked), lint, types, 31 tests and live HTTP assets including 112 figures. No publish. Visual QA pending: ego-browser unavailable.

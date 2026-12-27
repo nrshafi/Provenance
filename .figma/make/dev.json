@@ -1,0 +1,4 @@
+{
+  "installOn": ["package.json", "bun.lock", ".bun-version"],
+  "restartOn": ["bunfig.toml", "data/**/*.json", "scripts/*.ts"]
+}

@@ -1,0 +1,4 @@
+[tools]
+node = "22"
+# Use Bun's official npm distribution to avoid GitHub release API rate limits.
+"npm:bun" = { version = "1.5.0", allow_builds = ["bun"] }

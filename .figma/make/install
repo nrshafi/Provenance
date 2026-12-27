@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+# A cached npm:bun install can still contain the pre-postinstall placeholder.
+if ! bun --version >/dev/null 2>&1; then
+  bun_root=$(mise where npm:bun)
+  (cd "$bun_root/lib/node_modules/bun" && node install.js)
+fi
+
+exec bun install --frozen-lockfile

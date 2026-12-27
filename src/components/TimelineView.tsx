@@ -29,7 +29,6 @@ import {
 } from "../engine/timeline-math.ts";
 import type { LaneGroupBy } from "../engine/url-state.ts";
 import { DOMAIN_META, DomainMarker } from "../svg/domain-markers.tsx";
-import { ProphetMedallion } from "../svg/prophets/index.tsx";
 
 const LANE_GUTTER = 188;
 const OVERSCAN_PX = 420;
@@ -40,7 +39,6 @@ interface TimelineViewProps {
   eras: EraDefinition[];
   contextEvents: ContextEvent[];
   figures: CompactFigureIndexEntry[];
-  allFigures: CompactFigureIndexEntry[];
   zoom: ZoomTier;
   focalYear: number | null;
   groupBy: LaneGroupBy;
@@ -69,7 +67,6 @@ export function TimelineView({
   eras,
   contextEvents,
   figures,
-  allFigures,
   zoom,
   focalYear,
   groupBy,
@@ -91,7 +88,7 @@ export function TimelineView({
   const [viewportWidth, setViewportWidth] = useState(1200);
   const [hoverX, setHoverX] = useState<number | null>(null);
   const [hoveredEvent, setHoveredEvent] = useState<ContextEvent | null>(null);
-  const [hasAutoScrolled, setHasAutoScrolled] = useState(false);
+
 
   const layout = useMemo(() => buildTimelineLayout(eras, zoom), [eras, zoom]);
   const zoomCfg = useMemo(() => getSemanticZoomConfig(zoom), [zoom]);
@@ -124,17 +121,17 @@ export function TimelineView({
     return () => ro.disconnect();
   }, []);
 
-  // Scroll to URL focal year on initial load or when focal year explicitly changes from deep link
+  // A filtered chart should open on its first match, not an empty ancient lane.
+  const first = figures[0];
+  const startYear = first?.birthYear ?? first?.deathYear ?? null;
   useEffect(() => {
-    if (hasAutoScrolled || !scrollerRef.current) return;
-    if (focalYear !== null) {
-      const targetX = yearToX(focalYear, layout);
-      const nextScroll = Math.max(0, targetX - viewportWidth * 0.45);
-      scrollerRef.current.scrollLeft = nextScroll;
-      setScrollLeft(nextScroll);
-    }
-    setHasAutoScrolled(true);
-  }, [focalYear, layout, viewportWidth, hasAutoScrolled]);
+    const el = scrollerRef.current;
+    if (!el) return;
+    const year = focalYear ?? startYear;
+    const target = year === null ? 0 : yearToX(year, layout);
+    const fraction = focalYear !== null ? 0.45 : 0.15;
+    el.scrollLeft = Math.max(0, target - (el.clientWidth - LANE_GUTTER) * fraction);
+  }, [focalYear, layout, startYear]);
 
   const lanes: LaneModel[] = useMemo(() => {
     const buckets = new Map<string, { label: string; sublabel: string; domain?: DomainId; items: CompactFigureIndexEntry[] }>();
@@ -208,8 +205,8 @@ export function TimelineView({
 
   const activeContemporarySlugs = useMemo(() => {
     if (activeMeridianYear === null) return null;
-    return new Set(findFiguresAliveInYear(activeMeridianYear, allFigures).map((f) => f.slug));
-  }, [activeMeridianYear, allFigures]);
+    return new Set(findFiguresAliveInYear(activeMeridianYear, figures).map((f) => f.slug));
+  }, [activeMeridianYear, figures]);
 
   const activeYearCount = activeContemporarySlugs?.size ?? 0;
 
@@ -218,12 +215,12 @@ export function TimelineView({
     const el = scrollerRef.current;
     if (!el) return;
     if (era.isSequenceOnly) {
-      el.scrollTo({ left: 0, behavior: "smooth" });
+      el.scrollTo({ left: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       return;
     }
     const seg = layout.segments.find((s) => s.era.id === era.id);
     if (seg) {
-      el.scrollTo({ left: Math.max(0, seg.xStart - 24), behavior: "smooth" });
+      el.scrollTo({ left: Math.max(0, seg.xStart - 24), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
   };
 
@@ -303,7 +300,7 @@ export function TimelineView({
   const propheticWidth = layout.propheticXEnd - layout.propheticXStart;
 
   return (
-    <div className="flex h-[calc(100dvh-100px)] min-h-[520px] flex-col overflow-hidden">
+    <div className="workspace flex h-[calc(100dvh-var(--bar)-var(--controls))] min-h-[520px] flex-col overflow-hidden">
       {/* Sub-toolbar: era jump strip, meridian pin status, zoom tier */}
       <div
         className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-4 py-1.5"
@@ -661,7 +658,7 @@ export function TimelineView({
               />
             )}
 
-            {/* Zone 0: Prophetic Calligraphic Medallion Panel (all 24 sequence-only Prophets) */}
+            {/* Zone 0: Prophetic Sequence (all 24 sequence-only Prophets) */}
             {propheticWidth > 0 && sequenceFigures.length > 0 && (
               <div
                 className="absolute left-0 z-10 overflow-y-auto px-3 py-4"
@@ -697,9 +694,7 @@ export function TimelineView({
                         <span className="font-mono-tabular text-[9px]" style={{ color: "var(--domain-prophets)" }}>
                           #{fig.sequenceOrder}
                         </span>
-                        {fig.medallionId && (
-                          <ProphetMedallion medallionId={fig.medallionId} size={44} />
-                        )}
+                        {fig.arabicName && <span lang="ar" dir="rtl" className="font-arabic text-xl">{fig.arabicName}</span>}
                         <span className="mt-1 w-full truncate text-[10.5px] font-medium" style={{ color: "var(--text-primary)" }}>
                           {fig.name}
                         </span>
