@@ -49,8 +49,7 @@ Provenance is a static, text-and-SVG historical atlas hosted on Cloudflare Pages
 
 ### Visual identity and contributions
 
-- Hand-crafted minimalist Arabic calligraphic SVG medallions for all 25 Quranic Prophets.
-- Deterministic geometric SVG emblem generator seeded by slug, domain, era, and initials for all other figures.
+- Bilingual text nodes connected by recorded influence links. Never infer family relationships or create decorative connections between figures.
 - Standalone SVG study card exporter and `@media print` archival study sheet.
 - GitHub Issue templates (`source-dispute.yml`, `submit-biography.yml`) for corrections and new biographies.
 

@@ -1,4 +1,4 @@
-import { Horizon, Icon, Seal } from "./AtlasArt.tsx";
+import { Icon } from "./AtlasArt.tsx";
 import { useState, useRef, useEffect, type RefObject } from "react";
 import { DOMAIN_IDS, type EraDefinition } from "../../scripts/schema.ts";
 import type { ThemeMode } from "../engine/storage.ts";
@@ -79,7 +79,6 @@ export function TopBar({
       <header className="mast no-print">
         <div className="wrap">
           <a href="/" className="wordmark">
-            <Seal />
             Provenance
           </a>
           <nav aria-label="Atlas views">
@@ -115,19 +114,6 @@ export function TopBar({
           </div>
         </div>
       </header>
-      {timeline && !s.compare && (
-        <div className="panorama no-print">
-          <Horizon />
-          <div className="wrap">
-            <h1>
-              Tree of <em>Time</em>
-            </h1>
-            <div>
-              {totalCount} figures <i /> {eras.length} eras <i /> Adam (AS) to 2020 CE
-            </div>
-          </div>
-        </div>
-      )}
       <div className="tools no-print">
         <div className="wrap">
           <label className="lookup">

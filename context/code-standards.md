@@ -71,7 +71,7 @@ Status: Active
 - `data/` holds raw versioned JSON datasets, learning paths, eras, context events, and blocklist rules.
 - `scripts/` holds schema validators, citation linter, Wikidata importer, data compiler, build script, and dev server.
 - `src/engine/` holds pure calculation, search, overlap, lineage graph, world map, learning paths, URL state, and storage helpers.
-- `src/svg/` holds Prophet calligraphic medallions, emblem generator, domain shape markers, world landmass coastline paths, and SVG study card exporter.
+- `src/svg/` holds domain shape markers, world landmass coastline paths, and SVG study card exporter.
 - `src/components/` holds React UI views and shared chrome.
 - `src/styles/` holds Tailwind v4 styles, theme tokens, and print CSS.
 - `tests/` holds `bun test` suites.

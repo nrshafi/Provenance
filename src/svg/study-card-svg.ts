@@ -3,9 +3,6 @@ import type { ContemporaryMatch } from "../engine/contemporaries.ts";
 import type { ThemeMode } from "../engine/storage.ts";
 import { formatFigureLifespan } from "../engine/timeline-math.ts";
 import { DOMAIN_META, getDomainColor, renderDomainShapeSvgMarkup } from "./domain-markers.tsx";
-import { renderEmblemMarkup } from "./emblem-generator.ts";
-import { renderProphetMedallionMarkup } from "./prophets/index.tsx";
-
 function escapeXml(str: string): string {
   return str
     .replaceAll("&", "&amp;")
@@ -70,26 +67,6 @@ export function generateStudyCardSvg(
   const domainColor = getDomainColor(figure.domain, theme);
   const domainLabel = DOMAIN_META[figure.domain].label;
   const lifespan = formatFigureLifespan(figure, dualDate);
-
-  const emblemMarkup = figure.medallionId
-    ? renderProphetMedallionMarkup(
-        figure.medallionId,
-        106,
-        108,
-        52,
-        domainColor,
-        palette.elevated,
-        palette.ink
-      )
-    : renderEmblemMarkup(
-        { slug: figure.slug, name: figure.name, domain: figure.domain, eraId: figure.eraId },
-        106,
-        108,
-        52,
-        domainColor,
-        palette.elevated,
-        palette.ink
-      );
 
   const title = figure.honorific ? `${figure.name} (${figure.honorific})` : figure.name;
 
@@ -163,18 +140,17 @@ export function generateStudyCardSvg(
   <rect x="32" y="32" width="1136" height="756" rx="6" fill="none" stroke="${palette.border}" stroke-width="0.7" stroke-opacity="0.6"/>
 
   <!-- Header -->
-  ${emblemMarkup}
-  <g transform="translate(184, 62)">
+  <g transform="translate(64, 62)">
     ${renderDomainShapeSvgMarkup(figure.domain, 7, domainColor)}
   </g>
-  <text x="198" y="66" fill="${domainColor}" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" letter-spacing="0.08em">${escapeXml(domainLabel.toUpperCase())}</text>
-  <text x="178" y="114" fill="${palette.ink}" font-family="'Newsreader', Georgia, serif" font-size="40" font-weight="600">${escapeXml(title)}</text>
+  <text x="78" y="66" fill="${domainColor}" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" letter-spacing="0.08em">${escapeXml(domainLabel.toUpperCase())}</text>
+  <text x="58" y="114" fill="${palette.ink}" font-family="'Newsreader', Georgia, serif" font-size="40" font-weight="600">${escapeXml(title)}</text>
   ${
     figure.arabicName
-      ? `<text x="1142" y="112" text-anchor="end" direction="rtl" xml:lang="ar" fill="${palette.ink}" font-family="'Amiri', 'Traditional Arabic', serif" font-size="38" font-weight="700">${escapeXml(figure.arabicName)}</text>`
+      ? `<text x="1142" y="112" text-anchor="start" direction="rtl" xml:lang="ar" fill="${palette.ink}" font-family="'Amiri', 'Traditional Arabic', serif" font-size="38" font-weight="700">${escapeXml(figure.arabicName)}</text>`
       : ""
   }
-  <text x="178" y="148" fill="${palette.secondary}" font-family="'JetBrains Mono', monospace" font-size="14">${escapeXml(lifespan)}  ·  ${escapeXml(figure.region)}  ·  ${escapeXml(figure.civilization)}</text>
+  <text x="58" y="148" fill="${palette.secondary}" font-family="'JetBrains Mono', monospace" font-size="14">${escapeXml(lifespan)}  ·  ${escapeXml(figure.region)}  ·  ${escapeXml(figure.civilization)}</text>
   <line x1="54" y1="186" x2="1146" y2="186" stroke="${palette.border}" stroke-width="1"/>
 
   <!-- 4-part brief or stub notice -->

@@ -5,9 +5,11 @@ Update this file after every meaningful implementation change with the current d
 ## Project status
 
 - Status: Atlas redesign built; browser QA pending
-- Last updated: 2026-12-27 17:36 UTC
+- Last updated: 2026-12-27 17:49 UTC
 
 ## Current phase
+
+- 2026-12-27 17:49 UTC: Replaced the ornamental tree with per-era directed influence paths, bilingual text nodes and cross-era navigation via the connection count. Removed seals and emblems across the UI and study SVGs without changing protected data or historical metadata validation. Simplified navigation, palette and surfaces. Added reduced-motion-aware line drawing, tracing and name reveals. `bun run lint:data`, `bun run typecheck`, `bun test` (36 tests, 237 assertions) and `bun run build` (120 files) passed. Both tree layout widths tested against recorded edges. Visual browser QA still pending because ego-browser is unavailable.
 
 - 2026-12-27 17:36 UTC: Replaced Browse with Tree of Time. Adam (AS) is the only root. Chronological, not familial, branches unfold on entry with a single-sided phone layout and a return shortcut. Compare and Grid remain separate. Verified the observer interface via installed TypeScript `lib.dom.d.ts` (reference: https://developer.mozilla.org/docs/Web/API/IntersectionObserver/observe). Data lint, typecheck, 35 tests (198 assertions) and Bun production build passed. Desktop and mobile visual checks remain blocked by the missing `ego-browser` CLI.
 

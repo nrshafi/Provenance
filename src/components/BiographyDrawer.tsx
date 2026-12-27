@@ -5,8 +5,7 @@ import { findPathsContainingFigure } from "../engine/learning-paths.ts";
 import type { ThemeMode } from "../engine/storage.ts";
 import { formatFigureLifespan } from "../engine/timeline-math.ts";
 import { DOMAIN_META, DomainMarker } from "../svg/domain-markers.tsx";
-import { FigureEmblem } from "../svg/emblem-generator.ts";
-import { Icon, Seal } from "./AtlasArt.tsx";
+import { Icon } from "./AtlasArt.tsx";
 import { downloadStudyCardSvg } from "../svg/study-card-svg.ts";
 
 const GITHUB_REPO = "https://github.com/nrshafi/Provenance";
@@ -159,18 +158,6 @@ export function BiographyDrawer({
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-3">
-              {display &&
-                (display.medallionId ? (
-                  <Seal id={display.medallionId} />
-                ) : (
-                  <FigureEmblem
-                    slug={display.slug}
-                    name={display.name}
-                    domain={display.domain}
-                    eraId={display.eraId}
-                    size={62}
-                  />
-                ))}
               <div className="min-w-0">
                 {domainMeta && display && (
                   <div

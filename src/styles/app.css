@@ -11,20 +11,20 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-canvas: #0a101c;
-  --bg-surface: #111b2b;
-  --bg-elevated: #1c293e;
+  --bg-canvas: #0d1919;
+  --bg-surface: #132222;
+  --bg-elevated: #1f3030;
   --bg-overlay: rgba(8, 11, 16, 0.72);
   --text-primary: #f5f1e7;
-  --text-secondary: #b8c2d4;
-  --text-muted: #96a5bc;
-  --border-subtle: #263347;
-  --border-strong: #41526c;
-  --accent-primary: #ecc989;
+  --text-secondary: #b9c9c6;
+  --text-muted: #92aaa4;
+  --border-subtle: #283b38;
+  --border-strong: #4a625d;
+  --accent-primary: #e1bd83;
   --accent-soft: rgba(236, 201, 137, 0.11);
   --cursor-meridian: #e5b869;
-  --cursor-meridian-ink: #0a101c;
-  --domain-prophets: #ecca86;
+  --cursor-meridian-ink: #0d1919;
+  --domain-prophets: #edcc91;
   --domain-scholars: #38bda2;
   --domain-scientists: #5ba8f7;
   --domain-philosophers: #d48ce6;
@@ -215,10 +215,10 @@
   }
 }
 
-/* Night atlas: the horizon gives way to an uninterrupted reading surface. */
+/* Shared atlas navigation */
 :root {
-  --bar: 74px;
-  --controls: 86px;
+  --bar: 68px;
+  --controls: 72px;
   --inset: clamp(22px, 5.6vw, 108px);
   --ease: cubic-bezier(0.22, 0.78, 0.24, 1);
   --rule: 1px solid var(--border-subtle);
@@ -297,23 +297,6 @@ label svg {
   gap: 11px;
   padding-top: 5px;
 }
-.wordmark .seal {
-  width: 39px;
-  color: var(--accent-primary);
-  margin-top: -5px;
-}
-.seal {
-  display: block;
-  flex: none;
-  transition: transform 0.6s var(--ease);
-}
-.seal svg {
-  width: 100%;
-  display: block;
-}
-.wordmark:hover .seal {
-  transform: rotate(30deg);
-}
 .mast nav {
   gap: clamp(20px, 2.55vw, 42px);
   height: 100%;
@@ -363,64 +346,11 @@ label svg {
   background: var(--border-subtle);
   margin-right: 14px;
 }
-.panorama {
-  position: relative;
-  isolation: isolate;
-  height: clamp(172px, 13.4vw, 265px);
-  overflow: hidden;
-  background: #0d1626;
-  color: #fff9ed;
-}
-.horizon {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-}
-.panorama .wrap {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 15px;
-  animation: lift 0.74s var(--ease);
-}
-.panorama h1 {
-  font: 400 clamp(54px, 5.15vw, 86px)/1.04 var(--font-display);
-  letter-spacing: -0.048em;
-  padding-top: 0.15em;
-}
-.panorama em {
-  color: #f4d398;
-  font-weight: 400;
-}
-.panorama .wrap div {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: #d2d8e3;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-.panorama i,
 .chapter-heading i:after {
   width: 5px;
   height: 5px;
   background: #e9c483;
   transform: rotate(45deg);
-}
-.star {
-  animation: glint 4s ease-in-out infinite alternate;
-}
-@keyframes glint {
-  from {
-    opacity: 0.4;
-  }
-  to {
-    opacity: 1;
-  }
 }
 @keyframes lift {
   from {
@@ -450,7 +380,7 @@ label svg {
 .modes select,
 .directory select {
   border: var(--rule);
-  border-radius: 9px;
+  border-radius: 5px;
   height: 44px;
   background: var(--bg-surface);
   padding: 0 15px;
@@ -465,7 +395,6 @@ label svg {
 .lookup:focus-within,
 .filter-button[aria-expanded="true"] {
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .lookup input {
   flex: 1;
@@ -603,12 +532,14 @@ kbd {
   border-right: var(--rule);
   padding: 3px 12px 10px 0;
 }
-.rail h2 {
-  font: 600 11px var(--font-sans);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+.rail h1 {
+  font: 500 30px/1.15 var(--font-display);
+  letter-spacing: -0.035em;
+}
+.rail p {
   color: var(--text-muted);
-  margin: 0 0 14px;
+  font-size: 13px;
+  margin: 3px 0 20px;
 }
 .rail button {
   display: block;
@@ -710,290 +641,6 @@ kbd {
   font-size: 13px;
   margin: 6px 0 24px;
 }
-/* The time axis passes between chapters; branches stop at the edge of each card. */
-.chapters {
-  --stem: color-mix(in srgb, var(--accent-primary) 75%, var(--bg-canvas));
-  --reach: clamp(65px, 7.6vw, 130px);
-  --stagger: 40px;
-  --axis: 50%;
-  min-width: 0;
-  text-align: center;
-}
-.chapters .chapter-heading {
-  justify-content: center;
-  position: relative;
-}
-.chapters .chapter-heading::before,
-.chapters .chapter-heading::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  max-width: 92px;
-  background: linear-gradient(90deg, transparent, var(--stem));
-}
-.chapters .chapter-heading::after {
-  transform: scaleX(-1);
-}
-.chapters .chapter-heading h2 {
-  text-wrap: balance;
-}
-.time-tree {
-  width: min(100%, 1050px);
-  margin: auto;
-}
-.tree-root {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: var(--stem);
-  background: radial-gradient(ellipse closest-side, var(--accent-soft), transparent);
-}
-.tree-root .person {
-  flex: none;
-  width: min(330px, 58%);
-  border-color: var(--stem);
-  background: linear-gradient(120deg, var(--accent-soft), transparent), var(--bg-surface);
-  box-shadow:
-    0 0 0 4px var(--bg-canvas),
-    0 0 0 5px var(--accent-soft),
-    0 0 45px var(--accent-soft);
-  z-index: 1;
-}
-.tree-root .inspect {
-  justify-content: center;
-  padding: 12px 34px 12px 16px;
-  min-height: 110px;
-  gap: 20px;
-}
-.tree-root .person-name {
-  font-size: 30px;
-}
-.tree-root .seal {
-  width: 86px;
-}
-.sprig {
-  width: min(21%, 216px);
-  margin-inline: -2px;
-}
-.sprig.left {
-  transform: scaleX(-1);
-}
-.root-bend {
-  display: none;
-}
-.branches {
-  display: grid;
-  position: relative;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px calc(2 * var(--reach));
-  padding: 30px 0;
-  isolation: isolate;
-}
-.branches::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 var(--axis);
-  transform: translateX(-50%);
-  width: 5px;
-  border-inline: 1px solid var(--stem);
-  background: var(--accent-soft);
-  z-index: -1;
-}
-.branch {
-  position: relative;
-  align-self: center;
-  color: var(--stem);
-  transition: color 0.3s;
-}
-.branch.west {
-  margin-bottom: var(--stagger);
-}
-.branch.east {
-  margin-top: var(--stagger);
-}
-.branch:last-child.west {
-  margin-bottom: 0;
-}
-.branch.west .person {
-  border-radius: 42px 14px 14px 14px;
-}
-.branch.east .person {
-  border-radius: 14px 14px 42px 14px;
-}
-.branch .inspect {
-  min-height: 102px;
-  padding: 14px 37px 14px 20px;
-}
-.branch .seal {
-  width: 70px;
-}
-.twig {
-  position: absolute;
-  pointer-events: none;
-  top: calc(50% - 70px);
-  height: 92px;
-  width: calc(var(--reach) + 2px);
-  right: calc(100% - 2px);
-  transition: transform 0.42s var(--ease);
-}
-.west .twig {
-  left: calc(100% - 2px);
-  right: auto;
-  transform: scaleX(-1);
-}
-.branch::after {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  top: calc(50% - 70px);
-  left: calc(0px - var(--reach));
-  transform: translate(-50%, -50%) rotate(45deg);
-  background: var(--bg-canvas);
-  border: 1px solid currentColor;
-  box-shadow: 0 0 0 3px var(--bg-canvas);
-  transition:
-    background 0.25s,
-    box-shadow 0.25s;
-}
-.branch.west::after {
-  left: calc(100% + var(--reach));
-}
-.branch:is(:hover, :focus-within) {
-  color: var(--accent-primary);
-}
-.branch:is(:hover, :focus-within)::after {
-  background: currentColor;
-  box-shadow: 0 0 14px currentColor;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .branch .person {
-    animation: none;
-  }
-  .branch[data-grown] .twig {
-    animation: unfurl 560ms var(--ease) backwards;
-  }
-  .branch[data-grown] .person {
-    animation: lift 440ms 70ms var(--ease) backwards;
-  }
-  @keyframes unfurl {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0);
-    }
-  }
-}
-.tree-end,
-.chapters section + section {
-  padding-top: 28px;
-  position: relative;
-}
-.tree-end::before,
-.chapters section + section::before {
-  content: "";
-  position: absolute;
-  left: var(--axis);
-  top: 0;
-  width: 12px;
-  height: 12px;
-  background: var(--accent-primary);
-  border: 3px solid var(--bg-canvas);
-  outline: 1px solid var(--stem);
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-.tree-end strong {
-  display: block;
-  font: 500 32px var(--font-display);
-  color: var(--accent-primary);
-}
-.tree-end button {
-  font-size: 13px;
-  color: var(--text-secondary);
-  padding: 12px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-@media (max-width: 767px) {
-  .chapters {
-    --axis: 12px;
-    --reach: 46px;
-  }
-  .chapters .chapter-heading::before,
-  .chapters .chapter-heading::after,
-  .sprig {
-    display: none;
-  }
-  .tree-root {
-    padding-bottom: 44px;
-  }
-  .tree-root .person {
-    width: min(285px, 95%);
-  }
-  .tree-root .inspect {
-    min-height: 96px;
-    gap: 14px;
-  }
-  .tree-root .seal {
-    width: 70px;
-  }
-  .root-bend {
-    display: block;
-    position: absolute;
-    bottom: 0;
-    left: var(--axis);
-    width: calc(50% - var(--axis));
-    height: 44px;
-    overflow: visible;
-  }
-  .branches {
-    display: block;
-    padding: 26px 0 28px calc(var(--axis) + var(--reach));
-  }
-  .branch.west,
-  .branch.east {
-    margin: 0;
-  }
-  .branch + .branch {
-    margin-top: 20px;
-  }
-  .branch .inspect {
-    padding: 14px 32px 14px 12px;
-    gap: 10px;
-    min-height: 98px;
-  }
-  .branch .seal {
-    width: 56px;
-  }
-  .branch .inspect > svg {
-    width: 50px;
-  }
-  .branch .person-name {
-    font-size: 21px;
-  }
-  .branch.west .person,
-  .branch.east .person {
-    border-radius: 12px 12px 24px 12px;
-  }
-  .branch .twig {
-    height: 68px;
-    top: calc(50% - 52px);
-    right: calc(100% - 2px);
-    left: auto;
-    transform: none;
-  }
-  .branch::after,
-  .branch.west::after {
-    left: calc(0px - var(--reach));
-    top: calc(50% - 52px);
-  }
-  .tree-end,
-  .chapters section + section {
-    padding-top: 18px;
-  }
-}
 .cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1001,36 +648,12 @@ kbd {
 }
 .person {
   position: relative;
-  background:
-    linear-gradient(110deg, color-mix(in srgb, currentColor 4%, transparent), transparent 66%),
-    var(--bg-surface);
   border: var(--rule);
-  border-radius: 14px;
+  background: var(--bg-surface);
+  border-radius: 6px;
   transition:
-    transform 0.35s var(--ease),
-    border-color 0.3s,
-    box-shadow 0.3s;
-  isolation: isolate;
-  overflow: hidden;
-  animation: lift 0.5s var(--ease) backwards;
-}
-.person:nth-child(3n + 2) {
-  animation-delay: 45ms;
-}
-.person:nth-child(3n) {
-  animation-delay: 90ms;
-}
-.person:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: currentColor;
-  opacity: 0.065;
-  mask-image:
-    linear-gradient(90deg, black, transparent 55%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42' fill='none' stroke='black' stroke-width='.8'%3E%3Cpath d='M21 0L42 21 21 42 0 21Z M6 6H36V36H6Z M0 6H6V0M36 0V6H42M0 36H6V42M36 42V36H42'/%3E%3C/svg%3E");
-  mask-composite: intersect;
+    border-color 0.2s,
+    background 0.2s;
 }
 .inspect {
   width: 100%;
@@ -1043,9 +666,6 @@ kbd {
 .inspect:focus-visible {
   outline-offset: -4px;
   border-radius: inherit;
-}
-.inspect .seal {
-  width: clamp(65px, 5.4vw, 88px);
 }
 .details {
   display: flex;
@@ -1107,9 +727,6 @@ kbd {
     transform: translateY(-3px);
     border-color: color-mix(in srgb, currentColor 55%, transparent);
     box-shadow: 0 12px 25px #0002;
-  }
-  .person:hover .seal {
-    transform: scale(1.06);
   }
 }
 .directory,
@@ -1246,9 +863,6 @@ kbd {
     letter-spacing: -0.03em;
     font-weight: 500;
   }
-  .reader-head .seal {
-    width: 80px;
-  }
   .reader-head button {
     font-size: 12px;
     display: flex;
@@ -1330,7 +944,8 @@ kbd {
   .mast nav svg {
     display: none;
   }
-  .rail h2,
+  .rail h1,
+  .rail p,
   .rail small,
   .rail button:before {
     display: none;
@@ -1384,24 +999,6 @@ kbd {
     font-size: 12px;
     gap: 5px;
   }
-  .panorama:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #0a101cd9, transparent 70%);
-    z-index: -1;
-  }
-  .panorama h1 {
-    font-size: 5.9vw;
-  }
-  .panorama .wrap div {
-    font-size: 12px;
-    gap: 10px;
-  }
-  .horizon {
-    width: 120%;
-    left: -16%;
-  }
 }
 @media (max-width: 767px) {
   :root {
@@ -1423,9 +1020,6 @@ kbd {
     font-size: 25px;
     gap: 8px;
   }
-  .wordmark .seal {
-    width: 32px;
-  }
   .mast nav {
     order: 3;
     width: 100%;
@@ -1441,30 +1035,6 @@ kbd {
   }
   .utilities button + button:before {
     margin-right: 3px;
-  }
-  .panorama {
-    height: 177px;
-  }
-  .horizon {
-    width: 905px;
-    left: auto;
-    right: -14%;
-  }
-  .panorama h1 {
-    font-size: 44px;
-    max-width: 54%;
-    line-height: 0.98;
-  }
-  .panorama .wrap div {
-    font-size: 11px;
-    gap: 9px;
-  }
-  .panorama .wrap {
-    gap: 14px;
-  }
-  .panorama:after {
-    background:
-      linear-gradient(90deg, #0a101cde, transparent 72%), linear-gradient(0deg, #0a101cba, transparent 45%);
   }
   .tools .wrap {
     flex-wrap: wrap;
@@ -1563,9 +1133,6 @@ kbd {
   .reader-head h2 {
     font-size: 27px;
   }
-  .reader-head .seal {
-    width: 60px;
-  }
   .reader-head .close {
     position: fixed;
     right: 16px;
@@ -1582,16 +1149,6 @@ kbd {
 @media (max-width: 600px) {
   .cards {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .horizon {
-    width: 840px;
-    right: calc(35vw - 200px);
-  }
-  .panorama h1 {
-    font-size: clamp(35px, 10.4vw, 46px);
-  }
-  .inspect .seal {
-    width: 71px;
   }
   .inspect {
     gap: 18px;
@@ -1612,13 +1169,6 @@ kbd {
   .mast nav button {
     font-size: 11px;
   }
-  .panorama .wrap div {
-    font-size: 10px;
-    gap: 6px;
-  }
-  .panorama h1 {
-    max-width: 60%;
-  }
   .chapter-heading h2 {
     font-size: 24px;
   }
@@ -1632,8 +1182,6 @@ kbd {
     transition: none !important;
   }
   .person:hover,
-  .wordmark:hover .seal,
-  .person:hover .seal,
   button:active:not(:disabled) {
     transform: none;
   }
@@ -1652,9 +1200,6 @@ kbd {
   .brief h3 {
     font-size: 18pt;
     font-family: var(--font-display);
-  }
-  .reader-head .seal {
-    width: 72px;
   }
 }
 .workspace aside h1 {
@@ -1725,5 +1270,300 @@ kbd {
   }
   .workspace .cartographic-grid {
     flex: none;
+  }
+}
+
+/* Influence is encoded by paths between people, not a decorative spine. */
+.chapters {
+  min-width: 0;
+  text-align: center;
+}
+.forest {
+  --thread: color-mix(in srgb, var(--accent-primary) 74%, var(--bg-canvas));
+}
+.forest section + section {
+  padding-top: 54px;
+  border-top: var(--rule);
+  margin-top: 40px;
+}
+.forest header {
+  margin-bottom: 18px;
+}
+.forest h2 {
+  font: 400 clamp(34px, 3vw, 48px)/1.1 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.forest header p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.tree-field {
+  position: relative;
+  isolation: isolate;
+  max-width: 1140px;
+  margin: auto;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--text-muted) 12%, transparent) 0.75px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  background-position: center;
+}
+.network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.connection {
+  stroke: var(--thread);
+  stroke-width: 1.55;
+  transition:
+    opacity 0.32s,
+    stroke 0.24s;
+}
+.connection.distant {
+  opacity: 0.52;
+  stroke-width: 1.15;
+}
+.connection.lit {
+  stroke: var(--accent-primary);
+  stroke-width: 2;
+}
+.connection.muted {
+  opacity: 0.1;
+}
+.connection .pulse {
+  stroke: var(--text-primary);
+  stroke-linecap: round;
+  stroke-dasharray: 0.044 0.956;
+}
+.tree-person {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 26%;
+  min-height: 138px;
+  transition: opacity 0.3s;
+  background: radial-gradient(ellipse closest-side, var(--bg-canvas) 65%, transparent);
+}
+.tree-person.muted {
+  opacity: 0.48;
+}
+.tree-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  transition: translate 0.3s var(--ease);
+}
+.tree-name > span:nth-child(2) {
+  font: 500 clamp(21px, 1.85vw, 30px)/1.04 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+.tree-name small {
+  font-size: 0.59em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.tree-name .font-arabic {
+  font-size: 31px;
+  line-height: 1.45;
+}
+.origin .tree-name .font-arabic {
+  font-size: 43px;
+  line-height: 1.25;
+}
+.origin .tree-name > span:nth-child(2) {
+  font-size: 33px;
+}
+.tree-domain {
+  font-size: 11px;
+  font-weight: 600;
+}
+.tree-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.38;
+}
+.node-actions,
+.node-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.node-actions {
+  gap: 0;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.node-actions button {
+  height: 30px;
+  padding-inline: 8px;
+  font-size: 12px;
+  min-width: 32px;
+}
+.node-actions button:is(:hover, [aria-pressed="true"]),
+.tree-name:hover > span:nth-child(2) {
+  color: var(--accent-primary);
+}
+.link-tray {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(620px, 92vw);
+  max-height: 34dvh;
+  overflow: auto;
+  z-index: 35;
+  text-align: left;
+  padding: 12px 22px 16px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-top: 2px solid var(--accent-primary);
+  box-shadow: 0 12px 42px #0004;
+  animation: lift 0.32s var(--ease);
+}
+.link-tray > div {
+  display: flex;
+  align-items: center;
+  gap: 0 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.link-tray > div:first-child {
+  justify-content: space-between;
+  font: 500 24px var(--font-display);
+  border-bottom: var(--rule);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+.link-tray strong {
+  color: var(--text-muted);
+  font-weight: 500;
+  min-width: 90px;
+}
+.link-tray button {
+  min-height: 35px;
+}
+.link-tray button:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+.tree-end {
+  padding: 32px 0;
+  border-top: var(--rule);
+}
+.tree-end strong {
+  display: block;
+  font: 400 32px var(--font-display);
+}
+.tree-end button {
+  color: var(--accent-primary);
+  font-size: 14px;
+  padding: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .connection[data-seen] > path:first-child {
+    animation: draw-link 0.85s var(--ease) backwards;
+    stroke-dasharray: 1;
+  }
+  .pulse {
+    animation: follow-link 1.5s ease-in-out infinite;
+  }
+  .tree-person[data-seen] .tree-name {
+    animation: lift 0.48s var(--ease) backwards;
+  }
+  .tree-person[data-seen] .font-arabic {
+    animation: unveil 0.7s var(--ease);
+  }
+  .tree-person[data-seen] .node-actions {
+    animation: lift 0.38s 0.14s var(--ease) backwards;
+  }
+  .tree-name:hover {
+    translate: 0 -3px;
+  }
+  @keyframes unveil {
+    from {
+      opacity: 0;
+      transform: scale(0.82);
+      filter: blur(3px);
+    }
+  }
+  @keyframes draw-link {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes follow-link {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+@media (max-width: 740px) {
+  .tree-person {
+    width: 40%;
+    min-height: 160px;
+  }
+  .tree-name > span:nth-child(2) {
+    font-size: 20px;
+  }
+  .tree-name .font-arabic {
+    font-size: 26px;
+  }
+  .tree-meta {
+    font-size: 11px;
+  }
+  .node-actions button {
+    height: 36px;
+    min-width: 36px;
+  }
+  .forest h2 {
+    font-size: 30px;
+  }
+  .link-tray {
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    width: 100%;
+    padding-inline: 16px;
+  }
+  .link-tray strong {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+@media (hover: hover) {
+  .node-actions button:last-of-type[aria-pressed="false"] {
+    opacity: 0;
+    transition: opacity 0.22s;
+  }
+  .tree-person:is(:hover, :focus-within) .node-actions button {
+    opacity: 1;
+  }
+  .node-actions {
+    position: relative;
+    min-height: 30px;
+  }
+  .node-actions button:last-of-type {
+    position: absolute;
+    left: 100%;
   }
 }

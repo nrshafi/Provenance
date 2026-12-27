@@ -7,9 +7,9 @@ import {
   formatFigureLifespan,
 } from "../engine/timeline-math.ts";
 import { findFiguresAliveInYear } from "../engine/contemporaries.ts";
-import { FigureEmblem } from "../svg/emblem-generator.ts";
+import { InfluenceTree } from "./InfluenceTree.tsx";
 import { DOMAIN_META, DomainMarker } from "../svg/domain-markers.tsx";
-import { Icon, Seal } from "./AtlasArt.tsx";
+import { Icon } from "./AtlasArt.tsx";
 
 export interface CollectionProps {
   figures: Figure[];
@@ -40,11 +40,6 @@ function FigureCard({
   return (
     <article key={f.slug} className="person" style={{ color: domain.cssVar }}>
       <button className="inspect" onClick={() => onSelectFigure(f.slug)}>
-        {f.medallionId ? (
-          <Seal id={f.medallionId} />
-        ) : (
-          <FigureEmblem slug={f.slug} name={f.name} domain={f.domain} eraId={f.eraId} size={64} />
-        )}
         <span className="details">
           {(directory || f.dateKind === "dated") && (
             <span className="category">
@@ -55,7 +50,7 @@ function FigureCard({
           <span className="person-name">
             {f.name} {f.honorific && <small>({f.honorific})</small>}
           </span>
-          {directory && f.arabicName && (
+          {f.arabicName && (
             <span className="font-arabic" lang="ar" dir="rtl">
               {f.arabicName}
             </span>
@@ -101,110 +96,6 @@ export function Cards({ figures, ...props }: CollectionProps & { directory?: boo
   );
 }
 
-// Each twig joins the time axis, never another figure. These are not ancestry edges.
-function Twig() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="twig"
-      viewBox="0 0 100 92"
-      preserveAspectRatio="none"
-      fill="currentColor"
-    >
-      <path d="M0 0C7 59 59 58 100 70C54 61 10 65 0 28Z" />
-      <g stroke="currentColor" strokeWidth="1.1" fill="none">
-        <path d="M19 43Q27 51 59 32M46 58Q55 73 73 79M5 20Q16 35 34 23" />
-      </g>
-      <path
-        d="M37 44Q43 19 76 24Q62 46 37 44M24 28Q28 10 48 12Q41 26 24 28M52 67Q77 65 85 84Q62 85 52 67M19 44Q36 57 30 72Q16 64 19 44"
-        opacity=".78"
-      />
-      <path d="M35 45L66 28M54 68L78 80M23 29L43 15" stroke="var(--bg-canvas)" strokeWidth=".9" />
-      <circle cx="43" cy="15" r="1.4" />
-      <circle cx="86" cy="41" r="2" />
-    </svg>
-  );
-}
-
-function RootSprig({ side }: { side: "left" | "right" }) {
-  return (
-    <svg aria-hidden="true" className={`sprig ${side}`} viewBox="0 0 240 110" fill="currentColor">
-      <path d="M0 63C65 90 147 53 230 46C128 51 78 86 0 55Z" />
-      <g fill="none" stroke="currentColor" strokeWidth="1.4">
-        <path d="M18 66Q50 64 88 20M71 70Q121 81 153 96M129 62Q139 54 157 26M170 55Q189 56 208 69" />
-      </g>
-      {[
-        [47, 56, -69],
-        [69, 39, -39],
-        [41, 60, -12],
-        [84, 72, 35],
-        [110, 80, 6],
-        [130, 87, 25],
-        [133, 57, -60],
-        [154, 51, -34],
-        [184, 57, 24],
-        [198, 48, -11],
-      ].map(([x, y, a], i) => (
-        <g key={i} transform={`translate(${x} ${y}) rotate(${a})`}>
-          <path d="M0 0Q10-14 34-3Q13 10 0 0" opacity={i % 2 ? 0.65 : 0.93} />
-          <path d="M0 0L27-3" stroke="var(--bg-canvas)" />
-        </g>
-      ))}
-      <circle cx="101" cy="38" r="3" />
-      <circle cx="177" cy="84" r="2.5" />
-      <circle cx="234" cy="45" r="2" />
-    </svg>
-  );
-}
-
-function Tree({ figures, ...props }: CollectionProps) {
-  const origin = figures[0]?.slug === "adam" ? figures[0] : undefined;
-  const branches = origin ? figures.slice(1) : figures;
-  const tree = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        target.setAttribute("data-grown", "");
-        observer.unobserve(target);
-      }
-    });
-    tree.current?.querySelectorAll(".branch:not([data-grown])").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [figures]);
-  return (
-    <div className="time-tree" ref={tree}>
-      {origin && (
-        <div className="tree-root">
-          <RootSprig side="left" />
-          <FigureCard figure={origin} {...props} />
-          <RootSprig side="right" />
-          <svg className="root-bend" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
-            <path
-              d="M100 0 C100 26 0 14 0 44"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-        </div>
-      )}
-      {branches.length > 0 && (
-        <div className="branches">
-          {branches.map((figure, i) => (
-            <div className={`branch ${i % 2 ? "east" : "west"}`} key={figure.slug}>
-              <Twig />
-              <FigureCard figure={figure} {...props} />
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 export function Empty({ reset }: { reset: () => void }) {
   return (
     <div className="empty">
@@ -230,6 +121,7 @@ export function Chronology({ eras, compare, year, onYear, ...collection }: Props
         .filter((c) => c.entries.length),
     [eras, figures],
   );
+  const [pinned, pin] = useState<string | null>(null);
   const [active, setActive] = useState("");
   const rail = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -281,12 +173,18 @@ export function Chronology({ eras, compare, year, onYear, ...collection }: Props
   return (
     <main className="wrap chronology">
       <nav ref={rail} className="rail no-scrollbar" aria-label="Jump to era">
-        <h2>Historical eras</h2>
+        <h1>Chronology</h1>
+        <p>
+          {figures.length} {figures.length === 1 ? "figure" : "figures"}
+        </p>
         {chapters.map(({ era }) => (
           <button
             key={era.id}
             aria-current={active === era.id ? "location" : undefined}
-            onClick={() => document.getElementById(era.id)?.scrollIntoView()}
+            onClick={() => {
+              pin(null);
+              document.getElementById(era.id)?.scrollIntoView();
+            }}
           >
             {era.isSequenceOnly ? "Prophetic Sequence" : era.shortLabel}
             <small>{era.isSequenceOnly ? "Undated" : era.subtitle}</small>
@@ -294,21 +192,15 @@ export function Chronology({ eras, compare, year, onYear, ...collection }: Props
         ))}
       </nav>
       <div className="chapters">
-        {chapters.map(({ era, entries }) => (
-          <section id={era.id} key={era.id}>
-            <div className="chapter-heading">
-              <h2>{era.id === "modern-era" ? "Modern Era" : era.label}</h2>
-              <span>
-                {entries.length} {entries.length === 1 ? "figure" : "figures"}
-              </span>
-            </div>
-            <p>{era.isSequenceOnly ? "In sequence, without assigned dates" : era.subtitle}</p>
-            <Tree {...collection} figures={entries} />
-          </section>
-        ))}
+        <InfluenceTree {...collection} chapters={chapters} pinned={pinned} pin={pin} />
         <div className="tree-end">
           {chapters.at(-1)?.era.id === "modern-era" && <strong>2020 CE</strong>}
-          <button onClick={() => window.scrollTo(0, 0)}>
+          <button
+            onClick={() => {
+              pin(null);
+              window.scrollTo(0, 0);
+            }}
+          >
             Back to {chapters[0]?.entries[0]?.slug === "adam" ? "the root" : "top"}
           </button>
         </div>

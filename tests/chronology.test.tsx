@@ -2,6 +2,8 @@ import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { compileDataset } from "../scripts/compile-data.ts";
 import type { DataIndexPayload } from "../scripts/schema.ts";
+import { buildDirectedEdges } from "../src/engine/lineage-graph.ts";
+import { layoutBranches } from "../src/engine/influence-tree.ts";
 import { Chronology } from "../src/components/Chronology.tsx";
 import { parseUrlState, serializeUrlState } from "../src/engine/url-state.ts";
 
@@ -21,20 +23,25 @@ const props = {
 test("the tree starts at Adam, keeps the sequence undated and reaches 2020", () => {
   const markup = renderToStaticMarkup(<Chronology {...props} year={null} compare={false} />);
   expect(markup.match(/<article/g)).toHaveLength(figures.length);
-  expect(markup.match(/class="tree-root"/g)).toHaveLength(1);
-  expect(markup.match(/class="twig"/g)).toHaveLength(figures.length - 1);
-  expect(markup.split('class="branches"')[0]).toContain('aria-label="Save Adam"');
+  expect(markup).toContain('id="node-adam"');
+  expect(markup).toContain('data-link="adam:idris"');
+  expect(markup).toContain('data-link="adam:nuh"');
+  expect(markup).not.toContain('data-link="adam:hud"');
+  expect(markup).toContain("Explore 3 connections for Adam");
+  expect(markup).not.toContain('class="seal"');
   expect(markup).toContain('<div class="tree-end"><strong>2020 CE</strong>');
   const sequence = markup.split('<section id="prophetic-sequence">')[1]!.split("</section>")[0]!;
-  expect(sequence.match(/dir="rtl" lang="ar"/g)).toHaveLength(24);
+  expect(sequence.match(/lang="ar" dir="rtl"/g)).toHaveLength(24);
   expect(sequence.indexOf("Save Adam")).toBeLessThan(sequence.indexOf('Save Isa"'));
   expect(sequence).not.toContain('class="years"');
 });
 
 test("filtering Adam out never promotes another figure to root", () => {
   const filtered = figures.filter((figure) => figure.slug === "idris");
-  const markup = renderToStaticMarkup(<Chronology {...props} figures={filtered} year={null} compare={false} />);
-  expect(markup).not.toContain('class="tree-root"');
+  const markup = renderToStaticMarkup(
+    <Chronology {...props} figures={filtered} year={null} compare={false} />,
+  );
+  expect(markup).not.toContain('id="node-adam"');
   expect(markup).toContain('aria-label="Save Idris"');
   expect(markup).not.toContain("2020 CE");
 });
@@ -54,5 +61,18 @@ test("compare mode round trips and existing chart links open in compare", () => 
     const state = parseUrlState(query);
     expect(state.compare).toBe(true);
     expect(parseUrlState(serializeUrlState(state).slice(1))).toEqual(state);
+  }
+});
+
+test("tree layouts draw exactly the recorded in-era links at both widths", () => {
+  const edges = buildDirectedEdges(figures);
+  for (const compact of [false, true]) {
+    for (const era of eras) {
+      const entries = figures.filter((f) => f.eraId === era.id);
+      const { nodes, paths } = layoutBranches(entries, edges, compact);
+      expect(paths.map(({ source, target }) => ({ source, target }))).toEqual(buildDirectedEdges(entries));
+      expect(nodes.map((n) => n.figure.slug)).toEqual(entries.map((f) => f.slug));
+      expect(paths.every((p) => !p.d.includes("NaN"))).toBe(true);
+    }
   }
 });
