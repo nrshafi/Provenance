@@ -32,6 +32,40 @@ export const MAP_REGION_PRESETS: MapRegionPreset[] = [
   { id: "americas", label: "Americas", x: 30, y: 10, width: 490, height: 550 },
 ];
 
+export function mapViewport(x: number, y: number, width: number, height: number): MapRegionPreset {
+  const clamp = (v: number, max: number) => max <= 0 ? max / 2 : Math.min(max, Math.max(0, v));
+  return {
+    id: "custom",
+    label: "Custom view",
+    width,
+    height,
+    x: clamp(x - width / 2, MAP_WIDTH - width),
+    y: clamp(y - height / 2, MAP_HEIGHT - height),
+  };
+}
+
+export function zoomMapAt(
+  view: MapRegionPreset,
+  size: { w: number; h: number },
+  x: number,
+  y: number,
+  factor: number,
+): MapRegionPreset {
+  const scale = Math.min(size.w / view.width, size.h / view.height);
+  const min = Math.min(size.w / MAP_WIDTH, size.h / MAP_HEIGHT);
+  const next = Math.max(min, Math.min(14, scale * factor));
+  if (Math.abs(next - scale) < 1e-8) return view;
+  if (next === min) return MAP_REGION_PRESETS[0]!;
+  // Keep the geographic point under the cursor fixed, including letterboxed presets.
+  const shift = 1 / scale - 1 / next;
+  return mapViewport(
+    view.x + view.width / 2 + (x - size.w / 2) * shift,
+    view.y + view.height / 2 + (y - size.h / 2) * shift,
+    size.w / next,
+    size.h / next,
+  );
+}
+
 export interface MapCluster {
   id: string;
   x: number;

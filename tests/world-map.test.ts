@@ -8,6 +8,8 @@ import {
   filterFiguresByMapYear,
   MAP_HEIGHT,
   MAX_LAT,
+  MAP_REGION_PRESETS,
+  zoomMapAt,
   MAP_WIDTH,
   mapSliderValueToYear,
   projectLatLng,
@@ -138,4 +140,16 @@ test("coastlines include the Arctic without flattening Greenland and preserve in
   expect(projectLatLng(83, -40).y).toBeGreaterThan(0);
   expect(WORLD_LANDMASSES.some(({ d }) => d.includes("ZM"))).toBe(true);
   expect(WORLD_LANDMASSES.every(({ d }) => /^M[0-9., MZ]+Z$/.test(d))).toBe(true);
+});
+
+test("wheel zoom keeps the pointer anchored and stops at the scale limits", () => {
+  const world = MAP_REGION_PRESETS[0]!;
+  const size = { w: 960, h: 600 };
+  const zoomed = zoomMapAt(world, size, 640, 260, 2);
+  expect(zoomed.x + 640 * zoomed.width / size.w).toBeCloseTo(800);
+  expect(zoomed.y + 260 * zoomed.height / size.h).toBeCloseTo(230);
+  expect(zoomMapAt(zoomed, size, 640, 260, 0.5)).toBe(world);
+  expect(zoomMapAt(world, size, 640, 260, 0.5)).toBe(world);
+  const max = zoomMapAt(zoomed, size, 640, 260, 100);
+  expect(zoomMapAt(max, size, 640, 260, 2)).toBe(max);
 });

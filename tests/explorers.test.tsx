@@ -1,3 +1,4 @@
+import { MapConnection, mappedPerson } from "../src/components/MapConnection.tsx";
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { compileDataset } from "../scripts/compile-data.ts";
@@ -52,4 +53,25 @@ test("map focus opens the roster and an empty result offers recovery", () => {
   expect(html).toContain("Ibn Sina");
   const empty = renderToStaticMarkup(<WorldMapView {...shared} figures={[]} />);
   expect(empty).toContain("Clear filters and reset map");
+});
+
+test("a connection names the source and target and avoids arrows at a shared point", () => {
+  const source = mappedPerson(figures.find((f) => f.slug === "euclid")!)!;
+  const target = mappedPerson(figures.find((f) => f.slug === "newton")!)!;
+  const connection = { id: "example", source, target };
+  const html = renderToStaticMarkup(
+    <svg>
+      <MapConnection connection={connection} scale={1} />
+    </svg>,
+  );
+  expect(html).toContain("Euclid influenced Isaac Newton");
+  expect(html).toContain("rotate(");
+  const same = { ...connection, target: { ...target, x: source.x, y: source.y } };
+  expect(
+    renderToStaticMarkup(
+      <svg>
+        <MapConnection connection={same} scale={6} />
+      </svg>,
+    ),
+  ).not.toContain("<path");
 });

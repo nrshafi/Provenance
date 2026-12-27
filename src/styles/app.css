@@ -1718,8 +1718,70 @@ kbd {
 .pin-halo {
   transition: opacity 0.2s;
 }
-.route-line {
-  animation: draw-link 0.66s var(--ease);
+.connection-summary,
+.connection-pin {
+  position: absolute;
+  text-align: center;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  border-radius: 7px;
+  box-shadow: 0 2px 10px #0002;
+}
+.connection-summary {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94%;
+  padding: 10px 15px;
+  pointer-events: none;
+  font-size: 14px;
+  color: var(--accent-primary);
+}
+.connection-summary strong {
+  color: var(--text-primary);
+}
+.connection-summary small {
+  display: block;
+  color: var(--text-secondary);
+}
+.connection-pin {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  width: max-content;
+  max-width: 154px;
+}
+.connection-pin:hover {
+  border-color: var(--accent-primary);
+}
+.connection-row {
+  display: block;
+  width: 100%;
+  padding: 16px 22px;
+  text-align: left;
+  font: 500 20px/1.16 var(--font-display);
+  border-bottom: var(--rule);
+}
+.connection-row small {
+  display: block;
+  margin: 4px 0;
+  color: var(--accent-primary);
+  font: 500 12px var(--font-sans);
+}
+.connection-row:hover,
+.connection-row[aria-pressed="true"] {
+  background: var(--accent-soft);
+}
+.connection-row[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--accent-primary);
+}
+@media (pointer: coarse) {
+  .map-note span { display: none; }
+}
+@media (max-width: 640px) {
+  .connection-summary { top: 6px; padding: 6px 10px; font-size: 12px; }
+  .connection-pin { padding: 4px 6px; font-size: 11px; }
 }
 .map-callout {
   position: absolute;

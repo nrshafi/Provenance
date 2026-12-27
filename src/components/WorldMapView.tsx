@@ -3,7 +3,9 @@ import type { CompactFigureIndexEntry } from "../../scripts/schema.ts";
 import { buildDirectedEdges } from "../engine/lineage-graph.ts";
 import { formatDualYear, formatFigureLifespan } from "../engine/timeline-math.ts";
 import {
-  buildMapInfluenceArcs,
+  mapViewport,
+  zoomMapAt,
+  type MapRegionPreset,
   clusterMapFigures,
   filterFiguresByMapYear,
   MAP_HEIGHT,
@@ -14,6 +16,7 @@ import {
   type MapCluster,
 } from "../engine/world-map.ts";
 import { DOMAIN_META, DomainMarker } from "../svg/domain-markers.tsx";
+import { MapConnection, mappedPerson, fitConnection, connectionDistance } from "./MapConnection.tsx";
 import { Icon } from "./AtlasArt.tsx";
 import { WORLD_LANDMASSES } from "../svg/world-landmass.ts";
 
@@ -49,12 +52,18 @@ export function WorldMapView({
   const drag = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
   const [size, setSize] = useState({ w: 960, h: 500 });
   const world = MAP_REGION_PRESETS[0]!;
-  const [view, setView] = useState(world);
+  const [locationView, setLocationView] = useState(world);
+  const [routeView, setRouteView] = useState<MapRegionPreset | null>(null);
+  const [pairId, setPairId] = useState("");
+  const [area, setArea] = useState<Set<string> | null>(null);
   const [routes, setRoutes] = useState(false);
   const [year, setYear] = useState<number | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [group, setGroup] = useState<string | null>(null);
   const [query, setQuery] = useState("");
+  function revealMap() {
+    if (window.matchMedia("(max-width:1023px)").matches) svgRef.current?.scrollIntoView({ block: "center" });
+  }
   useLayoutEffect(() => {
     const svg = svgRef.current!;
     const measure = () => {
@@ -65,25 +74,56 @@ export function WorldMapView({
     observer.observe(svg);
     return () => observer.disconnect();
   }, []);
-  const scale = Math.min(size.w / view.width, size.h / view.height);
-  const left = view.x + (view.width - size.w / scale) / 2;
-  const top = view.y + (view.height - size.h / scale) / 2;
   const mapFigures = useMemo(
     () => (year === null ? figures : filterFiguresByMapYear(figures, year, 35)),
     [figures, year],
   );
+  const edges = useMemo(() => buildDirectedEdges(allFigures), [allFigures]);
+  const connections = useMemo(() => {
+    const people = new Map(mapFigures.map((f) => [f.slug, mappedPerson(f)]));
+    return edges
+      .flatMap((edge) => {
+        if (focusSlug && edge.source !== focusSlug && edge.target !== focusSlug) return [];
+        if (!focusSlug && area && !area.has(edge.source) && !area.has(edge.target)) return [];
+        const source = people.get(edge.source);
+        const target = people.get(edge.target);
+        return source && target ? [{ id: `${edge.source}:${edge.target}`, source, target }] : [];
+      })
+      .sort((a, b) => connectionDistance(b) - connectionDistance(a));
+  }, [edges, mapFigures, focusSlug, area]);
+  const pair = connections.find((item) => item.id === pairId) ?? connections[0];
+  useLayoutEffect(() => setRouteView(null), [pair?.id]);
+  const view = routes ? (routeView ?? (pair ? fitConnection(pair, size) : world)) : locationView;
+  const setView = routes ? setRouteView : setLocationView;
+  const scale = Math.min(size.w / view.width, size.h / view.height);
+  const left = view.x + (view.width - size.w / scale) / 2;
+  const top = view.y + (view.height - size.h / scale) / 2;
+  useLayoutEffect(() => {
+    const svg = svgRef.current!;
+    function wheel(event: WheelEvent) {
+      if (event.ctrlKey || event.metaKey || drag.current || !event.cancelable) return;
+      const unit =
+        event.deltaMode === WheelEvent.DOM_DELTA_LINE
+          ? 16
+          : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+            ? size.h
+            : 1;
+      const factor = Math.exp(Math.max(-0.45, Math.min(0.45, -event.deltaY * unit * 0.0025)));
+      const rect = svg.getBoundingClientRect();
+      const next = zoomMapAt(view, size, event.clientX - rect.left, event.clientY - rect.top, factor);
+      if (next === view) return;
+      event.preventDefault();
+      setView(next);
+    }
+    svg.addEventListener("wheel", wheel, { passive: false });
+    return () => svg.removeEventListener("wheel", wheel);
+  }, [size, view, setView]);
   const { clusters, plottedCount, unplottedCount } = useMemo(
     () => clusterMapFigures(mapFigures, MAP_WIDTH / view.width, MAP_WIDTH, MAP_HEIGHT, 34 / scale),
     [mapFigures, view.width, scale],
   );
   const active = clusters.find((c) => c.figures.some((f) => f.slug === (focusSlug ?? group)));
   const focused = active ? focusSlug : null;
-  const edges = useMemo(() => buildDirectedEdges(allFigures), [allFigures]);
-  const arcs = useMemo(
-    () =>
-      routes ? buildMapInfluenceArcs(mapFigures, edges, focused, MAP_WIDTH, MAP_HEIGHT, 38, clusters) : [],
-    [routes, mapFigures, edges, focused, clusters],
-  );
   const visible = clusters.filter(
     (c) => c.x >= left && c.x <= left + size.w / scale && c.y >= top && c.y <= top + size.h / scale,
   );
@@ -93,10 +133,12 @@ export function WorldMapView({
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
   );
-  const highlight = visible.find((c) => c.id === hover) ?? visible.find((c) => c.id === active?.id);
+  const highlight = routes
+    ? undefined
+    : (visible.find((c) => c.id === hover) ?? visible.find((c) => c.id === active?.id));
   // Place captions only in free space; every other label remains available on hover or tap.
   const captions: { x: number; y: number; half: number; label: string; id: string }[] = [];
-  if (size.w > 640)
+  if (!routes && size.w > 640)
     for (const c of visible) {
       if (c.label.length > 24) continue;
       const x = (c.x - left) * scale,
@@ -118,16 +160,15 @@ export function WorldMapView({
         break;
       }
     }
-  const clamp = (v: number, max: number) => (max <= 0 ? max / 2 : Math.min(max, Math.max(0, v)));
   function center(x: number, y: number, width: number, height: number) {
-    setView({
-      id: "custom",
-      label: "Custom view",
-      width,
-      height,
-      x: clamp(x - width / 2, MAP_WIDTH - width),
-      y: clamp(y - height / 2, MAP_HEIGHT - height),
-    });
+    setView(mapViewport(x, y, width, height));
+  }
+  function showConnections(enabled: boolean) {
+    setArea(enabled && active && !focused ? new Set(active.figures.map((f) => f.slug)) : null);
+    setRoutes(enabled);
+    setRouteView(null);
+    setPairId("");
+    setHover(null);
   }
   function zoom(factor: number) {
     const next = Math.max(Math.min(size.w / MAP_WIDTH, size.h / MAP_HEIGHT), Math.min(14, scale * factor));
@@ -153,7 +194,7 @@ export function WorldMapView({
       );
     setGroup(c.figures[0]!.slug);
     onChangeFocus(hit ? hit.slug : c.figures.length === 1 ? c.figures[0]!.slug : null);
-    if (window.matchMedia("(max-width:1023px)").matches) svgRef.current?.scrollIntoView({ block: "center" });
+    revealMap();
     setHover(null);
   }
   function pan(e: ReactPointerEvent<SVGSVGElement>) {
@@ -166,24 +207,32 @@ export function WorldMapView({
     <main className="atlas-map">
       <div className="explorer-bar">
         <h1>World map</h1>
-        <select value={view.id} aria-label="Map region" onChange={(e) => preset(e.target.value)}>
-          {view.id === "custom" && (
-            <option disabled value="custom">
-              Custom view
-            </option>
-          )}
-          {MAP_REGION_PRESETS.map((p) => (
-            <option value={p.id} key={p.id}>
-              {p.label}
-            </option>
-          ))}
-        </select>
+        {!routes && (
+          <select value={view.id} aria-label="Map region" onChange={(e) => preset(e.target.value)}>
+            {view.id === "custom" && (
+              <option disabled value="custom">
+                Custom view
+              </option>
+            )}
+            {MAP_REGION_PRESETS.map((p) => (
+              <option value={p.id} key={p.id}>
+                {p.label}
+              </option>
+            ))}
+          </select>
+        )}
         <div className="switches">
-          <button aria-pressed={routes} onClick={() => setRoutes(!routes)}>
+          <button aria-pressed={routes} onClick={() => showConnections(!routes)}>
             <Icon name="lineage" />
-            Influence routes
+            Connections
           </button>
-          <button aria-pressed={year !== null} onClick={() => setYear(year === null ? 1000 : null)}>
+          <button
+            aria-pressed={year !== null}
+            onClick={() => {
+              setRouteView(null);
+              setYear(year === null ? 1000 : null);
+            }}
+          >
             <Icon name="timeline" />
             By year
           </button>
@@ -199,7 +248,10 @@ export function WorldMapView({
             max={2020}
             step={5}
             value={year}
-            onChange={(e) => setYear(mapSliderValueToYear(Number(e.target.value)))}
+            onChange={(e) => {
+              setRouteView(null);
+              setYear(mapSliderValueToYear(Number(e.target.value)));
+            }}
           />
           Within 35 years
         </label>
@@ -260,65 +312,86 @@ export function WorldMapView({
                 </text>
               </g>
             )}
-            <g
-              fill="none"
-              stroke="var(--accent-primary)"
-              strokeWidth={(focused ? 1.65 : 1) / scale}
-              opacity={focused ? 0.92 : 0.48}
-            >
-              {arcs.map((arc) => (
-                <path key={arc.id} d={arc.d} className="route-line" pathLength="1" />
-              ))}
-            </g>
-            {visible.map((c) => {
-              const count = c.figures.length;
-              const hot = highlight === c;
-              const r = count > 1 ? Math.min(15, 10 + Math.log2(count) * 1.6) : 6;
-              return (
-                <g
-                  key={c.id}
-                  data-marker="true"
-                  role="button"
-                  aria-label={`${c.label}, ${count} figures`}
-                  aria-pressed={active === c}
-                  tabIndex={0}
-                  transform={`translate(${c.x} ${c.y}) scale(${1 / scale})`}
-                  style={{ color: hot ? "var(--accent-primary)" : DOMAIN_META[c.primaryDomain].cssVar }}
-                  onMouseEnter={() => setHover(c.id)}
-                  onMouseLeave={() => setHover(null)}
-                  onFocus={() => setHover(c.id)}
-                  onBlur={() => setHover(null)}
-                  onClick={() => choose(c)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      choose(c);
-                    }
-                  }}
-                >
-                  <circle r={Math.max(r + 3, 17)} fill="transparent" />
-                  <circle className="pin-halo" r={r + 4} fill="currentColor" opacity={hot ? 0.4 : 0.16} />
-                  <circle
-                    r={r}
-                    fill={count > 1 && !hot ? "var(--bg-canvas)" : "currentColor"}
-                    stroke={count > 1 ? "currentColor" : "var(--bg-canvas)"}
-                    strokeWidth="1.8"
-                  />
-                  {count > 1 && (
-                    <text
-                      y="4"
-                      fontSize="12"
-                      fontWeight="700"
-                      textAnchor="middle"
-                      fill={hot ? "var(--bg-canvas)" : "var(--text-primary)"}
-                    >
-                      {count}
-                    </text>
-                  )}
-                </g>
-              );
-            })}
+            {routes && pair && <MapConnection connection={pair} scale={scale} />}
+            {!routes &&
+              visible.map((c) => {
+                const count = c.figures.length;
+                const hot = highlight === c;
+                const r = count > 1 ? Math.min(15, 10 + Math.log2(count) * 1.6) : 6;
+                return (
+                  <g
+                    key={c.id}
+                    data-marker="true"
+                    role="button"
+                    aria-label={`${c.label}, ${count} figures`}
+                    aria-pressed={active === c}
+                    tabIndex={0}
+                    transform={`translate(${c.x} ${c.y}) scale(${1 / scale})`}
+                    style={{ color: hot ? "var(--accent-primary)" : DOMAIN_META[c.primaryDomain].cssVar }}
+                    onMouseEnter={() => setHover(c.id)}
+                    onMouseLeave={() => setHover(null)}
+                    onFocus={() => setHover(c.id)}
+                    onBlur={() => setHover(null)}
+                    onClick={() => choose(c)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        choose(c);
+                      }
+                    }}
+                  >
+                    <circle r={Math.max(r + 3, 17)} fill="transparent" />
+                    <circle className="pin-halo" r={r + 4} fill="currentColor" opacity={hot ? 0.4 : 0.16} />
+                    <circle
+                      r={r}
+                      fill={count > 1 && !hot ? "var(--bg-canvas)" : "currentColor"}
+                      stroke={count > 1 ? "currentColor" : "var(--bg-canvas)"}
+                      strokeWidth="1.8"
+                    />
+                    {count > 1 && (
+                      <text
+                        y="4"
+                        fontSize="12"
+                        fontWeight="700"
+                        textAnchor="middle"
+                        fill={hot ? "var(--bg-canvas)" : "var(--text-primary)"}
+                      >
+                        {count}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
           </svg>
+          {routes && pair && (
+            <>
+              <div className="connection-summary" aria-live="polite">
+                <strong>{pair.source.figure.name}</strong> influenced{" "}
+                <strong>{pair.target.figure.name}</strong>
+                {connectionDistance(pair) < 0.01 && <small>Both figures share a mapped location.</small>}
+              </div>
+              {[pair.source, pair.target].map((person, index) => {
+                const x = (person.x - left) * scale;
+                const y = (person.y - top) * scale;
+                if (x < 0 || x > size.w || y < 0 || y > size.h) return null;
+                const above = index === (pair.source.y <= pair.target.y ? 0 : 1);
+                return (
+                  <button
+                    className="connection-pin"
+                    key={person.figure.slug}
+                    onClick={() => onSelectFigure(person.figure.slug)}
+                    style={{
+                      left: Math.max(80, Math.min(size.w - 80, x)),
+                      top: y,
+                      transform: above ? "translate(-50%,calc(-100% - 13px))" : "translate(-50%,13px)",
+                    }}
+                  >
+                    {person.figure.name}
+                  </button>
+                );
+              })}
+            </>
+          )}
           {captions.map(
             (c) =>
               highlight?.id !== c.id && (
@@ -339,26 +412,78 @@ export function WorldMapView({
                     : "translate(-50%,calc(-100% - 24px))",
               }}
             >
-              {highlight.label}
+              {highlight.label} ·{" "}
+              {highlight.figures.length === 1
+                ? highlight.figures[0]!.name
+                : `${highlight.figures.length} figures`}
             </div>
           )}
           <div className="map-zoom">
-            <button aria-label="Zoom in" onClick={() => zoom(1.6)}>
+            <button aria-label="Zoom in" disabled={scale >= 14} onClick={() => zoom(1.6)}>
               <Icon name="plus" />
             </button>
             <button aria-label="Zoom out" disabled={!zoomed} onClick={() => zoom(1 / 1.6)}>
               <Icon name="minus" />
             </button>
-            <button aria-label="Reset world map" title="Reset world map" onClick={() => preset("global")}>
+            <button
+              aria-label={routes ? "Fit connection" : "Reset world map"}
+              title={routes ? "Fit connection" : "Reset world map"}
+              onClick={() => (routes ? setRouteView(null) : preset("global"))}
+            >
               <Icon name="reset" />
             </button>
           </div>
           <div className="map-note">
-            {plottedCount} mapped{unplottedCount > 0 ? ` · ${unplottedCount} without locations` : ""}
+            {routes ? "Influence, not travel" : "Numbers show figures per area"}
+            <span> · Scroll to zoom</span>
           </div>
         </div>
-        <aside className="places" aria-label="Location roster">
-          {active ? (
+        <aside className="places" aria-label={routes ? "Influence connections" : "Location roster"}>
+          {routes ? (
+            <>
+              <div className="place-head">
+                <button onClick={() => showConnections(false)}>
+                  <Icon name="back" size={16} /> Locations
+                </button>
+                <h2>
+                  Connections <small>{connections.length}</small>
+                </h2>
+                {pair && (
+                  <p>Choose a pair to trace influence. Select a name on the map to read a biography.</p>
+                )}
+                {(focusSlug || area) && (
+                  <button
+                    onClick={() => {
+                      onChangeFocus(null);
+                      setArea(null);
+                      setRouteView(null);
+                    }}
+                  >
+                    Show all connections
+                  </button>
+                )}
+                {!pair && <p>No mapped connections match this selection.</p>}
+              </div>
+              <div className="place-list">
+                {connections.map((item) => (
+                  <button
+                    key={item.id}
+                    className="connection-row"
+                    aria-pressed={item === pair}
+                    onClick={() => {
+                      setPairId(item.id);
+                      setRouteView(null);
+                      revealMap();
+                    }}
+                  >
+                    {item.source.figure.name}
+                    <small>influenced</small>
+                    {item.target.figure.name}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : active ? (
             <>
               <div className="place-head">
                 <button
@@ -375,12 +500,6 @@ export function WorldMapView({
                   {active.figures.length} {active.figures.length === 1 ? "figure" : "figures"} ·{" "}
                   {active.lat.toFixed(1)}°, {active.lng.toFixed(1)}°
                 </p>
-                {focused && routes && (
-                  <p>
-                    {arcs.length ? `${arcs.length} routes from or to` : "No visible routes for"}{" "}
-                    {active.figures.find((f) => f.slug === focused)?.name}
-                  </p>
-                )}
                 {active.figures.length > 1 && scale < 14 && (
                   <button onClick={() => zoom(2)}>Zoom into this area</button>
                 )}
@@ -410,17 +529,15 @@ export function WorldMapView({
                       <div>
                         <button onClick={() => onSelectFigure(f.slug)}>Biography</button>
                         <button onClick={() => onTraceLineage(f.slug)}>Lineage</button>
-                        {active.figures.length > 1 && (
-                          <button
-                            aria-pressed={routes && focused === f.slug}
-                            onClick={() => {
-                              onChangeFocus(f.slug === focused && routes ? null : f.slug);
-                              setRoutes(true);
-                            }}
-                          >
-                            Routes
-                          </button>
-                        )}
+                        <button
+                          onClick={() => {
+                            onChangeFocus(f.slug);
+                            showConnections(true);
+                            revealMap();
+                          }}
+                        >
+                          Connections
+                        </button>
                       </div>
                     </article>
                   ))}
@@ -432,6 +549,9 @@ export function WorldMapView({
                 <h2>
                   Locations <small>{visible.length}</small>
                 </h2>
+                <p>
+                  {plottedCount} mapped{unplottedCount > 0 ? ` · ${unplottedCount} without locations` : ""}
+                </p>
                 <label>
                   <Icon name="search" size={16} />
                   <input

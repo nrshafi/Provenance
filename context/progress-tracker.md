@@ -5,7 +5,7 @@ Update this file after every meaningful implementation change with the current d
 ## Project status
 
 - Status: Atlas redesign built; browser QA pending
-- Last updated: 2026-12-27 18:29 UTC
+- Last updated: 2026-12-27 18:36 UTC
 
 ## Current phase
 
@@ -96,6 +96,8 @@ Update this file after every meaningful implementation change with the current d
 - CLI help verified: `bunx wrangler pages deploy --help`, `bunx wrangler pages project create --help`.
 
 ## Session notes
+
+- 2026-12-27 18:36 UTC — Added cursor-anchored map wheel zoom and named, directional Connections with pair fitting, shared-location handling and a count legend. Verified non-passive wheel event handling via https://developer.mozilla.org/en-US/docs/Web/API/Element/wheel_event and TypeScript 5.9.3 lib.dom.d.ts. Data lint, typecheck, 45 tests (686 assertions) and build passed. Wheel and visual browser QA pending (ego-browser unavailable).
 
 - 2026-12-27 18:29 UTC — Replaced row-aligned lineage arrows with incoming/outgoing heading icons and SVG back controls. Replaced coarse land outlines with 119 locally bundled polygons from public-domain Natural Earth 1:110m land (https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson). Preserved interior rings, extended the projection north to 84°, adjusted Africa/Americas presets, spaced labels and made routes opt-in. Data lint, typecheck, 43 tests (678 assertions) and production build passed. Visual QA pending: ego-browser unavailable.
 
