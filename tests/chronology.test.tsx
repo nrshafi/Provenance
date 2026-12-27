@@ -18,13 +18,25 @@ const props = {
   onYear() {},
 };
 
-test("browse places every figure once, with undated Arabic seals before antiquity", () => {
+test("the tree starts at Adam, keeps the sequence undated and reaches 2020", () => {
   const markup = renderToStaticMarkup(<Chronology {...props} year={null} compare={false} />);
   expect(markup.match(/<article/g)).toHaveLength(figures.length);
+  expect(markup.match(/class="tree-root"/g)).toHaveLength(1);
+  expect(markup.match(/class="twig"/g)).toHaveLength(figures.length - 1);
+  expect(markup.split('class="branches"')[0]).toContain('aria-label="Save Adam"');
+  expect(markup).toContain('<div class="tree-end"><strong>2020 CE</strong>');
   const sequence = markup.split('<section id="prophetic-sequence">')[1]!.split("</section>")[0]!;
   expect(sequence.match(/dir="rtl" lang="ar"/g)).toHaveLength(24);
   expect(sequence.indexOf("Save Adam")).toBeLessThan(sequence.indexOf('Save Isa"'));
   expect(sequence).not.toContain('class="years"');
+});
+
+test("filtering Adam out never promotes another figure to root", () => {
+  const filtered = figures.filter((figure) => figure.slug === "idris");
+  const markup = renderToStaticMarkup(<Chronology {...props} figures={filtered} year={null} compare={false} />);
+  expect(markup).not.toContain('class="tree-root"');
+  expect(markup).toContain('aria-label="Save Idris"');
+  expect(markup).not.toContain("2020 CE");
 });
 
 test("comparison never includes the undated sequence and crosses the year boundary without 0", () => {

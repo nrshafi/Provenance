@@ -19,7 +19,7 @@ Provenance is a static, text-and-SVG historical atlas hosted on Cloudflare Pages
 
 ## Core user flow
 
-1. Reader opens the deployed Cloudflare Pages URL and starts in Browse, a continuous timeline organized into six eras.
+1. Reader opens the deployed Cloudflare Pages URL and starts in the Tree of Time, a vertical chronology rooted at Adam (AS) spanning six eras through 2020 CE.
 2. Reader jumps between eras or selects Compare to pan the horizontal chart and pin the meridian (desktop) or scrub through years (mobile), and filters by domain, region, era, verification status, bookmarks, or fuzzy English/Arabic search.
 3. Reader switches across `Timeline`, `Lineage`, `Map`, and `Grid` views, toggles `CE / AH` dual dates, switches lane grouping (`domain`, `region`, `civilization`), opens the collapsible `Paths` dock, or switches between `Midnight` and `Warm Parchment` themes.
 4. Reader selects a figure to open the slide-over biography drawer (desktop) or bottom sheet (mobile), which lazy-loads the figure's hashed JSON payload and displays either the 4-part primary-cited brief or the archival stub notice.

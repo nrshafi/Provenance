@@ -5,9 +5,11 @@ Update this file after every meaningful implementation change with the current d
 ## Project status
 
 - Status: Atlas redesign built; browser QA pending
-- Last updated: 2026-12-27 17:29 UTC
+- Last updated: 2026-12-27 17:36 UTC
 
 ## Current phase
+
+- 2026-12-27 17:36 UTC: Replaced Browse with Tree of Time. Adam (AS) is the only root. Chronological, not familial, branches unfold on entry with a single-sided phone layout and a return shortcut. Compare and Grid remain separate. Verified the observer interface via installed TypeScript `lib.dom.d.ts` (reference: https://developer.mozilla.org/docs/Web/API/IntersectionObserver/observe). Data lint, typecheck, 35 tests (198 assertions) and Bun production build passed. Desktop and mobile visual checks remain blocked by the missing `ego-browser` CLI.
 
 - 2026-12-27 17:29 UTC: Midnight atlas redesign. Replaced the default timeline with a shared six-chapter browser, reactive era index, custom SVG horizon, direct bookmarks, and calligraphic seals. Added a persistent phone navigation bar, unified filtering and a shared directory card layout. Compare retains the desktop lifespan chart and provides mobile year slicing. Chart URLs remain supported. Updated graph focus, map roster, track presentation, biography typography and print isolation.
 - `bun run lint:data`, `bun run typecheck`, `bun test` (34 passing, 191 assertions), and `bun run build` passed on Bun 1.5.0. All 120 output files generated. Checked HTML asset paths, index and 112 payloads. New React static markup tests cover undated rendering, year boundaries and URL mode round trips. References: installed `@types/react-dom/server.d.ts` (`renderToStaticMarkup`), `bunx --help`, `bunx --ignore-scripts prettier@3.10.3 --help`.

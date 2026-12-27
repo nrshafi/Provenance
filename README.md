@@ -68,7 +68,7 @@ bun install             # Install dependencies
 bun run dev             # Start Bun.serve dev server on http://localhost:3000
 bun run lint:data       # Run data citation, chronology, blocklist, path, and protection linter
 bun run typecheck       # Run tsc --noEmit (strict mode)
-bun test                # Run all automated test suites (34 tests across 8 files)
+bun test                # Run all automated test suites (35 tests across 8 files)
 bun run build           # Lint -> test -> split hashed JSON -> bundle -> _headers/_redirects
 ```
 

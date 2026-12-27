@@ -120,7 +120,7 @@ export function TopBar({
           <Horizon />
           <div className="wrap">
             <h1>
-              Historical <em>Timeline</em>
+              Tree of <em>Time</em>
             </h1>
             <div>
               {totalCount} figures <i /> {eras.length} eras <i /> Adam (AS) to 2020 CE
@@ -264,8 +264,8 @@ export function TopBar({
                   aria-pressed={!s.compare}
                   onClick={() => change({ compare: false, year: null, groupBy: "domain", zoom: "meso" })}
                 >
-                  <Icon name="list" />
-                  Browse
+                  <Icon name="tree" />
+                  Tree
                 </button>
                 <button
                   aria-pressed={s.compare}

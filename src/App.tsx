@@ -202,7 +202,17 @@ export function App() {
   }, [allFigures]);
 
   const filteredFigures = useMemo(() => {
-    let list = urlState.q.trim() ? searchFigures(allFigures, urlState.q) : allFigures;
+    let list = allFigures;
+    if (urlState.q.trim()) {
+      const matches = searchFigures(allFigures, urlState.q);
+      if (urlState.view === "timeline" && !urlState.compare) {
+        // Search ranks hits by relevance, but the tree must retain compiled chronological order.
+        const included = new Set(matches.map((figure) => figure.slug));
+        list = allFigures.filter((figure) => included.has(figure.slug));
+      } else {
+        list = matches;
+      }
+    }
     if (urlState.domains.length > 0) {
       const allowed = new Set(urlState.domains);
       list = list.filter((f) => allowed.has(f.domain));
