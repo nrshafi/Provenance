@@ -76,3 +76,48 @@ test("tree layouts draw exactly the recorded in-era links at both widths", () =>
     }
   }
 });
+
+test("tree connectors meet measured labels, including wrapped names and forks", () => {
+  const entries = figures.slice(0, 3);
+  for (const width of [350, 960]) {
+    const labels = new Map(entries.map((f, i) => [f.slug, { width: 100, height: 120 + i * 32 }]));
+    const { nodes, paths } = layoutBranches(entries, buildDirectedEdges(entries), width < 740, {
+      width,
+      labels,
+    });
+    const [adam, idris, nuh] = nodes;
+    const forks = paths.filter((p) => p.source === "adam");
+    expect(new Set(forks.map((p) => p.d.split(" ")[0])).size).toBe(2);
+    expect(forks[0]!.d).toStartWith(`M${adam!.x - 7.5} ${adam!.y + 66} `);
+    expect(forks[0]!.d).toEndWith(`${idris!.x} ${idris!.y - 82}`);
+    expect(forks[1]!.d).toEndWith(`${nuh!.x} ${nuh!.y - 98}`);
+    expect(paths[2]!.d).toBe(`M${idris!.x + 54} ${idris!.y} H${nuh!.x - 54}`);
+  }
+});
+
+test("no horizontal connection passes through another label and overlapping long links use separate tracks", () => {
+  const edges = buildDirectedEdges(figures);
+  for (const compact of [false, true]) {
+    for (const era of eras) {
+      const { nodes, paths } = layoutBranches(
+        figures.filter((f) => f.eraId === era.id),
+        edges,
+        compact,
+      );
+      const spans = paths.map((p) => {
+        const a = nodes.find((n) => n.figure.slug === p.source)!;
+        const b = nodes.find((n) => n.figure.slug === p.target)!;
+        if (a.row === b.row) expect(Math.abs(nodes.indexOf(a) - nodes.indexOf(b))).toBe(1);
+        return {
+          first: Math.min(a.row, b.row),
+          last: Math.max(a.row, b.row),
+          track: p.d.match(/ L([\d.]+)/)?.[1],
+        };
+      });
+      for (const { row } of nodes) {
+        const tracks = spans.filter((s) => s.track && s.first <= row && s.last >= row).map((s) => s.track);
+        expect(new Set(tracks).size).toBe(tracks.length);
+      }
+    }
+  }
+});

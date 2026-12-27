@@ -5,9 +5,11 @@ Update this file after every meaningful implementation change with the current d
 ## Project status
 
 - Status: Atlas redesign built; browser QA pending
-- Last updated: 2026-12-27 17:49 UTC
+- Last updated: 2026-12-27 17:51 UTC
 
 ## Current phase
+
+- 2026-12-27 17:51 UTC: Repaired influence routing using measured label bounds and a shared pixel coordinate system. Spread out arrowheads and assigned nonoverlapping tracks for long links. Verified ResizeObserver against installed TypeScript lib.dom.d.ts and the timeline's existing usage. Data lint, typecheck, 38 tests (486 assertions) and production build passed. Layout tests exercise desktop and compact widths; visual QA remains pending without ego-browser.
 
 - 2026-12-27 17:49 UTC: Replaced the ornamental tree with per-era directed influence paths, bilingual text nodes and cross-era navigation via the connection count. Removed seals and emblems across the UI and study SVGs without changing protected data or historical metadata validation. Simplified navigation, palette and surfaces. Added reduced-motion-aware line drawing, tracing and name reveals. `bun run lint:data`, `bun run typecheck`, `bun test` (36 tests, 237 assertions) and `bun run build` (120 files) passed. Both tree layout widths tested against recorded edges. Visual browser QA still pending because ego-browser is unavailable.
 

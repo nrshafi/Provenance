@@ -1350,8 +1350,8 @@ kbd {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 26%;
-  min-height: 138px;
+  width: max-content;
+  max-width: 25%;
   transition: opacity 0.3s;
   background: radial-gradient(ellipse closest-side, var(--bg-canvas) 65%, transparent);
 }
@@ -1478,7 +1478,7 @@ kbd {
 @media (prefers-reduced-motion: no-preference) {
   .connection[data-seen] > path:first-child {
     animation: draw-link 0.85s var(--ease) backwards;
-    stroke-dasharray: 1;
+
   }
   .pulse {
     animation: follow-link 1.5s ease-in-out infinite;
@@ -1504,10 +1504,10 @@ kbd {
   }
   @keyframes draw-link {
     from {
-      stroke-dashoffset: 1;
+      stroke-dasharray: 0 1;
     }
     to {
-      stroke-dashoffset: 0;
+      stroke-dasharray: 1 1;
     }
   }
   @keyframes follow-link {
@@ -1521,8 +1521,7 @@ kbd {
 }
 @media (max-width: 740px) {
   .tree-person {
-    width: 40%;
-    min-height: 160px;
+    max-width: 38%;
   }
   .tree-name > span:nth-child(2) {
     font-size: 20px;
