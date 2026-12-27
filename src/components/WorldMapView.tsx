@@ -50,7 +50,7 @@ export function WorldMapView({
   const [size, setSize] = useState({ w: 960, h: 500 });
   const world = MAP_REGION_PRESETS[0]!;
   const [view, setView] = useState(world);
-  const [routes, setRoutes] = useState(true);
+  const [routes, setRoutes] = useState(false);
   const [year, setYear] = useState<number | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [group, setGroup] = useState<string | null>(null);
@@ -100,19 +100,19 @@ export function WorldMapView({
     for (const c of visible) {
       if (c.label.length > 24) continue;
       const x = (c.x - left) * scale,
-        half = c.label.length * 3.6 + 6;
-      for (const offset of [29, -29]) {
+        half = c.label.length * 3.9 + 9;
+      for (const offset of [34, -34]) {
         const y = (c.y - top) * scale + offset;
         if (x < half || x > size.w - half || y < 16 || y > size.h - 45) continue;
         if (
           visible.some(
             (other) =>
-              Math.abs((other.x - left) * scale - x) < half + 16 &&
-              Math.abs((other.y - top) * scale - y) < 25,
+              Math.abs((other.x - left) * scale - x) < half + 21 &&
+              Math.abs((other.y - top) * scale - y) < 31,
           )
         )
           continue;
-        if (captions.some((other) => Math.abs(other.x - x) < other.half + half && Math.abs(other.y - y) < 20))
+        if (captions.some((other) => Math.abs(other.x - x) < other.half + half && Math.abs(other.y - y) < 24))
           continue;
         captions.push({ x, y, half, label: c.label, id: c.id });
         break;
@@ -242,7 +242,7 @@ export function WorldMapView({
                 return <line key={l} x1={-500} x2={1700} y1={y} y2={y} />;
               })}
             </g>
-            <g className="terrain" strokeWidth={1 / scale} strokeLinejoin="round">
+            <g className="terrain" fillRule="evenodd" strokeWidth={0.75 / scale} strokeLinejoin="round">
               {WORLD_LANDMASSES.map((l) => (
                 <path key={l.id} d={l.d} />
               ))}
@@ -368,7 +368,7 @@ export function WorldMapView({
                     setHover(null);
                   }}
                 >
-                  ← All locations
+                  <Icon name="back" size={16} /> All locations
                 </button>
                 <h2>{active.label}</h2>
                 <p>

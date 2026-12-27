@@ -1,3 +1,4 @@
+import { WORLD_LANDMASSES } from "../src/svg/world-landmass.ts";
 import { describe, expect, test } from "bun:test";
 import type { CompactFigureIndexEntry } from "../scripts/schema.ts";
 import { buildDirectedEdges } from "../src/engine/lineage-graph.ts";
@@ -6,6 +7,7 @@ import {
   clusterMapFigures,
   filterFiguresByMapYear,
   MAP_HEIGHT,
+  MAX_LAT,
   MAP_WIDTH,
   mapSliderValueToYear,
   projectLatLng,
@@ -35,7 +37,7 @@ function makeFig(slug: string, opts: Partial<CompactFigureIndexEntry>): CompactF
 
 describe("world map engine", () => {
   test("projectLatLng is monotonic and bounded within SVG dimensions", () => {
-    const nw = projectLatLng(78, -180);
+    const nw = projectLatLng(MAX_LAT, -180);
     const se = projectLatLng(-56, 180);
     expect(nw.x).toBe(0);
     expect(nw.y).toBe(0);
@@ -130,4 +132,10 @@ test("grouped routes join displayed pin centers and never duplicate the same rou
   expect(arcs).toHaveLength(1);
   expect(arcs[0]!.d).toStartWith(`M ${clusters[0]!.x.toFixed(1)} ${clusters[0]!.y.toFixed(1)} `);
   expect(arcs[0]!.d).toEndWith(`${clusters[1]!.x.toFixed(1)} ${clusters[1]!.y.toFixed(1)}`);
+});
+
+test("coastlines include the Arctic without flattening Greenland and preserve inland water", () => {
+  expect(projectLatLng(83, -40).y).toBeGreaterThan(0);
+  expect(WORLD_LANDMASSES.some(({ d }) => d.includes("ZM"))).toBe(true);
+  expect(WORLD_LANDMASSES.every(({ d }) => /^M[0-9., MZ]+Z$/.test(d))).toBe(true);
 });

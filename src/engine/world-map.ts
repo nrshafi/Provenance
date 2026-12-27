@@ -11,7 +11,7 @@ export const MAP_HEIGHT = 560;
 export const MIN_LNG = -180;
 export const MAX_LNG = 180;
 export const MIN_LAT = -56;
-export const MAX_LAT = 78;
+export const MAX_LAT = 84;
 
 export interface MapRegionPreset {
   id: string;
@@ -28,8 +28,8 @@ export const MAP_REGION_PRESETS: MapRegionPreset[] = [
   { id: "persia-central-asia", label: "Persia & Central Asia", x: 715, y: 110, width: 175, height: 140 },
   { id: "mediterranean-europe", label: "Mediterranean & Europe", x: 520, y: 55, width: 225, height: 165 },
   { id: "south-east-asia", label: "South & East Asia", x: 805, y: 135, width: 265, height: 185 },
-  { id: "africa", label: "Africa", x: 510, y: 165, width: 235, height: 245 },
-  { id: "americas", label: "Americas", x: 125, y: 50, width: 325, height: 390 },
+  { id: "africa", label: "Africa", x: 520, y: 165, width: 275, height: 330 },
+  { id: "americas", label: "Americas", x: 30, y: 10, width: 490, height: 550 },
 ];
 
 export interface MapCluster {

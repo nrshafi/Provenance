@@ -184,11 +184,12 @@ export function LineageView({
     onChangeFocus(slug);
     if (!graph) window.scrollTo(0, 0);
   }
-  function networkList(title: string, people: CompactFigureIndexEntry[]) {
+  function networkList(direction: "incoming" | "outgoing", people: CompactFigureIndexEntry[]) {
     return (
       <section className="relations">
         <h2>
-          {title} <small>{people.length}</small>
+          <Icon name={direction} size={21} />
+          {direction === "incoming" ? "Influenced by" : "Influenced"} <small>{people.length}</small>
         </h2>
         {people.length === 0 ? (
           <p>No direct influences recorded.</p>
@@ -400,7 +401,7 @@ export function LineageView({
                     setTrail(trail.slice(0, -1));
                   }}
                 >
-                  ← Back to {allBySlug.get(trail.at(-1)!)?.name}
+                  <Icon name="back" size={17} /> Back to {allBySlug.get(trail.at(-1)!)?.name}
                 </button>
               ) : (
                 <span>Explore</span>
@@ -415,7 +416,7 @@ export function LineageView({
                 ))}
             </div>
             <div className="influence-columns" key={focusFigure.slug}>
-              {networkList("Influenced by", focusAncestors)}
+              {networkList("incoming", focusAncestors)}
               <article className="subject">
                 <span className="category" style={{ color: DOMAIN_META[focusFigure.domain].cssVar }}>
                   <DomainMarker domain={focusFigure.domain} size={14} />
@@ -439,7 +440,7 @@ export function LineageView({
                   </button>
                 )}
               </article>
-              {networkList("Influenced", focusDescendants)}
+              {networkList("outgoing", focusDescendants)}
             </div>
             <p className="lineage-help">
               Select a name to follow its connections. Links show recorded influence, not family descent.

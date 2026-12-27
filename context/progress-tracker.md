@@ -5,7 +5,7 @@ Update this file after every meaningful implementation change with the current d
 ## Project status
 
 - Status: Atlas redesign built; browser QA pending
-- Last updated: 2026-12-27 18:25 UTC
+- Last updated: 2026-12-27 18:29 UTC
 
 ## Current phase
 
@@ -96,6 +96,8 @@ Update this file after every meaningful implementation change with the current d
 - CLI help verified: `bunx wrangler pages deploy --help`, `bunx wrangler pages project create --help`.
 
 ## Session notes
+
+- 2026-12-27 18:29 UTC — Replaced row-aligned lineage arrows with incoming/outgoing heading icons and SVG back controls. Replaced coarse land outlines with 119 locally bundled polygons from public-domain Natural Earth 1:110m land (https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson). Preserved interior rings, extended the projection north to 84°, adjusted Africa/Americas presets, spaced labels and made routes opt-in. Data lint, typecheck, 43 tests (678 assertions) and production build passed. Visual QA pending: ego-browser unavailable.
 
 - 2026-12-27 18:25 UTC — Refined domain SVGs for compact and detailed sizes, aligned study card shapes, moved filter checkboxes to the right and updated navigation and zoom icons. Data lint, typecheck, 42 tests (675 assertions) and production build passed. Desktop/mobile visual QA pending because ego-browser is unavailable.
 
